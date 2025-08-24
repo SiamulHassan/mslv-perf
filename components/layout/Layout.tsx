@@ -1,0 +1,18 @@
+import React from 'react';
+import { Navbar } from '../navbar';
+type LayoutProps = {
+	children: React.ReactNode;
+	slug?: string;
+};
+const Layout = ({ children, slug }: LayoutProps) => {
+	return (
+		<div className='flex flex-col min-h-screen'>
+			<Navbar />
+			<div className='grow'>{children}</div>
+			<div>footer</div>
+			{/* <Footer /> */}
+		</div>
+	);
+};
+
+export default Layout;
