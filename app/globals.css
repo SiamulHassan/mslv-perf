@@ -8,12 +8,9 @@
 }
 
 :root {
-	--nav-color: #008b8b;
 	--colorWhite: #fff;
 	--colorBlack: #000;
 	--font-primary: 'Poppins', sans-serif;
-
-	/* --primaryBg: #f9efde; */
 }
 @theme {
 	/* header styling starts */
@@ -79,4 +76,32 @@ body {
 	font-family: 'Poppins', sans-serif;
 	font-weight: 300;
 	background-color: var(--bodyColor);
+}
+.homeSlider .swiper-pagination-bullet {
+	background-color: var(--secondary-border); /* Change bullet color */
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	opacity: 0.5;
+}
+
+.homeSlider .swiper-pagination-bullet-active {
+	width: 24px;
+	height: 6px;
+	border-radius: 5px;
+	background-color: var(--hover-color); /* Change active bullet color */
+	opacity: 1;
+}
+
+.homeSlider .swiper-button-prev {
+	color: var(--secondary-border);
+}
+.homeSlider .swiper-button-next {
+	color: var(--secondary-border);
+}
+.homeSlider .swiper-button-prev::after,
+.homeSlider .swiper-button-next::after {
+	font-size: 30px;
+	font-weight: 100;
+	color: var(--secondary-border);
 }
