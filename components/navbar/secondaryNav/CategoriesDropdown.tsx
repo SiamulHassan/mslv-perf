@@ -29,37 +29,25 @@ const CategoriesDropdown = () => {
 							href='#'
 							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
 						>
-							Electronics
+							T-shirt
 						</a>
 						<a
 							href='#'
 							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
 						>
-							Clothing & Fashion
+							Sweashirts & Hoodies
 						</a>
 						<a
 							href='#'
 							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
 						>
-							Home & Garden
+							Polo Shirt
 						</a>
 						<a
 							href='#'
 							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
 						>
-							Sports & Outdoors
-						</a>
-						<a
-							href='#'
-							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
-						>
-							Books & Media
-						</a>
-						<a
-							href='#'
-							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
-						>
-							Toys & Games
+							Youth
 						</a>
 					</div>
 				</div>

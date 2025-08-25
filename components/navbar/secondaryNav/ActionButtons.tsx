@@ -34,16 +34,12 @@ const ActionButtons = () => {
 					<div className='absolute top-full right-0 mt-1 w-32 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
 						<div className='py-1'>
 							<button className='w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2'>
-								<span className='w-4 h-3 bg-green-600 rounded-sm'></span>
+								<span className='w-4 h-3 bg-green-400 rounded-sm'></span>
 								BDT ৳
 							</button>
 							<button className='w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2'>
 								<span className='w-4 h-3 bg-blue-600 rounded-sm'></span>
 								USD $
-							</button>
-							<button className='w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2'>
-								<span className='w-4 h-3 bg-red-600 rounded-sm'></span>
-								EUR €
 							</button>
 						</div>
 					</div>
@@ -73,9 +69,6 @@ const ActionButtons = () => {
 							</button>
 							<button className='w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50'>
 								বাংলা
-							</button>
-							<button className='w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50'>
-								العربية
 							</button>
 						</div>
 					</div>
