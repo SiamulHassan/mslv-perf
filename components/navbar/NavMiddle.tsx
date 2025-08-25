@@ -6,11 +6,7 @@ import Link from 'next/link';
 import { IoSearchOutline } from 'react-icons/io5';
 import { GoHistory } from 'react-icons/go';
 import { PiShoppingCartLight } from 'react-icons/pi';
-// import { IoSearchOutline } from 'react-icons/io5';
-// import { GoHistory } from 'react-icons/go';
-// import { PiShoppingCartLight } from 'react-icons/pi';
-// import SecondaryText from '../reusables/SecondaryText';
-// import { CartModal } from '../CartModal';
+import { GoSearch } from 'react-icons/go';
 import { useRouter } from 'next/navigation';
 import { Container, Flex, InputField } from '../reusables';
 const NavMiddle = () => {
@@ -19,7 +15,7 @@ const NavMiddle = () => {
 	const handleSearch = () => {};
 	const router = useRouter();
 	return (
-		<div className='w-full container mx-auto'>
+		<>
 			<Flex className='gap-[40px] lg:gap-[100px] xl:gap-[180px] items-center '>
 				<div className='h-[65px]'>
 					<Link href='/'>
@@ -46,8 +42,9 @@ const NavMiddle = () => {
 							}
 						/>
 
-						<div className='w-[55px] h-[42px] absolute top-0 right-[1px] bg-black group-focus-within:text-button text-borderBg text-2xl flex justify-center items-center cursor-pointer rounded-sm'>
-							<IoSearchOutline className='text-white text-2xl' />
+						<div className='absolute top-0 right-[1px] group-focus-within:text-button text-borderBg text-2xl flex justify-center items-center cursor-pointer'>
+							{/* <IoSearchOutline className='text-white text-2xl' /> */}
+							<GoSearch className='text-black' />
 						</div>
 					</div>
 
@@ -73,7 +70,7 @@ const NavMiddle = () => {
 					</Flex>
 				</Flex>
 			</Flex>
-		</div>
+		</>
 	);
 };
 
