@@ -5,22 +5,47 @@
 ::after,
 ::before {
 	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
 }
 
 :root {
-	--nav-color: #008b8b;
 	--colorWhite: #fff;
 	--colorBlack: #000;
 	--font-primary: 'Poppins', sans-serif;
-
-	/* --primaryBg: #f9efde; */
 }
-@theme inline {
+@theme {
+	/* header styling starts */
+	--color-mainHeader: #008b8b;
+	--color-subHeader: #d8d8d8;
+	--color-categoryBtn: #353535;
+	--color-stickyHeader: #008b8b;
+	/* header styling ends */
+
+	/* footer styling starts */
+	--color-footerBg: #555;
+	--color-footerText: #fff;
+	/* footer styling ends */
+
+	/* homepage colors starts */
+	--color-categroyMenu: #4e4e4e;
+	--color-newArrivalBtn: #00c896;
+	--color-card-offerColor: #ff0000;
+	--color-card-wishlistColor: #ffadad;
+	--color-card-quicviewColor: #5f9ea0;
+	--color-card-orderNowBtn: #009f9f;
+	--color-card-addToCartBtn: #00d0b0;
+	--color-hover-comingSoonBtn: #6a5acd;
+	--color-hover-bestSellerBtn: #ffa41b;
+	--color-hover-trendingNowBtn: #ff8540;
+	--color-hover-specialOfferBtn: #ff6b6b;
+	--color-hover-topRatedBtn: #00a38c;
+	--color-subscribeBtn: #ff004f;
+	/* homepage colors ends */
+	--color-primaryText: #000;
+	--color-secondaryText: #fff;
 	--color-white: var(--colorWhite);
 	--color-colorBlack: var(--colorBlack);
 	--color-navBg: var(--nav-color);
+	--color-bodyColor: #f0f0f0;
 	--font-primary: var(--font-primary);
 
 	/* spacing */
@@ -49,4 +74,34 @@
 
 body {
 	font-family: 'Poppins', sans-serif;
+	font-weight: 300;
+	background-color: var(--bodyColor);
+}
+.homeSlider .swiper-pagination-bullet {
+	background-color: var(--secondary-border); /* Change bullet color */
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	opacity: 0.5;
+}
+
+.homeSlider .swiper-pagination-bullet-active {
+	width: 24px;
+	height: 6px;
+	border-radius: 5px;
+	background-color: var(--hover-color); /* Change active bullet color */
+	opacity: 1;
+}
+
+.homeSlider .swiper-button-prev {
+	color: var(--secondary-border);
+}
+.homeSlider .swiper-button-next {
+	color: var(--secondary-border);
+}
+.homeSlider .swiper-button-prev::after,
+.homeSlider .swiper-button-next::after {
+	font-size: 30px;
+	font-weight: 100;
+	color: var(--secondary-border);
 }

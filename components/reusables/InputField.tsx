@@ -56,7 +56,7 @@ const InputField: React.FC<InputFieldProps> = ({
 				placeholder={placeholder}
 				required={required}
 				className={cn(
-					`font-primary input_field w-full border border-transparent rounded-full px-4 py-2 bg-white focus:outline-none focus:border-transparent focus:ring-2 focus:ring-borderBg transition ${
+					`font-primary w-full border border-transparent rounded-full px-4 py-1 bg-white focus:outline-none focus:border-transparent focus:ring-1 focus:ring-categroyMenu transition placeholder:text-sm placeholder:text-primary ${
 						error ? 'border-red-400' : ''
 					} ${className}`
 				)}

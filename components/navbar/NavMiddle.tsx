@@ -6,22 +6,20 @@ import Link from 'next/link';
 import { IoSearchOutline } from 'react-icons/io5';
 import { GoHistory } from 'react-icons/go';
 import { PiShoppingCartLight } from 'react-icons/pi';
-// import { IoSearchOutline } from 'react-icons/io5';
-// import { GoHistory } from 'react-icons/go';
-// import { PiShoppingCartLight } from 'react-icons/pi';
-// import SecondaryText from '../reusables/SecondaryText';
-// import { CartModal } from '../CartModal';
+import { GoSearch } from 'react-icons/go';
 import { useRouter } from 'next/navigation';
 import { Container, Flex, InputField } from '../reusables';
+import { CircleUserRound, Handbag } from 'lucide-react';
+import { FiHeart } from 'react-icons/fi';
 const NavMiddle = () => {
 	const [showCart, setShowCart] = useState(false);
 	const [searchVal, setSearchVal] = useState('');
 	const handleSearch = () => {};
 	const router = useRouter();
 	return (
-		<div className='w-full container mx-auto'>
-			<Flex className='gap-[40px] lg:gap-[100px] xl:gap-[180px] items-center '>
-				<div className='h-[65px]'>
+		<>
+			<div className='grid grid-cols-3 items-center'>
+				<div className='h-[48px]'>
 					<Link href='/'>
 						<Image
 							src='/logo.png'
@@ -34,34 +32,29 @@ const NavMiddle = () => {
 					</Link>
 				</div>
 
-				<Flex className='h-full w-full gap-8 items-end'>
-					<div className='grow relative'>
-						<InputField
-							name='search'
-							placeholder='Search'
-							value={searchVal}
-							onChange={handleSearch}
-							className={
-								'ring-0 focus:ring-0 border-2 focus:border-secondaryColor'
-							}
-						/>
+				<div className='relative w-full lg:max-w-[600px] justify-center'>
+					<InputField
+						name='search'
+						placeholder='Search'
+						value={searchVal}
+						onChange={handleSearch}
+						className={'w-full'}
+					/>
 
-						<div className='w-[55px] h-[42px] absolute top-0 right-[1px] bg-black group-focus-within:text-button text-borderBg text-2xl flex justify-center items-center cursor-pointer rounded-sm'>
-							<IoSearchOutline className='text-white text-2xl' />
-						</div>
+					<div className='absolute top-[50%] translate-y-[-50%] right-[14px] group-focus-within:text-button text-borderBg text-2xl flex justify-center items-center cursor-pointer'>
+						<GoSearch className='text-categroyMenu w-[20px] h-[20px]' />
 					</div>
-
-					<Flex className='items-end gap-8 relative'>
-						<Flex className='items-end gap-2'>
-							<GoHistory className='text-[38px] text-secondaryColor' />
+				</div>
+				<Flex className='justify-end'>
+					<Flex className='items-center gap-6 relative'>
+						<Flex className='gap-2'>
+							<Handbag className='w-[28px] h-[28px] text-white' />
 						</Flex>
 						<Flex
-							className='cursor-pointer items-end gap-2'
-							// temporary redirect
-							// onClick={() => router.push('/cart')}
-							onClick={() => setShowCart(!showCart)}
+							className='cursor-pointer gap-2'
+							// onClick={() => setShowCart(!showCart)}
 						>
-							<PiShoppingCartLight className='text-[38px] text-secondaryColor' />
+							<FiHeart className='w-[28px] h-[28px] text-white' />
 
 							{/* {showCart && (
 							<div className='absolute top-[54px] right-0 z-[99]'>
@@ -69,11 +62,13 @@ const NavMiddle = () => {
 							</div>
 						)} */}
 						</Flex>
-						{/* <div></div> */}
+						<Flex className='gap-2'>
+							<CircleUserRound className='w-[28px] h-[28px] text-white' />
+						</Flex>
 					</Flex>
 				</Flex>
-			</Flex>
-		</div>
+			</div>
+		</>
 	);
 };
 

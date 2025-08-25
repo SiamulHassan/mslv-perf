@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { NavMiddle } from './index';
+import { MobileNav, NavMiddle } from './index';
 import { Container, Flex, InputField } from '../reusables';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -23,7 +23,7 @@ const Navbar = () => {
 
 	return (
 		<>
-			<nav className='hidden w-full lg:flex flex-col gap-[25px] mt-[10px] mb-[25px] items-center bg-navBg'>
+			<nav className='hidden w-full lg:flex flex-col gap-[25px] bg-mainHeader py-4'>
 				{/* <NavMiddle /> */}
 				<Container>
 					<NavMiddle />
@@ -47,10 +47,10 @@ const Navbar = () => {
 			</div>
 
 			{/* mobile version */}
-			{/* <MobileNav /> */}
+			<MobileNav />
 
 			{/* if scrolled: Mobile  */}
-			{/* <div
+			<div
 				className={`block lg:hidden fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-white shadow-lg ${
 					scrolled ? 'top-0' : 'top-[-180px]'
 				}`}
@@ -60,7 +60,7 @@ const Navbar = () => {
 						<MobileNav />
 					</Container>
 				</div>
-			</div> */}
+			</div>
 		</>
 	);
 };
