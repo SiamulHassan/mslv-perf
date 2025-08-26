@@ -13,7 +13,7 @@ const Container: React.FC<ContainerProps> = ({
 }) => {
 	return (
 		<div
-			className={cn('container mx-auto px-[16px] md:px-[12px]', className)}
+			className={cn(`container mx-auto px-[16px] md:px-[12px] ${className}`)}
 			{...props}
 		>
 			{children}

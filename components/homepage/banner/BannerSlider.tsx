@@ -7,7 +7,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-const data = [{ img: './b-1.jpg' }, { img: './b-2.jpg' }];
+const data = [{ img: './locals/b-1.jpg' }, { img: './locals/b-2.jpg' }];
 const BannerSlider = () => {
 	const swiperRef = useRef<SwiperCore>(null);
 	return (
@@ -33,7 +33,7 @@ const BannerSlider = () => {
 				{data?.map((imgs: any, i: number) => (
 					<SwiperSlide key={i}>
 						<div
-							className='h-[210px] xs:h-[280px] sm:h-[350px] md:h-[440px] xl:h-[550px] bg-cover bg-center bg-no-repeat'
+							className='h-[210px] xs:h-[280px] sm:h-[350px] md:h-[440px] xl:h-[526px] bg-cover bg-center bg-no-repeat'
 							style={{
 								backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.1)), url(${imgs.img})`,
 							}}

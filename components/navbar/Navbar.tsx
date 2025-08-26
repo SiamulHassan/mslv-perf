@@ -35,7 +35,7 @@ const Navbar = () => {
 
 			{/* if scrolled : Desktop  */}
 			<div
-				className={`hidden lg:block fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-white py-[4px] shadow-lg ${
+				className={`hidden lg:block fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-mainHeader py-4 shadow-lg ${
 					scrolled ? 'top-0' : 'top-[-180px]'
 				}`}
 			>

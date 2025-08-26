@@ -1,44 +1,109 @@
-import { footerPayments, footerSections, footerShippings } from '@/lib/footerData'
-import React from 'react'
-
-type Props = {}
+import {
+	footerPayments,
+	footerSections,
+	footerShippings,
+} from '@/app/api/fakeApi/footerData';
+import React from 'react';
+import { Flex } from '../reusables';
+import { AiOutlineInstagram } from 'react-icons/ai';
+import { FaLinkedin, FaTiktok, FaYoutube } from 'react-icons/fa';
+import { RiFacebookCircleFill } from 'react-icons/ri';
+type Props = {};
 
 const FooterBottom = (props: Props) => {
+	const socialSection = footerSections.find(
+		section => section.title === 'SOCIAL LINKS'
+	);
 
-  const socialSection = footerSections.find(
-    (section) => section.title === "SOCIAL LINKS"
-  );
+	const icons = [
+		{ Icon: RiFacebookCircleFill },
+		{ Icon: FaYoutube },
+		{ Icon: FaTiktok },
+		{ Icon: FaLinkedin },
+		{ Icon: AiOutlineInstagram },
+	];
 
-  return (
-    <div className="flex flex-col md:flex-row justify-between items-center gap-4 py-4 text-gray-400 text-sm">
-      <div className="flex flex-col items-start gap-1">
-        <span className="font-semibold text-white">Shipping System:</span>
-        <div className="flex gap-1">
-          {footerShippings.map((src, i) => (
-            <img key={i} src={src} alt="shipping" className="w-[40px] h-[20px] bg-gray-100" />
-          ))}
-        </div>
-      </div>
+	return (
+		<div className='flex flex-col md:flex-row justify-evenly items-center gap-4 py-4 text-gray-400 text-sm'>
+			<div className='flex flex-col items-start gap-1'>
+				<span className='font-semibold text-white'>Shipping System:</span>
+				<div className='flex gap-1'>
+					<a href='#' className='ml-3'>
+						<img
+							src={'/locals/shipping-system.png'}
+							alt='shipping'
+							className='w-[300px] h-[30px]  '
+						/>
+					</a>
+					{/* {footerShippings.map((src, i) => (
+          ))} */}
+				</div>
+			</div>
 
-      <div className="flex flex-col items-start gap-2">
-        <span className="font-semibold text-white">Payment Method:</span>
-        <div className="flex gap-1">
-          {footerPayments.map((src, i) => (
-            <img key={i} src={src} alt="payment" className="w-[40px] h-[20px] bg-gray-100" />
-          ))}
-        </div>
-      </div>
+			<div className='flex flex-col items-start gap-2'>
+				<span className='font-semibold text-white'>Payment Method:</span>
+				<div className='flex gap-2'>
+					<div className='bg-white w-[60px] h-[35px] px-2 rounded-md flex justify-center items-center'>
+						<img
+							src='/locals/bkash.png'
+							alt='bkash'
+							className='w-full h-full object-contain'
+						/>
+					</div>
+					<div className='bg-white w-[60px] h-[35px] px-2  rounded-md flex justify-center items-center'>
+						<img
+							src='/locals/nagad.svg'
+							alt='nagad'
+							className='w-full h-full object-contain'
+						/>
+					</div>
+					<div className='bg-white w-[60px] h-[35px] px-2  rounded-md flex justify-center items-center'>
+						<img
+							src='/locals/rocket.png'
+							alt='rocket'
+							className='w-full h-full object-contain'
+						/>
+					</div>
+					<div className='bg-white w-[60px] h-[35px] px-2  rounded-md flex justify-center items-center'>
+						<img
+							src='/locals/ddbl.webp'
+							alt='rocket'
+							className='w-full h-full object-contain'
+						/>
+					</div>
+					<div className='bg-white w-[60px] h-[35px] px-2  rounded-md flex justify-center items-center'>
+						<img
+							src='/locals/visa-logo.png'
+							alt='rocket'
+							className='w-full h-full object-contain'
+						/>
+					</div>
 
-      <div className="flex flex-col items-start gap-2">
-        <span className="font-semibold text-white">Our Social Links:</span>
-        <div className="flex gap-2">
-          {socialSection?.links.map((link, i) => (
-            <a key={i} target='_blank' href={link.href} className='w-[40px] h-[20px] bg-gray-100' />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
+					{/* {footerPayments.map((src, i) => (
+          ))} */}
+				</div>
+			</div>
 
-export default FooterBottom
+			<div className='flex flex-col items-start gap-2'>
+				<span className='font-semibold text-white'>Our Social Links:</span>
+				<Flex className=' items-center gap-3'>
+					{icons.map((item, index) => (
+						<a
+							href='#'
+							key={index}
+							className='rounded-sm border border-[#ffffff]'
+						>
+							<button key={index} className='text-xl text-[#fff] p-1'>
+								<item.Icon />
+							</button>
+						</a>
+					))}
+					{/* {socialSection?.links.map((link, i) => ( */}
+					{/* // ))} */}
+				</Flex>
+			</div>
+		</div>
+	);
+};
+
+export default FooterBottom;

@@ -8,9 +8,10 @@ import { GoHistory } from 'react-icons/go';
 import { PiShoppingCartLight } from 'react-icons/pi';
 import { GoSearch } from 'react-icons/go';
 import { useRouter } from 'next/navigation';
-import { Container, Flex, InputField } from '../reusables';
+import { Container, Flex, InputField, LogoWhite } from '../reusables';
 import { CircleUserRound, Handbag } from 'lucide-react';
 import { FiHeart } from 'react-icons/fi';
+import Logo from '../reusables/Logo/LogoWhite';
 const NavMiddle = () => {
 	const [showCart, setShowCart] = useState(false);
 	const [searchVal, setSearchVal] = useState('');
@@ -19,16 +20,9 @@ const NavMiddle = () => {
 	return (
 		<>
 			<div className='grid grid-cols-3 items-center'>
-				<div className='h-[48px]'>
+				<div className='max-w-[240px] h-[48px]'>
 					<Link href='/'>
-						<Image
-							src='/logo.png'
-							width={0}
-							height={0}
-							sizes='(max-width: 768px)'
-							alt='logo image'
-							className='w-auto h-full object-contain'
-						/>
+						<LogoWhite />
 					</Link>
 				</div>
 
