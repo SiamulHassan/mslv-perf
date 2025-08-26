@@ -2,7 +2,6 @@
 import { Container, Sidebar } from '@/components/reusables';
 import React from 'react';
 import BannerSlider from './BannerSlider';
-import { Menu } from 'lucide-react';
 import { categoriesData } from '@/app/api/fakeApi/menuData';
 import FeaturesBar from './FeaturesBar';
 
