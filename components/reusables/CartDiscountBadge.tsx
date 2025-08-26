@@ -1,15 +1,15 @@
-import React from 'react'
+import React from 'react';
 
 type Props = {
-  discount: number;
-}
+	discount: number;
+};
 
 const CartDiscountBadge = ({ discount }: Props) => {
-  return (
-    <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-md">
-      -{discount}%
-    </span>
-  )
-}
+	return (
+		<span className='absolute top-2 left-2 bg-red-500/90 text-white text-xs font-bold px-4 py-1'>
+			-{discount}%
+		</span>
+	);
+};
 
-export default CartDiscountBadge
+export default CartDiscountBadge;

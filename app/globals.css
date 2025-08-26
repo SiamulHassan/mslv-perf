@@ -12,7 +12,7 @@
 	--colorBlack: #000;
 	--font-primary: 'Poppins', sans-serif;
 }
-@theme {
+@theme inline {
 	/* header styling starts */
 	--color-mainHeader: #008b8b;
 	--color-subHeader: #d8d8d8;
@@ -73,9 +73,10 @@
 } */
 
 body {
-	font-family: 'Poppins', sans-serif;
+	/* font-family: var(--font-primary); */
 	font-weight: 300;
-	background-color: var(--bodyColor);
+	background-color: #f0f0f0;
+	/* background-color: var(--bodyColor); */
 }
 .homeSlider .swiper-pagination-bullet {
 	background-color: var(--secondary-border); /* Change bullet color */

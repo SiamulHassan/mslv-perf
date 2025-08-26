@@ -2,6 +2,7 @@ import React from 'react';
 
 import { BsArrowRight } from 'react-icons/bs';
 import { Flex, ProductCards } from '../reusables';
+import Link from 'next/link';
 
 type dataProps = {
 	data?: Array<{
@@ -18,7 +19,7 @@ type dataProps = {
 const HomePageProducts = ({ data }: dataProps) => {
 	return (
 		<>
-			<Flex className='justify-between gap-4 flex-wrap mt-6'>
+			<Flex className='gap-6 flex-wrap'>
 				{data?.map(item => (
 					<ProductCards
 						key={item.id}
@@ -32,13 +33,13 @@ const HomePageProducts = ({ data }: dataProps) => {
 				))}
 			</Flex>
 
-			<Flex className='justify-end w-full my-15 font-primary'>
-				<a
+			<Flex className='justify-end w-full my-8 font-primary'>
+				<Link
 					href='#'
-					className='cursor-pointer hover:text-[#00d0b0] flex items-center gap-2 text-xl opacity-50'
+					className='cursor-pointer hover:text-[#009f9f] hover:opacity-100 flex items-center gap-2 text-xl opacity-50'
 				>
 					View More <BsArrowRight />
-				</a>
+				</Link>
 			</Flex>
 		</>
 	);

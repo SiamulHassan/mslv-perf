@@ -9,10 +9,10 @@ const CategoriesDropdown = () => {
 		<div className='relative h-full'>
 			<button
 				onClick={() => setIsOpen(!isOpen)}
-				className='flex items-center gap-2 bg-gray-700 hover:bg-gray-800 text-white px-4 py-[10px] transition-colors duration-200'
+				className='flex items-center gap-2 bg-categoryBtn text-white px-4 py-[14px] transition-colors duration-200'
 			>
 				<Menu size={16} />
-				<span className='font-medium text-sm'>ALL CATEGORIES</span>
+				<span className='font-bold text-sm uppercase'>ALL CATEGORIES</span>
 				<ChevronDown
 					size={14}
 					className={`transition-transform duration-200 ${

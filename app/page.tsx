@@ -1,22 +1,26 @@
-import { BannerMenu, CategoryBadges, Container } from '@/components';
+import {
+	BannerMenu,
+	CategoryBadges,
+	Container,
+	Subscription,
+} from '@/components';
 import HomePageProducts from '@/components/homepage/HomePageProducts';
 import Layout from '@/components/layout/Layout';
 import Header from '@/components/navbar/secondaryNav/HeaderNav';
-import cartData from '@/lib/cartData';
+import cartData from '@/app/api/fakeApi/cartData';
 import Image from 'next/image';
 import { CgNotes } from 'react-icons/cg';
+import TopCategories from '@/components/homepage/top-categories/TopCategories';
 
 export default function Home() {
 	return (
 		<>
 			<Layout>
-				<nav className='bg-subHeader'>
-					<Container>
-						<Header />
-					</Container>
-				</nav>
 				<BannerMenu />
 				<Container>
+					<TopCategories />
+				</Container>
+				<Container className='px-12'>
 					{/* new arrival */}
 					<CategoryBadges
 						className='bg-[#00c896]'
@@ -70,6 +74,9 @@ export default function Home() {
 						icon={<CgNotes />}
 					/>
 					<HomePageProducts data={cartData['Top Rated']} />
+					<div className='bg-white mb-16 py-8'>
+						<Subscription />
+					</div>
 				</Container>
 			</Layout>
 		</>

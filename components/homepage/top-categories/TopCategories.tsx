@@ -1,0 +1,23 @@
+import { topCategoriesData } from '@/app/api/fakeApi/topCategoryData';
+import TopCatCard from './TopCatCard';
+
+const TopCategories = () => {
+	return (
+		<section className='py-12'>
+			<div className=''>
+				{/* Title */}
+				<h2 className='text-[28px] font-bold mb-2'>Top Categories</h2>
+				<hr className='border-gray-300 mb-6' />
+
+				{/* Categories grid */}
+				<div className='flex flex-wrap gap-14'>
+					{topCategoriesData?.map((cat: any) => (
+						<TopCatCard key={cat.id} category={cat} />
+					))}
+				</div>
+			</div>
+		</section>
+	);
+};
+
+export default TopCategories;

@@ -1,5 +1,5 @@
 'use client';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Truck } from 'lucide-react';
 import { useState } from 'react';
 
 const ActionButtons = () => {
@@ -7,12 +7,15 @@ const ActionButtons = () => {
 	const [currencyOpen, setCurrencyOpen] = useState(false);
 
 	return (
-		<div className='flex items-center space-x-4 justify-self-end'>
+		<div className='flex items-center space-x-2 justify-self-end'>
 			{/* Order Tracking */}
 			<button className='flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-teal-600 transition-colors duration-200'>
-				<div className='w-2 h-2 bg-red-500 rounded-full'></div>
+				<div className='flex justify-center items-center w-[20px] h-[20px] bg-red-400 rounded-full'>
+					<Truck className='w-[14px] h-[14px] text-white' />
+				</div>
 				Order Tracking
 			</button>
+			<div className='w-[1.8px] h-[28px] bg-[#adadad]'></div>
 
 			{/* Currency Dropdown */}
 			<div className='relative'>
@@ -20,7 +23,7 @@ const ActionButtons = () => {
 					onClick={() => setCurrencyOpen(!currencyOpen)}
 					className='flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-teal-600 transition-colors duration-200'
 				>
-					<span className='w-4 h-3 bg-green-600 rounded-sm mr-1'></span>
+					{/* <span className='w-4 h-3 bg-green-600 rounded-sm mr-1'></span> */}
 					BDT ৳
 					<ChevronDown
 						size={14}
@@ -34,18 +37,18 @@ const ActionButtons = () => {
 					<div className='absolute top-full right-0 mt-1 w-32 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
 						<div className='py-1'>
 							<button className='w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2'>
-								<span className='w-4 h-3 bg-green-400 rounded-sm'></span>
+								{/* <span className='w-4 h-3 bg-green-400 rounded-sm'></span> */}
 								BDT ৳
 							</button>
 							<button className='w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2'>
-								<span className='w-4 h-3 bg-blue-600 rounded-sm'></span>
+								{/* <span className='w-4 h-3 bg-blue-600 rounded-sm'></span> */}
 								USD $
 							</button>
 						</div>
 					</div>
 				)}
 			</div>
-
+			<div className='w-[1.8px] h-[28px] bg-[#adadad]'></div>
 			{/* Language Dropdown */}
 			<div className='relative'>
 				<button

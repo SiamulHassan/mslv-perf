@@ -13,7 +13,7 @@ export default function FeatureItem({
 	description,
 }: FeatureItemProps) {
 	return (
-		<div className='flex items-start gap-3 px-4 py-6 border-r last:border-r-0 border-gray-200'>
+		<div className='flex items-start gap-3 px-4 py-6 border-r last:border-r-0 border-subHeader'>
 			<Icon className='text-3xl text-stickyHeader' />
 			<div>
 				<h4 className='text-sm font-bold'>{title}</h4>

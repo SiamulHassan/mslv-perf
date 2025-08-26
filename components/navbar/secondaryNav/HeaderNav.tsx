@@ -8,7 +8,7 @@ const Header = () => {
 		<header className='w-full'>
 			{/* Main Header */}
 			<div className=''>
-				<div className='grid grid-cols-3 w-full'>
+				<div className='grid grid-cols-[0.5fr_1fr_1fr] w-full'>
 					{/* Categories Dropdown */}
 					<CategoriesDropdown />
 
