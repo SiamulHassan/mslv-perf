@@ -9,3 +9,4 @@ export { default as ProductCards } from './ProductCards';
 export { default as CartButton } from './CartButton';
 export { default as CartDiscountBadge } from './CartDiscountBadge';
 export { default as CategoryBadges } from './CategoryBadges';
+export { default as ShopProductCard } from './ShopProductCard';

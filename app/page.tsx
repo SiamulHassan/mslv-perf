@@ -1,4 +1,9 @@
-import { BannerMenu, CategoryBadges, Container } from '@/components';
+import {
+	BannerMenu,
+	CategoryBadges,
+	Container,
+	Subscription,
+} from '@/components';
 import HomePageProducts from '@/components/homepage/HomePageProducts';
 import Layout from '@/components/layout/Layout';
 import Header from '@/components/navbar/secondaryNav/HeaderNav';
@@ -11,11 +16,6 @@ export default function Home() {
 	return (
 		<>
 			<Layout>
-				<nav className='bg-subHeader'>
-					<Container>
-						<Header />
-					</Container>
-				</nav>
 				<BannerMenu />
 				<Container>
 					<TopCategories />
@@ -74,6 +74,9 @@ export default function Home() {
 						icon={<CgNotes />}
 					/>
 					<HomePageProducts data={cartData['Top Rated']} />
+					<div className='bg-white mb-16 py-8'>
+						<Subscription />
+					</div>
 				</Container>
 			</Layout>
 		</>

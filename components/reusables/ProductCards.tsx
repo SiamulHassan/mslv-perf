@@ -45,7 +45,7 @@ const ProductCards = ({
 
 			{/* Product Info */}
 			<div className='p-4 font-primary '>
-				<h3 className='text-xl font-semibold text-gray-800 text-center'>
+				<h3 className='text-xl font-semibold text-gray-800 text-center line-clamp-1'>
 					{title}
 				</h3>
 
