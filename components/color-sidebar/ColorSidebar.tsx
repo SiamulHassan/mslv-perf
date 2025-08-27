@@ -118,7 +118,7 @@ const ColorSidebar = ({ children }: { children: React.ReactNode }) => {
 				updatePriceRange,
 			}}
 		>
-			<div className='border-r border-subHeader w-full lg:max-w-[300px]'>
+			<div className='border-r border-subHeader w-full lg:max-w-[300px] h-full'>
 				{children}
 			</div>
 		</SidebarContext.Provider>
@@ -287,7 +287,7 @@ const ColorFilter = () => {
 	const selected = selectedFilters['COLOR'] || [];
 
 	return (
-		<div className='py-4'>
+		<div className='py-4 w-[95%]'>
 			<div className='flex justify-between items-center pb-4'>
 				<h3 className='font-medium text-base'>Color</h3>
 				<button onClick={() => setOpen(!open)}>
@@ -384,7 +384,7 @@ const MenuItems = ({
 
 	return (
 		<div className='border-b border-gray-200'>
-			<div className='flex justify-between items-center px-4 py-3'>
+			<div className='flex justify-between items-center'>
 				<h3 className='font-medium text-base'>{title}</h3>
 				<button onClick={() => setOpen(!open)}>
 					{open ? <Minus size={16} /> : <ChevronDown size={16} />}

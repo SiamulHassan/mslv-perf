@@ -9,7 +9,7 @@ const ShopPage = () => {
 		<Layout>
 			<Container>
 				<div className='grid grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8 mb-12'>
-					<div className='w-full'>
+					<div className='w-full h-full'>
 						<ShopPageSidebar />
 					</div>
 					<div>
