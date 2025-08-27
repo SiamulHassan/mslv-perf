@@ -27,7 +27,7 @@ const ProductCards = ({
 		<div className='p-4 bg-white rounded-xl shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200'>
 			{/* Image & Discount */}
 			<div className='relative'>
-				{discount && <CartDiscountBadge discount={discount} />}
+				{discount ? <CartDiscountBadge discount={discount} /> : null}
 				<Flex className='absolute flex-col top-2 right-2 gap-2'>
 					<button className='flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'>
 						<BiHeart className='text-gray-500 text-[16px]' />

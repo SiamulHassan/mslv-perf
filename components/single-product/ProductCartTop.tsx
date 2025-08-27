@@ -1,0 +1,17 @@
+import React from 'react';
+import { Container, Flex } from '../reusables';
+import ProductImageArea from './ProductImageArea';
+import ProductCartDetails from './ProductCartDetails';
+
+type Props = {};
+
+const ProductCartTop = (props: Props) => {
+	return (
+		<Flex className='flex-col md:flex-row gap-10 pb-10 border-b-2 border-[#00000066]'>
+			<ProductImageArea />
+			<ProductCartDetails />
+		</Flex>
+	);
+};
+
+export default ProductCartTop;

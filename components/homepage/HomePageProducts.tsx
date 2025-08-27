@@ -25,7 +25,7 @@ const HomePageProducts = ({ data }: dataProps) => {
 						key={item.id}
 						title={item.title}
 						image={item.image}
-						discount={item.discount}
+						discount={item?.discount}
 						rating={item.rating}
 						price={item.price}
 						oldPrice={item.oldPrice}
