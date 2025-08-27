@@ -8,6 +8,21 @@
 	box-sizing: border-box;
 }
 
+/*
+
+
+primary font => 300 / 500  16px 
+secondary font => 300 / 500 / 700 14px 
+small font => 300  12px 
+
+font-tertiary => 24px normal (view more and subscription)
+
+primaryHeading => 600 28px 
+secondaryHeading => 600 / 500 20px 
+
+
+*/
+
 :root {
 	--colorWhite: #fff;
 	--colorBlack: #000;

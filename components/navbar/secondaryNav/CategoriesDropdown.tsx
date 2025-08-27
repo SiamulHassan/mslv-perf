@@ -1,4 +1,5 @@
 'use client';
+import { PrimaryText, SecondaryText } from '@/components/reusables';
 import { ChevronDown, Menu } from 'lucide-react';
 import { useState } from 'react';
 
@@ -19,7 +20,9 @@ const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 			>
 				<div className='flex gap-2 items-center'>
 					<Menu size={16} />
-					<span className='font-bold text-base uppercase'>ALL CATEGORIES</span>
+					<PrimaryText className='uppercase text-white font-semibold'>
+						ALL CATEGORIES
+					</PrimaryText>
 				</div>
 				<ChevronDown
 					size={14}
@@ -33,30 +36,26 @@ const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 			{isOpen && (
 				<div className='absolute top-full left-0 mt-1 w-64 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
 					<div className='py-2'>
-						<a
-							href='#'
-							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
-						>
-							T-shirt
-						</a>
-						<a
-							href='#'
-							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
-						>
-							Sweashirts & Hoodies
-						</a>
-						<a
-							href='#'
-							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
-						>
-							Polo Shirt
-						</a>
-						<a
-							href='#'
-							className='block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50'
-						>
-							Youth
-						</a>
+						<PrimaryText className='hover:bg-gray-50'>
+							<a href='#' className='block px-4 py-2'>
+								Mens Fashion
+							</a>
+						</PrimaryText>
+						<PrimaryText className='hover:bg-gray-50'>
+							<a href='#' className='block px-4 py-2'>
+								Womens Fashion
+							</a>
+						</PrimaryText>
+						<PrimaryText className='hover:bg-gray-50'>
+							<a href='#' className='block px-4 py-2'>
+								Kids Fashion
+							</a>
+						</PrimaryText>
+						<PrimaryText className='hover:bg-gray-50'>
+							<a href='#' className='block px-4 py-2'>
+								Family
+							</a>
+						</PrimaryText>
 					</div>
 				</div>
 			)}

@@ -23,8 +23,8 @@ export default function Subscription() {
                              px-6 md:px-10 lg:px-12 
                              py-3 md:py-3 
                              bg-[#ff004f] text-white 
-                             text-sm sm:text-base md:text-lg lg:text-xl 
-                             font-medium 
+                             text-[24px]
+                             font-normal 
                              rounded-full sm:rounded-r-full sm:rounded-l-none 
                              hover:bg-pink-700 transition'
 					>

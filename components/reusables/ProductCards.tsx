@@ -29,11 +29,11 @@ const ProductCards = ({
 			<div className='relative'>
 				{discount && <CartDiscountBadge discount={discount} />}
 				<Flex className='absolute flex-col top-2 right-2 gap-2'>
-					<button className=' bg-white p-1 rounded-full shadow'>
-						<BiHeart className='text-gray-500 text-xl' />
+					<button className='flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'>
+						<BiHeart className='text-gray-500 text-[16px]' />
 					</button>
-					<button className=' bg-white p-1 rounded-full shadow'>
-						<CgEye className='text-gray-500 text-xl' />
+					<button className='flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'>
+						<CgEye className='text-gray-500 text-[16px]' />
 					</button>
 				</Flex>
 				<img
