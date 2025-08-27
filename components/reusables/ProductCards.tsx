@@ -24,7 +24,7 @@ const ProductCards = ({
 	oldPrice,
 }: ProductCardProps) => {
 	return (
-		<div className='w-[360px] p-5 bg-white rounded-xl shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200'>
+		<div className='p-4 bg-white rounded-xl shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200'>
 			{/* Image & Discount */}
 			<div className='relative'>
 				{discount && <CartDiscountBadge discount={discount} />}
@@ -44,7 +44,7 @@ const ProductCards = ({
 			</div>
 
 			{/* Product Info */}
-			<div className='p-4 font-primary '>
+			<div className='px-4 pt-4 font-primary'>
 				<h3 className='text-xl font-semibold text-gray-800 text-center line-clamp-1'>
 					{title}
 				</h3>

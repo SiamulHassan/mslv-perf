@@ -23,7 +23,7 @@ const ShopPage = () => {
 								data={(cartData['New Arrivals'], cartData['Upcoming Stock'])}
 							/> */}
 
-							<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10'>
+							<div className='grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10'>
 								{data?.map(item => (
 									<ShopProductCard
 										key={item.id}

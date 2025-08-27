@@ -19,7 +19,7 @@ type dataProps = {
 const HomePageProducts = ({ data }: dataProps) => {
 	return (
 		<>
-			<Flex className='gap-6 flex-wrap'>
+			<div className='grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6'>
 				{data?.map(item => (
 					<ProductCards
 						key={item.id}
@@ -31,7 +31,7 @@ const HomePageProducts = ({ data }: dataProps) => {
 						oldPrice={item.oldPrice}
 					/>
 				))}
-			</Flex>
+			</div>
 
 			<Flex className='justify-end w-full my-8 font-primary'>
 				<Link
