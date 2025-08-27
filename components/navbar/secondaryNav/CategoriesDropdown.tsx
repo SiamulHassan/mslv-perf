@@ -2,14 +2,20 @@
 import { ChevronDown, Menu } from 'lucide-react';
 import { useState } from 'react';
 
-const CategoriesDropdown = () => {
+// 1b6060
+type CategoryDropdownProps = {
+	scrolled?: boolean;
+};
+const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
 		<div className='relative h-full w-[260px]'>
 			<button
 				onClick={() => setIsOpen(!isOpen)}
-				className='w-full flex justify-between items-center gap-2 bg-categoryBtn text-white px-4 py-[14px] transition-colors duration-200'
+				className={`w-full flex justify-between items-center gap-2 ${
+					scrolled ? 'bg-[#1b6060]' : 'bg-categoryBtn'
+				} text-white px-4 py-[14px] transition-colors duration-200`}
 			>
 				<div className='flex gap-2 items-center'>
 					<Menu size={16} />

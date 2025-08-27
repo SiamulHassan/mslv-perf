@@ -8,6 +8,7 @@ import { IoSearchOutline } from 'react-icons/io5';
 import { GoHistory } from 'react-icons/go';
 import { PiShoppingCartLight } from 'react-icons/pi';
 import { useRouter } from 'next/navigation';
+import Header from './secondaryNav/HeaderNav';
 
 const Navbar = () => {
 	const [scrolled, setScrolled] = useState(false);
@@ -35,15 +36,21 @@ const Navbar = () => {
 
 			{/* if scrolled : Desktop  */}
 			<div
-				className={`hidden lg:block fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-mainHeader py-4 shadow-lg ${
+				className={`hidden lg:block fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-mainHeader shadow-lg ${
 					scrolled ? 'top-0' : 'top-[-180px]'
 				}`}
 			>
-				<div>
+				{/* version 1 -- not like them */}
+				{/* <div>
 					<Container>
 						<NavMiddle />
 					</Container>
-				</div>
+				</div> */}
+				<nav className='bg-mainHeader'>
+					<Container>
+						<Header scrolled={scrolled} />
+					</Container>
+				</nav>
 			</div>
 
 			{/* mobile version */}

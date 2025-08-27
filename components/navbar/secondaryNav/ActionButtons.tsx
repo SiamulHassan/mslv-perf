@@ -2,14 +2,18 @@
 import { ChevronDown, Truck } from 'lucide-react';
 import { useState } from 'react';
 
-const ActionButtons = () => {
+const ActionButtons = ({ scrolled }: any) => {
 	const [languageOpen, setLanguageOpen] = useState(false);
 	const [currencyOpen, setCurrencyOpen] = useState(false);
 
 	return (
 		<div className='flex items-center space-x-2 justify-self-end'>
 			{/* Order Tracking */}
-			<button className='flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-teal-600 transition-colors duration-200'>
+			<button
+				className={`flex items-center gap-2 text-sm font-medium ${
+					scrolled ? 'text-white' : 'text-gray-700'
+				} hover:text-teal-600 transition-colors duration-200`}
+			>
 				<div className='flex justify-center items-center w-[20px] h-[20px] bg-red-400 rounded-full'>
 					<Truck className='w-[14px] h-[14px] text-white' />
 				</div>
@@ -21,7 +25,9 @@ const ActionButtons = () => {
 			<div className='relative'>
 				<button
 					onClick={() => setCurrencyOpen(!currencyOpen)}
-					className='flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-teal-600 transition-colors duration-200'
+					className={`flex items-center gap-1 text-sm font-medium ${
+						scrolled ? 'text-white' : 'text-gray-700'
+					} hover:text-teal-600 transition-colors duration-200`}
 				>
 					{/* <span className='w-4 h-3 bg-green-600 rounded-sm mr-1'></span> */}
 					BDT ৳
@@ -53,7 +59,9 @@ const ActionButtons = () => {
 			<div className='relative'>
 				<button
 					onClick={() => setLanguageOpen(!languageOpen)}
-					className='flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-teal-600 transition-colors duration-200'
+					className={`flex items-center gap-1 text-sm font-medium ${
+						scrolled ? 'text-white' : 'text-gray-700'
+					} hover:text-teal-600 transition-colors duration-200`}
 				>
 					ENG
 					<ChevronDown
