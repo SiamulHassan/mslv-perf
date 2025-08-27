@@ -19,7 +19,7 @@ const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 			>
 				<div className='flex gap-2 items-center'>
 					<Menu size={16} />
-					<span className='font-bold text-sm uppercase'>ALL CATEGORIES</span>
+					<span className='font-bold text-base uppercase'>ALL CATEGORIES</span>
 				</div>
 				<ChevronDown
 					size={14}

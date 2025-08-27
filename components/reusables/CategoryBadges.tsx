@@ -17,9 +17,9 @@ const CategoryBadges = ({
 	return (
 		<>
 			<Flex
-				className={`items-center gap-6 pl-6 p-[2px] w-fit font-primary font-semibold text-2xl text-[#ffffff] ${className}`}
+				className={`items-center gap-6 p-[2px] w-fit font-primary font-semibold text-[28px] text-[#ffffff] ${className}`}
 			>
-				{label}
+				<span className='inline-block pl-4'>{label}</span>
 				<span className={`p-2 bg-[#ffffff] ${iconColor}`}>{icon}</span>
 			</Flex>
 

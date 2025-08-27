@@ -45,38 +45,38 @@ const ProductCards = ({
 
 			{/* Product Info */}
 			<div className='px-4 pt-4 font-primary'>
-				<h3 className='text-xl font-semibold text-gray-800 text-center line-clamp-1'>
+				<h3 className='text-[20px] font-bold text-gray-800 text-center line-clamp-2 h-[54px]'>
 					{title}
 				</h3>
 
 				{/* Rating */}
-				<Flex className='justify-center items-center gap-1 text-yellow-500 text-sm my-2'>
+				<Flex className='justify-center items-center gap-[2px] text-yellow-500 text-sm my-6'>
 					{Array.from({ length: 5 }).map((_, i) => (
 						<BiStar
 							key={i}
-							size={16}
+							size={24}
 							className={
 								i < Math.floor(rating) ? 'fill-yellow-500' : 'text-gray-300'
 							}
 						/>
 					))}
-					<span className='text-gray-600 ml-1'>({rating.toFixed(1)})</span>
+					<span className='text-gray-600 ml-2'>({rating.toFixed(1)})</span>
 				</Flex>
 
 				{/* Price */}
-				<Flex className='justify-center items-center gap-2 mb-3'>
+				<Flex className='justify-center items-center gap-2 mb-6'>
 					{oldPrice && (
-						<span className='line-through text-gray-400 text-sm'>
+						<span className='font-semibold line-through text-gray-400 text-[14px]'>
 							৳ {oldPrice.toFixed(2)}
 						</span>
 					)}
-					<span className='text-green-600 font-bold text-lg'>
+					<span className='text-green-600 font-bold text-[20px]'>
 						৳ {price.toFixed(2)}
 					</span>
 				</Flex>
 
 				{/* Buttons */}
-				<Flex className='gap-2 justify-between'>
+				<Flex className='gap-4 justify-between'>
 					<CartButton
 						buttonColor='bg-[#009f9f] hover:bg-[#00d0b0]'
 						buttonName='Order Now'
