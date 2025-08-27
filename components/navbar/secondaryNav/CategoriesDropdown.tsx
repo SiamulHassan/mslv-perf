@@ -6,13 +6,15 @@ const CategoriesDropdown = () => {
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
-		<div className='relative h-full'>
+		<div className='relative h-full w-[260px]'>
 			<button
 				onClick={() => setIsOpen(!isOpen)}
-				className='flex items-center gap-2 bg-categoryBtn text-white px-4 py-[14px] transition-colors duration-200'
+				className='w-full flex justify-between items-center gap-2 bg-categoryBtn text-white px-4 py-[14px] transition-colors duration-200'
 			>
-				<Menu size={16} />
-				<span className='font-bold text-sm uppercase'>ALL CATEGORIES</span>
+				<div className='flex gap-2 items-center'>
+					<Menu size={16} />
+					<span className='font-bold text-sm uppercase'>ALL CATEGORIES</span>
+				</div>
 				<ChevronDown
 					size={14}
 					className={`transition-transform duration-200 ${

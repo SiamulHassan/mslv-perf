@@ -2,13 +2,16 @@ import { Container, ShopProductCard } from '@/components';
 import Layout from '@/components/layout/Layout';
 import React from 'react';
 import cartData from '../api/fakeApi/cartData';
+import { ShopPageSidebar } from '@/components/shop-page';
 const data = [...cartData['New Arrivals'], ...cartData['Upcoming Stock']];
 const ShopPage = () => {
 	return (
 		<Layout>
 			<Container>
 				<div className='grid grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8 mb-12'>
-					<div className='bg-red-200 w-full h-4'></div>
+					<div className='w-full'>
+						<ShopPageSidebar />
+					</div>
 					<div>
 						<img
 							src='/locals/shop/shop-banner.png'
@@ -20,7 +23,7 @@ const ShopPage = () => {
 								data={(cartData['New Arrivals'], cartData['Upcoming Stock'])}
 							/> */}
 
-							<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-10'>
+							<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10'>
 								{data?.map(item => (
 									<ShopProductCard
 										key={item.id}

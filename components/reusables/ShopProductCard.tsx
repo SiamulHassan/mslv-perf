@@ -24,7 +24,7 @@ const ShopProductCard = ({
 	oldPrice,
 }: any) => {
 	return (
-		<div className='w-[300px] bg-white shadow-xl border border-[#DBDBDB] hover:ring-4 hover:ring-[#009f9f] duration-200'>
+		<div className='max-w-[300px] bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200'>
 			{/* Image & Discount */}
 			<div className='relative'>
 				{discount && <CartDiscountBadge discount={discount} />}
