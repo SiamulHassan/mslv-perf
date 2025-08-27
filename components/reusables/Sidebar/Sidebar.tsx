@@ -60,9 +60,7 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 
 	// Separate parent & subcategories
 	const parents = data?.filter((cat: any) => !cat.parentCategory);
-	console.log('parnt:', parents);
 	const subcategories = data?.filter((cat: any) => cat.parentCategory);
-	console.log('sub cates:', subcategories);
 	// Track which parent is expanded
 	const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -102,7 +100,7 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 								isMobile ? 'border-0' : 'border border-b-0 border-subHeader'
 							}`}
 						>
-							{parents?.map((parent: any) => {
+							{parents?.map((parent: any, index: number) => {
 								const childSubs = subcategories?.filter(
 									(sub: any) => sub.parentCategory?._id === parent._id
 								);
@@ -110,7 +108,7 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 								const isExpanded = expanded === parent?._id;
 								// for now keep isExpanded color black cause no other color was mentioned.
 								return (
-									<li key={parent._id} className='relative'>
+									<li key={index} className='relative'>
 										<div
 											className={`border-b border-subHeader ${
 												isMobile ? 'py-3' : 'py-4 px-3'
@@ -122,7 +120,7 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 											onClick={() => hasSub && toggleExpand(parent._id)}
 										>
 											{isMobile ? (
-												<p
+												<div
 													className={`uppercase font-primary ${
 														isExpanded ? 'text-mainHeader' : 'text-black'
 													} hover:text-secondaryColor`}
@@ -137,9 +135,9 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 													) : (
 														<p className='font-primary'>{parent?.name}</p>
 													)}
-												</p>
+												</div>
 											) : (
-												<p
+												<div
 													className={`font-primary flex gap-3 items-center ${
 														isExpanded ? 'text-mainHeader' : 'text-primaryText'
 													} hover:text-secondaryColor`}
@@ -159,11 +157,11 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 															<p className='font-primary'>{parent?.name}</p>
 														</Link>
 													) : (
-														<p className='font-primary font-light tracking-wide text-[16px]'>
+														<p className='font-primaryFont font-light tracking-wide text-[16px]'>
 															{parent?.name}
 														</p>
 													)}
-												</p>
+												</div>
 											)}
 											{hasSub &&
 												(isExpanded ? (
@@ -255,158 +253,3 @@ Sidebar.MenuHeading = MenuHeading;
 Sidebar.MenuItems = MenuItems;
 
 export default Sidebar;
-// const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
-// 	// style based on if sidebar menu is in mobile (isMobile)
-
-// 	const { isOpen, hoverable, setIsOpen } = useNavContext();
-
-// 	// Separate parent & subcategories
-// 	const parents = data?.filter((cat: any) => !cat.parentCategory);
-// 	console.log('parnt:', parents);
-// 	const subcategories = data?.filter((cat: any) => cat.parentCategory);
-
-// 	// Track which parent is expanded
-// 	const [expanded, setExpanded] = useState<string | null>(null);
-
-// 	const toggleExpand = (id: string) => {
-// 		setExpanded(prev => (prev === id ? null : id));
-// 	};
-
-// 	// styles isMobile
-
-// 	return (
-// 		<div
-// 			className={`transition-all duration-300 overflow-hidden
-//         ${
-// 					hoverable === true
-// 						? 'absolute top-[44px] left-0 w-full z-[20] bg-white' // Always absolute for hoverable
-// 						: 'relative z-[1]'
-// 				}
-//         ${
-// 					isOpen
-// 						? 'opacity-100 visible pointer-events-auto translate-y-0 max-h-[1000px]'
-// 						: 'opacity-0 invisible pointer-events-none translate-y-[-10px] max-h-0'
-// 				}`}
-// 		>
-// 			<ul
-// 				className={`${
-// 					isMobile
-// 						? 'border-0'
-// 						: 'border border-subHeader divide-y divide-subHeader'
-// 				}`}
-// 			>
-// {parents?.map((parent: any) => {
-// 	const childSubs = subcategories?.filter(
-// 		(sub: any) => sub.parentCategory?._id === parent._id
-// 	);
-// 	const hasSub = childSubs?.length > 0;
-// 	const isExpanded = expanded === parent?._id;
-// 	// for now keep isExpanded color black cause no other color was mentioned.
-// 	return (
-// 		<li key={parent._id}>
-// 			{/* Parent Row */}
-// <div
-// 	className={`${
-// 		isMobile ? 'py-3' : 'p-3'
-// 	} flex justify-between items-center cursor-pointer hover:text-secondaryColor ${
-// 		hasSub ? 'font-medium' : ''
-// 	} ${isExpanded ? 'text-black' : 'text-primaryColor'}`}
-// 	onClick={() => hasSub && toggleExpand(parent._id)}
-// >
-// 	{isMobile ? (
-// 		<p
-// 			className={`uppercase font-primary ${
-// 				isExpanded ? 'text-black' : 'text-primaryColor'
-// 			} hover:text-secondaryColor`}
-// 		>
-// 			{/* {parent?.icon && (
-// 				<parent.icon size={18} className='text-red-500' />
-// 			)} */}
-// 			{pagetype == 'brand' ? (
-// 				<Link href={`/brands/${parent?.name}`}>
-// 					{parent?.name}
-// 				</Link>
-// 			) : (
-// 				parent?.name
-// 			)}
-// 		</p>
-// 	) : (
-// 		<p
-// 			className={`font-primary flex gap-3 items-center ${
-// 				isExpanded ? 'text-black' : 'text-primaryColor'
-// 			} hover:text-secondaryColor`}
-// 		>
-// 			{parent?.icon && (
-// 				<parent.icon size={18} className='text-black' />
-// 			)}
-// 			{pagetype == 'brand' ? (
-// 				<Link href={`/brands/${parent?.name}`}>
-// 					{parent?.name}
-// 				</Link>
-// 			) : (
-// 				parent?.name
-// 			)}
-// 		</p>
-// 	)}
-// 	{hasSub &&
-// 		(isExpanded ? (
-// 			<ChevronDown size={16} />
-// 		) : (
-// 			<ChevronRight size={16} />
-// 		))}
-// 			</div>
-
-// 							{/* Subcategories */}
-// 							{hasSub && isExpanded && (
-// 								<ul className='divide-y divide-subHeader'>
-// 									{childSubs?.map((sub: any) => (
-// 										<li
-// 											key={sub?._id}
-// 											className={`${
-// 												isMobile
-// 													? 'pl-6 p-2 border-0'
-// 													: 'pl-6 p-2 border-subHeader first:border-t'
-// 											}`}
-// 										>
-// 											{sub?.name?.includes('All') ||
-// 											sub?.name?.includes('all') ? (
-// 												<Link
-// 													href={`/${pagetype}/${slugify(parent?.name)}`}
-// 													className='block'
-// 												>
-// 													<p
-// 														className={`font-primary ${
-// 															isMobile ? 'uppercase' : 'hover:text-primaryColor'
-// 														}`}
-// 													>
-// 														{sub?.name}
-// 													</p>
-// 												</Link>
-// 											) : (
-// 												<Link
-// 													href={`/${pagetype}/${slugify(sub?.name)}`}
-// 													className='block'
-// 												>
-// 													<p
-// 														className={`font-primary flex gap-2 items-center ${
-// 															isMobile ? 'uppercase' : 'hover:text-primaryColor'
-// 														}`}
-// 													>
-// 														{sub?.icon && (
-// 															<sub.icon size={18} className='text-black' />
-// 														)}
-// 														{sub?.name}
-// 													</p>
-// 												</Link>
-// 											)}
-// 										</li>
-// 									))}
-// 								</ul>
-// 							)}
-// 						</li>
-// 					);
-// 				})}
-// 			</ul>
-// 		</div>
-// 	);
-// };

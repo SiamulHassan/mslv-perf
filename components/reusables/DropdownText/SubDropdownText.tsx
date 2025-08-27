@@ -1,11 +1,7 @@
-import React from 'react'
+import React from 'react';
 
 const SubDropdownText = () => {
-  return (
-    <div>
-      
-    </div>
-  )
-}
+	return <div>er</div>;
+};
 
-export default SubDropdownText
+export default SubDropdownText;

@@ -1,10 +1,9 @@
-import { Container, Flex, ProductCards, ShopProductCard } from '@/components';
-import HomePageProducts from '@/components/homepage/HomePageProducts';
+import { Container, ShopProductCard } from '@/components';
 import Layout from '@/components/layout/Layout';
 import React from 'react';
 import cartData from '../api/fakeApi/cartData';
 const data = [...cartData['New Arrivals'], ...cartData['Upcoming Stock']];
-const page = () => {
+const ShopPage = () => {
 	return (
 		<Layout>
 			<Container>
@@ -42,4 +41,4 @@ const page = () => {
 	);
 };
 
-export default page;
+export default ShopPage;
