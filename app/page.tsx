@@ -6,9 +6,7 @@ import {
 } from '@/components';
 import HomePageProducts from '@/components/homepage/HomePageProducts';
 import Layout from '@/components/layout/Layout';
-import Header from '@/components/navbar/secondaryNav/HeaderNav';
 import cartData from '@/app/api/fakeApi/cartData';
-import Image from 'next/image';
 import { CgNotes } from 'react-icons/cg';
 import TopCategories from '@/components/homepage/top-categories/TopCategories';
 

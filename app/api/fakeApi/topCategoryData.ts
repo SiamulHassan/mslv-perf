@@ -27,17 +27,17 @@ export const topCategoriesData: any[] = [
 		image: '/locals/top-categories/topcat-5.png',
 	},
 	{
-		id: '5',
+		id: '6',
 		name: 'Ramadan',
 		image: '/locals/top-categories/topcat-6.png',
 	},
 	{
-		id: '5',
+		id: '7',
 		name: 'Ramadan',
 		image: '/locals/top-categories/topcat-7.png',
 	},
 	{
-		id: '5',
+		id: '8',
 		name: 'Ramadan',
 		image: '/locals/top-categories/topcat-8.png',
 	},

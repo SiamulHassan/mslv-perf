@@ -9,9 +9,11 @@ import { PiShoppingCartLight } from 'react-icons/pi';
 import { GoSearch } from 'react-icons/go';
 import { useRouter } from 'next/navigation';
 import { Container, Flex, InputField, LogoWhite } from '../reusables';
-import { CircleUserRound, Handbag } from 'lucide-react';
 import { FiHeart } from 'react-icons/fi';
 import Logo from '../reusables/Logo/LogoWhite';
+import { BsHandbag } from 'react-icons/bs';
+import { LuCircleUserRound } from 'react-icons/lu';
+// import { CircleUserRound, Handbag } from 'lucide-react';
 const NavMiddle = () => {
 	const [showCart, setShowCart] = useState(false);
 	const [searchVal, setSearchVal] = useState('');
@@ -42,7 +44,7 @@ const NavMiddle = () => {
 				<Flex className='justify-end'>
 					<Flex className='items-center gap-6 relative'>
 						<Flex className='gap-2'>
-							<Handbag className='w-[28px] h-[28px] text-white' />
+							<BsHandbag className='w-[28px] h-[28px] text-white' />
 						</Flex>
 						<Flex
 							className='cursor-pointer gap-2'
@@ -57,7 +59,7 @@ const NavMiddle = () => {
 						)} */}
 						</Flex>
 						<Flex className='gap-2'>
-							<CircleUserRound className='w-[28px] h-[28px] text-white' />
+							<LuCircleUserRound className='w-[28px] h-[28px] text-white' />
 						</Flex>
 					</Flex>
 				</Flex>
