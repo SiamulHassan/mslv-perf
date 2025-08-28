@@ -1,0 +1,5 @@
+export { default as CheckOutPage } from './CheckOutCompo'
+export { default as CheckOutArea } from './CheckOutArea'
+export { default as BillingDetails } from './BillingDetails'
+export { default as YourOrder } from './YourOrder'
+export { default as OrderSingleCart } from './OrderSingleCart'

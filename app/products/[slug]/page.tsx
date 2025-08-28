@@ -1,4 +1,3 @@
-
 import { Container } from '@/components';
 import Layout from '@/components/layout/Layout';
 import { ProductCartInfos, ProductCartTop } from '@/components/single-product';
@@ -8,7 +7,7 @@ import React from 'react';
 const SingleProductPage = () => {
 	return (
 		<Layout>
-			<Container>
+			<Container className='py-10'>
 				<ProductCartTop />
 				<ProductCartInfos />
 			</Container>

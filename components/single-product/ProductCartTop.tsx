@@ -4,7 +4,6 @@ import ProductImageArea from './ProductImageArea';
 import ProductCartDetails from './ProductCartDetails';
 
 type Props = {};
-
 const ProductCartTop = (props: Props) => {
 	return (
 		<Flex className='flex-col md:flex-row gap-10 pb-10 border-b-2 border-[#00000066]'>

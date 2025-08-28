@@ -11,3 +11,5 @@ export { default as CartButton } from './CartButton';
 export { default as CartDiscountBadge } from './CartDiscountBadge';
 export { default as CategoryBadges } from './CategoryBadges';
 export { default as ShopProductCard } from './ShopProductCard';
+export { default as SecondaryHead } from './SecondaryHead';
+export { default as Forminput } from './Forminput';

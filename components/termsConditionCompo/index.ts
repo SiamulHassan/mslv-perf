@@ -1,0 +1,7 @@
+export { default } from './TermsConditionCompo'
+export { default as TermsConditionHead } from './TermsConditionHead'
+export { default as OrderPolicy } from './OrderPolicy'
+export { default as PricingPolicy } from './PricingPolicy'
+export { default as DeliveryPolicy } from './DeliveryPolicy'
+export { default as ShippingPolicy } from './ShippingPolicy'
+export { default as TermsConditionBottom } from './TermsConditionBottom'
