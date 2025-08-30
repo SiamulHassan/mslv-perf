@@ -18,7 +18,7 @@ export default function Home() {
 				<Container>
 					<TopCategories />
 				</Container>
-				<Container className='px-0 lg:px-12'>
+				<Container className='px-[16px] lg:px-12'>
 					{/* new arrival */}
 					<CategoryBadges
 						className='bg-newArrivalBtn'
