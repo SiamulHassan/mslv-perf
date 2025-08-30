@@ -34,6 +34,7 @@ secondaryHeading => 600 / 500 20px
 	/* header styling starts */
 	--color-mainHeader: #008b8b;
 	--color-subHeader: #d8d8d8;
+	--color-textGray: #6a7282;
 	--color-categoryBtn: #353535;
 	--color-stickyHeader: #008b8b;
 	/* header styling ends */
@@ -52,11 +53,11 @@ secondaryHeading => 600 / 500 20px
 	--color-card-quicviewColor: #5f9ea0;
 	--color-card-orderNowBtn: #009f9f;
 	--color-card-addToCartBtn: #00d0b0;
-	--color-hover-comingSoonBtn: #6a5acd;
-	--color-bestSellerBtn: var(--hover-bestSellerBtn);
-	--color-hover-trendingNowBtn: #ff8540;
-	--color-hover-specialOfferBtn: #ff6b6b;
-	--color-hover-topRatedBtn: #00a38c;
+	--color-comingSoonBtn: #6a5acd; /*  hover */
+	--color-bestSellerBtn: var(--hover-bestSellerBtn); /*  hover */
+	--color-trendingNowBtn: #ff8540; /*  hover */
+	--color-specialOfferBtn: #ff6b6b; /*  hover */
+	--color-topRatedBtn: #00a38c; /*  hover */
 	--color-subscribeBtn: #ff004f;
 	/* homepage colors ends */
 	--color-primaryText: #000;

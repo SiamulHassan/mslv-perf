@@ -48,10 +48,14 @@ const MainCategory = ({
 										)} */}
 									{pagetype == 'brand' ? (
 										<Link href={`/brands/${parent?.name}`}>
-											<PrimaryText>{parent?.name}</PrimaryText>
+											<PrimaryText className='lg:text-sm xl:text-base'>
+												{parent?.name}
+											</PrimaryText>
 										</Link>
 									) : (
-										<PrimaryText>{parent?.name}</PrimaryText>
+										<PrimaryText className='lg:text-sm xl:text-base'>
+											{parent?.name}
+										</PrimaryText>
 									)}
 								</div>
 							) : (
@@ -70,10 +74,14 @@ const MainCategory = ({
 									)}
 									{pagetype == 'brand' ? (
 										<Link href={`/brands/${parent?.name}`}>
-											<PrimaryText>{parent?.name}</PrimaryText>
+											<PrimaryText className='lg:text-sm xl:text-base'>
+												{parent?.name}
+											</PrimaryText>
 										</Link>
 									) : (
-										<PrimaryText>{parent?.name}</PrimaryText>
+										<PrimaryText className='lg:text-sm xl:text-base'>
+											{parent?.name}
+										</PrimaryText>
 									)}
 								</div>
 							)}

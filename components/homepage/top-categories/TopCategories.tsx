@@ -7,7 +7,7 @@ const TopCategories = () => {
 			<div className=''>
 				{/* Title */}
 				<h2 className='text-[28px] font-semibold mb-2'>Top Categories</h2>
-				<hr className='border-gray-300 mb-6' />
+				<hr className='border-subHeader mb-6' />
 
 				{/* Categories grid */}
 				<div className='flex flex-wrap gap-14'>

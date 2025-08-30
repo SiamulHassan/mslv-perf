@@ -21,8 +21,8 @@ export default function Home() {
 				<Container className='px-0 lg:px-12'>
 					{/* new arrival */}
 					<CategoryBadges
-						className='bg-[#00c896]'
-						iconColor='text-[#00c896]'
+						className='bg-newArrivalBtn'
+						iconColor='text-newArrivalBtn'
 						label={'New Arrivals'}
 						icon={<CgNotes />}
 					/>

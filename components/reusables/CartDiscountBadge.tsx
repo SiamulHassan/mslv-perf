@@ -6,7 +6,7 @@ type Props = {
 
 const CartDiscountBadge = ({ discount }: Props) => {
 	return (
-		<span className='absolute top-2 left-2 bg-red-500/90 text-white text-sm font-normal px-4 py-1'>
+		<span className='absolute top-2 left-2 bg-card-offerColor text-white text-sm font-normal px-4 py-1'>
 			-{discount}%
 		</span>
 	);
