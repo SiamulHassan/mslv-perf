@@ -44,7 +44,8 @@ secondaryHeading => 600 / 500 20px
 	/* footer styling ends */
 
 	/* homepage colors starts */
-	--color-categroyMenu: #4e4e4e;
+	--color-categroyMenu: #000;
+	/* --color-categroyMenu: #4e4e4e; */
 	--color-newArrivalBtn: #00c896;
 	--color-card-offerColor: #ff0000;
 	--color-card-wishlistColor: #ffadad;

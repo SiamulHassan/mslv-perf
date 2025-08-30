@@ -24,7 +24,7 @@ const Navbar = () => {
 
 	return (
 		<>
-			<nav className='hidden w-full lg:flex flex-col gap-[25px] bg-mainHeader py-4'>
+			<nav className='hidden w-full lg:flex flex-col bg-mainHeader py-4'>
 				{/* <NavMiddle /> */}
 				<Container>
 					<NavMiddle />
