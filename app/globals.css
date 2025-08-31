@@ -30,6 +30,7 @@ secondaryHeading => 600 / 500 20px
 	--bodyColor: #f0f0f0;
 	--hover-bestSellerBtn: #ffa41b;
 }
+
 @theme inline {
 	/* header styling starts */
 	--color-mainHeader: #008b8b;
@@ -67,6 +68,16 @@ secondaryHeading => 600 / 500 20px
 	--color-navBg: var(--nav-color);
 	--color-bodyColor: var(--bodyColor);
 	--font-primaryFont: var(--primaryFonts);
+
+	/* Sign in & login start */
+	--font-mainFont: var(--primaryFonts)
+	--color-fullBosxColor: #ffffff;
+	--color-gradientFrom : #008B8B; 
+	--color-gradientTo : #00CEBF;
+	--color-boxStroke: #A0A0A0; 
+	--color-signUpwith: #757575;
+	/* Sign in & login end */
+
 
 	/* spacing */
 	--spacing-sectionPaddingLg: 84px;
