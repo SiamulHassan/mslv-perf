@@ -9,7 +9,7 @@ import Layout from '@/components/layout/Layout';
 import cartData from '@/app/api/fakeApi/cartData';
 import { CgNotes } from 'react-icons/cg';
 import TopCategories from '@/components/homepage/top-categories/TopCategories';
-
+// all pages
 export default function Home() {
 	return (
 		<>
@@ -26,7 +26,10 @@ export default function Home() {
 						label={'New Arrivals'}
 						icon={<CgNotes />}
 					/>
-					<HomePageProducts data={cartData['New Arrivals']} />
+					<HomePageProducts
+						data={cartData['New Arrivals']}
+						link='/category/new-arrivals'
+					/>
 
 					{/* upcoming stock */}
 					<CategoryBadges
@@ -35,7 +38,10 @@ export default function Home() {
 						label={'Coming Soon'}
 						icon={<CgNotes />}
 					/>
-					<HomePageProducts data={cartData['Upcoming Stock']} />
+					<HomePageProducts
+						data={cartData['Upcoming Stock']}
+						link='/category/coming-soon'
+					/>
 
 					{/* best seller */}
 					<CategoryBadges
@@ -44,7 +50,10 @@ export default function Home() {
 						label={'Best Sellers'}
 						icon={<CgNotes />}
 					/>
-					<HomePageProducts data={cartData['Best Sellers']} />
+					<HomePageProducts
+						data={cartData['Best Sellers']}
+						link='/category/best-sellers'
+					/>
 
 					{/* trending now */}
 					<CategoryBadges
@@ -53,7 +62,10 @@ export default function Home() {
 						label={'Trending Now'}
 						icon={<CgNotes />}
 					/>
-					<HomePageProducts data={cartData['Trending Now']} />
+					<HomePageProducts
+						data={cartData['Trending Now']}
+						link='trending-now'
+					/>
 
 					{/* special offers */}
 					<CategoryBadges
@@ -62,7 +74,10 @@ export default function Home() {
 						label={'Special Offers'}
 						icon={<CgNotes />}
 					/>
-					<HomePageProducts data={cartData['Special Offers']} />
+					<HomePageProducts
+						data={cartData['Special Offers']}
+						link='special-offers'
+					/>
 
 					{/* top rated */}
 					<CategoryBadges
@@ -71,7 +86,7 @@ export default function Home() {
 						label={'Top Rated'}
 						icon={<CgNotes />}
 					/>
-					<HomePageProducts data={cartData['Top Rated']} />
+					<HomePageProducts data={cartData['Top Rated']} link='top-rated' />
 					<div className='bg-white mb-16 py-8'>
 						<Subscription />
 					</div>

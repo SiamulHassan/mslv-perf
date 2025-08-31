@@ -13,3 +13,14 @@ export { default as CategoryBadges } from './CategoryBadges';
 export { default as ShopProductCard } from './ShopProductCard';
 export { default as SecondaryHead } from './SecondaryHead';
 export { default as Forminput } from './Forminput';
+export { default as AboutUsMission } from './AboutUsMission';
+export { default as AboutCart } from './AboutCart';
+export { default as SocialLinks } from './SocialLinks';
+export { default as PrivacyPolicyCard } from './PrivacyPolicyCard';
+export { default as ReturnPolicyCards } from './ReturnPolicyCards';
+export { default as ReturnPolicyBottomCards } from './ReturnPolicyBottomCards';
+export { default as BlogCard } from './BlogCard';
+export { default as Pagination } from './Pagination';
+
+export { default as SingleCareerCard } from './SingleCareerCard';
+export { default as CareerBottomCards } from './CareerBottomCards';

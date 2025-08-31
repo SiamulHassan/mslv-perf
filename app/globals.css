@@ -30,13 +30,16 @@ secondaryHeading => 600 / 500 20px
 	--bodyColor: #f0f0f0;
 	--hover-bestSellerBtn: #ffa41b;
 }
+
 @theme inline {
 	/* header styling starts */
 	--color-mainHeader: #008b8b;
 	--color-subHeader: #d8d8d8;
 	--color-textGray: #6a7282;
+	--color-paginationBg: #dadada;
 	--color-categoryBtn: #353535;
 	--color-stickyHeader: #008b8b;
+	--color-showFilterBg: #f5f5f5;
 	/* header styling ends */
 
 	/* footer styling starts */
@@ -47,6 +50,7 @@ secondaryHeading => 600 / 500 20px
 	/* homepage colors starts */
 	--color-categroyMenu: #000;
 	/* --color-categroyMenu: #4e4e4e; */
+	--color-arrivalPageTag: #e54563;
 	--color-newArrivalBtn: #00c896;
 	--color-card-offerColor: #ff0000;
 	--color-card-wishlistColor: #ffadad;
@@ -67,6 +71,22 @@ secondaryHeading => 600 / 500 20px
 	--color-navBg: var(--nav-color);
 	--color-bodyColor: var(--bodyColor);
 	--font-primaryFont: var(--primaryFonts);
+
+	/* Sign in & login start */
+	--font-mainFont: var(--primaryFonts)
+	--color-fullBosxColor: #ffffff;
+	--color-gradientFrom : #008B8B; 
+	--color-gradientTo : #00CEBF;
+	--color-boxStroke: #A0A0A0; 
+	--color-signUpwith: #757575;
+	/* Sign in & login end */
+
+	/* career page start */
+	--color-career2ndColor: #008b8b;
+	--color-careerText2ndColor: #00000099;
+	--color-careerApplyBtnBg: #f0f0f0;
+	/* career page end */
+
 
 	/* spacing */
 	--spacing-sectionPaddingLg: 84px;

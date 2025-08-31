@@ -1,0 +1,5 @@
+export { default } from './ReturnPolicy'
+export { default as ReturnPolicyTopSec } from './ReturnPolicyTopSec'
+export { default as ReturnPolicyCardSec } from './ReturnPolicyCardSec'
+export { default as ReturnConditionSec } from './ReturnConditionSec'
+export { default as ReturnPolicyMoreInfo } from './ReturnPolicyMoreInfo'

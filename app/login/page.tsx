@@ -1,6 +1,6 @@
 import { Container } from '@/components';
 import Layout from '@/components/layout/Layout';
-import LoginCompo from '@/components/loginCompo';
+import LoginCompo from '@/components/login';
 import React from 'react';
 
 type Props = {};

@@ -3,7 +3,7 @@ import React from 'react'
 type Props = {
   type: string;
   name: string;
-  value: string;
+  value?: string;
   placeholder: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   className?: string;
@@ -13,7 +13,7 @@ type Props = {
 
 const Forminput = ({ type, name, value, placeholder, onChange, className, labelText, required }: Props) => {
   return (
-    <div className='relative w-full'>
+    <div className='relative w-full mt-5'>
       {
         labelText && (
           <label htmlFor={name} className='text-sm font-semibold text-[#000000ab] pl-2'>

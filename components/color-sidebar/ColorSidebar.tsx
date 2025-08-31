@@ -1,6 +1,6 @@
 'use client';
 import React, { createContext, useContext, useState } from 'react';
-import { Flex } from '../reusables';
+import { Flex, PrimaryText } from '../reusables';
 import { ChevronDown, ChevronUp, X, Minus } from 'lucide-react';
 
 // Add CSS for dual range slider
@@ -76,7 +76,13 @@ export const useNavContext = () => {
 	return context;
 };
 
-const ColorSidebar = ({ children }: { children: React.ReactNode }) => {
+const ColorSidebar = ({
+	children,
+	isMobile = false,
+}: {
+	children: React.ReactNode;
+	isMobile?: boolean;
+}) => {
 	const [selectedFilters, setSelectedFilters] = useState<{
 		[key: string]: string[];
 	}>({});
@@ -118,7 +124,13 @@ const ColorSidebar = ({ children }: { children: React.ReactNode }) => {
 				updatePriceRange,
 			}}
 		>
-			<div className='border-r border-subHeader w-full lg:max-w-[300px] h-full'>
+			<div
+				className={`${
+					isMobile
+						? 'p-6'
+						: 'border-r border-subHeader w-full lg:max-w-[300px] h-full'
+				}`}
+			>
 				{children}
 			</div>
 		</SidebarContext.Provider>
@@ -203,11 +215,11 @@ const PriceRangeDisplay = () => {
 
 					{/* Price Display and Filter Button */}
 					<div className='flex justify-between items-center pt-2 pb-4'>
-						<div className='font-primaryFont font-normal text-[14px] text-primaryText'>
+						<PrimaryText>
 							Price: ${minValue} - ${maxValue}
-						</div>
+						</PrimaryText>
 						<button
-							className='cursor-pointer px-4 py-1 bg-white text-primaryText text-sm hover:bg-black/90 hover:text-white transition-colors'
+							className='cursor-pointer px-4 py-1 bg-white font-primaryFont font-normal text-primaryText text-sm hover:bg-black/90 hover:text-white transition-colors'
 							onClick={handleFilterAll}
 						>
 							Filter

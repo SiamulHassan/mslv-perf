@@ -2,9 +2,9 @@
 import Link from 'next/link';
 import React, { useState } from 'react';
 import { PrimaryText, SecondaryText } from '../../Fonts';
-import slugify from 'slugify';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useNavContext } from '../Sidebar';
+import { slugify } from '@/lib/slugify';
 
 const MainCategory = ({
 	isMobile,
@@ -46,17 +46,12 @@ const MainCategory = ({
 									{/* {parent?.icon && (
 											<parent.icon size={18} className='text-red-500' />
 										)} */}
-									{pagetype == 'brand' ? (
-										<Link href={`/brands/${parent?.name}`}>
-											<PrimaryText className='lg:text-sm xl:text-base'>
-												{parent?.name}
-											</PrimaryText>
-										</Link>
-									) : (
-										<PrimaryText className='lg:text-sm xl:text-base'>
-											{parent?.name}
-										</PrimaryText>
-									)}
+
+									{/* <Link href={`/${slugify(parent?.name)}`}> */}
+									<PrimaryText className='lg:text-sm xl:text-base'>
+										{parent?.name}
+									</PrimaryText>
+									{/* </Link> */}
 								</div>
 							) : (
 								<div
@@ -72,17 +67,10 @@ const MainCategory = ({
 											}`}
 										/>
 									)}
-									{pagetype == 'brand' ? (
-										<Link href={`/brands/${parent?.name}`}>
-											<PrimaryText className='lg:text-sm xl:text-base'>
-												{parent?.name}
-											</PrimaryText>
-										</Link>
-									) : (
-										<PrimaryText className='lg:text-sm xl:text-base'>
-											{parent?.name}
-										</PrimaryText>
-									)}
+
+									<PrimaryText className='lg:text-sm xl:text-base'>
+										{parent?.name}
+									</PrimaryText>
 								</div>
 							)}
 							{hasSub &&
@@ -104,34 +92,18 @@ const MainCategory = ({
 												: 'pl-6 p-2 border-secondaryBorder first:border-t'
 										}`}
 									>
-										{sub?.name?.includes('All') ||
-										sub?.name?.includes('all') ? (
-											<Link
-												href={`/${pagetype}/${slugify(parent?.name)}`}
-												className='block'
+										<Link
+											href={`/${parent?.name}/${slugify(sub?.name)}`}
+											className='block'
+										>
+											<SecondaryText
+												className={`${
+													isMobile ? 'uppercase' : 'hover:text-primaryColor'
+												}`}
 											>
-												<SecondaryText
-													className={`${
-														isMobile ? 'uppercase' : 'hover:text-primaryColor'
-													}`}
-												>
-													{sub?.name}
-												</SecondaryText>
-											</Link>
-										) : (
-											<Link
-												href={`/${pagetype}/${slugify(sub?.name)}`}
-												className='block'
-											>
-												<SecondaryText
-													className={`${
-														isMobile ? 'uppercase' : 'hover:text-primaryColor'
-													}`}
-												>
-													{sub?.name}
-												</SecondaryText>
-											</Link>
-										)}
+												{sub?.name}
+											</SecondaryText>
+										</Link>
 									</li>
 								))}
 							</ul>

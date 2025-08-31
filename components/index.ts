@@ -8,6 +8,16 @@ export * from './bulk-order/index';
 export * from './checkout/index';
 export * from './contact-us/index';
 export * from './faq/index';
-export * from './loginCompo/index';
+export * from './login';
 export * from './registerCompo/index';
 export * from './shareIdea/index';
+export * from './about-us'
+export * from './business-with-us'
+export * from './blog-details';
+export * from './privacy-policy'
+export * from './return-policy'
+export * from './blog'
+export * from './sub-category/index'
+export * from './cart'
+export * from './career'
+export * from './apply'
