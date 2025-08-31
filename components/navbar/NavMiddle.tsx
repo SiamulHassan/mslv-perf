@@ -37,27 +37,28 @@ const NavMiddle = () => {
 			</div>
 			<Flex className='justify-end'>
 				<Flex className='items-center gap-6 relative'>
-					<div className='relative'>
+					<Link
+						href='/cart'
+						className='relative cursor-pointer inline-block'
+						// onClick={() => setShowCart(!showCart)}
+					>
 						<Badge>
 							<span>0</span>
 						</Badge>
 						<BsHandbag className='w-[28px] h-[28px] text-white' />
-					</div>
-					<Flex
-						className='cursor-pointer gap-2 relative'
-						// onClick={() => setShowCart(!showCart)}
-					>
-						<FiHeart className='w-[28px] h-[28px] text-white' />
-						<Badge>
-							<span>0</span>
-						</Badge>
 						{/* {showCart && (
 							<div className='absolute top-[54px] right-0 z-[99]'>
 								<CartModal />
 							</div>
 						)} */}
-					</Flex>
-					<Flex className='gap-2'>
+					</Link>
+					<Link href='/wishlist' className='cursor-pointer relative'>
+						<FiHeart className='w-[28px] h-[28px] text-white' />
+						<Badge>
+							<span>0</span>
+						</Badge>
+					</Link>
+					<Flex className='gap-2 cursor-pointer '>
 						<LuCircleUserRound className='w-[28px] h-[28px] text-white' />
 					</Flex>
 				</Flex>
