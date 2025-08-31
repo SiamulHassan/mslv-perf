@@ -10,7 +10,7 @@ const ContactUsTop = (props: Props) => {
 			<div className='md:w-[600px]'>
 				<img
 					loading='lazy'
-					src='/locals/5. Contact Us.webp'
+					src='/locals/contactus.webp'
 					alt='contact us image'
 				/>
 			</div>
