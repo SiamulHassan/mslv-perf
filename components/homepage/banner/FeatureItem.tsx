@@ -1,4 +1,5 @@
 // components/FeatureItem.tsx
+import { SecondaryText } from '@/components/reusables';
 import { IconType } from 'react-icons';
 
 interface FeatureItemProps {
@@ -13,11 +14,15 @@ export default function FeatureItem({
 	description,
 }: FeatureItemProps) {
 	return (
-		<div className='flex items-start gap-3 px-4 py-6 border-r last:border-r-0 border-subHeader'>
+		<div className='border-b lg:border-b-0 md:nth-3:border-b-0 md:nth-4:border-b-0 flex items-start gap-3 px-2 xl:px-4 py-6 lg:border-r last:border-r-0 border-subHeader'>
 			<Icon className='text-3xl text-stickyHeader' />
 			<div>
-				<h4 className='text-sm font-bold'>{title}</h4>
-				<p className='text-xs text-gray-500'>{description}</p>
+				<SecondaryText className='text-xs xl:text-sm font-semibold'>
+					{title}
+				</SecondaryText>
+				<SecondaryText className='text-xs text-textGray'>
+					{description}
+				</SecondaryText>
 			</div>
 		</div>
 	);

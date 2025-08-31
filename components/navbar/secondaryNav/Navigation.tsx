@@ -15,7 +15,7 @@ const Navigation = ({ scrolled }: any) => {
 			{navItems.map((item: any) => (
 				<Link key={item.label} href={item.href}>
 					<PrimaryText
-						className={`transition-colors duration-200 ${
+						className={`lg:text-sm xl:text-base transition-colors duration-200 ${
 							item.active && scrolled
 								? 'text-black border-b-2 border-black'
 								: item.active && !scrolled

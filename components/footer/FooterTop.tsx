@@ -6,12 +6,12 @@ type Props = {};
 
 const FooterTop = (props: Props) => {
 	return (
-		<div className='flex items-center justify-between gap-6 py-6  text-center md:text-left'>
+		<div className='flex flex-col lg:items-center lg:flex-row lg:justify-between gap-6 py-6 text-center md:text-left'>
 			<ul className='flex items-center gap-4'>
 				<li>
-					<FaShippingFast className='w-[60px] h-[60px]' />
+					<FaShippingFast className='w-[40px] lg:w-[60px] h-[40px] lg:h-[60px]' />
 				</li>
-				<li className='text-center'>
+				<li className='text-left lg:text-center'>
 					<p className='font-bold text-white'>দেশব্যাপী ডেলিভারি</p>
 					<p className='text-gray-300 text-sm'>
 						আমরা আমাদের ডেলিভারিরত পণ্য ফুটেজের সাথে
@@ -20,11 +20,11 @@ const FooterTop = (props: Props) => {
 				</li>
 			</ul>
 
-			<ul className='flex items-center gap-4 border-l-2 border-r-2 border-gray-300 px-20 '>
+			<ul className='flex items-center gap-4 lg:border-l-2 lg:border-r-2 border-gray-300 lg:px-20 '>
 				<li>
-					<HandCoins className='w-[60px] h-[60px]' />
+					<HandCoins className='w-[40px] lg:w-[60px] h-[40px] lg:h-[60px]' />
 				</li>
-				<li className='text-center'>
+				<li className='text-left lg:text-center'>
 					<p className='font-bold text-white'>নিরাপদ মূল্যপরিশোধ</p>
 					<p className='text-gray-300 text-sm'>
 						আমাদের পেমেন্ট সিস্টেম, দেশের সর্বাধিক জনপ্রিয়
@@ -35,9 +35,9 @@ const FooterTop = (props: Props) => {
 
 			<ul className='flex items-center gap-4'>
 				<li>
-					<MdOutlineSupportAgent className='w-[60px] h-[60px]' />
+					<MdOutlineSupportAgent className='w-[40px] lg:w-[60px] h-[40px] lg:h-[60px]' />
 				</li>
-				<li className='text-center'>
+				<li className='text-left lg:text-center'>
 					<p className='font-bold text-white'>কাস্টমার সাপোর্ট</p>
 					<p className='text-gray-300 text-sm'>
 						সহজ যেকোনো সমস্যা সমাধানের জন্য আমাদের আছে,

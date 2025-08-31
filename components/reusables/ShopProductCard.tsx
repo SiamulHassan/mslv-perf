@@ -6,6 +6,7 @@ import Flex from './Flex';
 import { CgEye } from 'react-icons/cg';
 import CartDiscountBadge from './CartDiscountBadge';
 import Link from 'next/link';
+import { SecondaryHeading, SecondaryText } from './index';
 
 type ProductCardProps = {
 	title: string;
@@ -31,11 +32,11 @@ const ShopProductCard = ({
 				<div className='relative'>
 					{discount ? <CartDiscountBadge discount={discount} /> : null}
 					<Flex className='absolute flex-col top-2 right-2 gap-2'>
-						<button className=' bg-white p-1 rounded-full shadow'>
-							<BiHeart className='text-gray-500 text-xl' />
+						<button className='flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'>
+							<BiHeart className='text-card-wishlistColor text-[16px]' />
 						</button>
-						<button className=' bg-white p-1 rounded-full shadow'>
-							<CgEye className='text-gray-500 text-xl' />
+						<button className='flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'>
+							<CgEye className='text-card-quicviewColor text-[16px]' />
 						</button>
 					</Flex>
 					<img
@@ -48,9 +49,9 @@ const ShopProductCard = ({
 				{/* Product Info */}
 				<div className='font-primary '>
 					<div className='p-4'>
-						<h3 className='text-md font-semibold text-gray-800 text-center line-clamp-1'>
+						<SecondaryHeading className='text-center line-clamp-2 h-[54px]'>
 							{title}
-						</h3>
+						</SecondaryHeading>
 
 						{/* Rating */}
 						<Flex className='justify-center items-center gap-1 text-yellow-500 text-sm my-2'>
@@ -63,26 +64,26 @@ const ShopProductCard = ({
 									}
 								/>
 							))}
-							<span className='text-gray-600 ml-1'>({rating.toFixed(1)})</span>
+							<span className='text-textGray ml-2'>({rating.toFixed(1)})</span>
 						</Flex>
 
 						{/* Price */}
-						<Flex className='justify-center items-center gap-2 mb-3'>
-							{oldPrice && (
-								<span className='line-through text-gray-400 text-sm'>
-									৳ {oldPrice.toFixed(2)}
-								</span>
-							)}
-							<span className='text-green-600 font-bold text-lg'>
-								৳ {price.toFixed(2)}
-							</span>
-						</Flex>
+						<Flex className='justify-center items-center gap-2 mb-6'>
+						{oldPrice && (
+							<SecondaryText className='font-semibold line-through text-textGray'>
+								৳ {oldPrice.toFixed(2)}
+							</SecondaryText>
+						)}
+						<SecondaryHeading className='text-primaryText font-bold'>
+							৳ {price.toFixed(2)}
+						</SecondaryHeading>
+					</Flex>
 					</div>
 
 					{/* Buttons */}
 					<div className=''>
 						<CartButton
-							buttonColor='rounded-none bg-[#009f9f] hover:bg-[#00d0b0]'
+							buttonColor='rounded-none bg-card-orderNowBtn hover:bg-card-addToCartBtn'
 							buttonName='Order Now'
 							hasIcon={true}
 							onClick={() => {}}

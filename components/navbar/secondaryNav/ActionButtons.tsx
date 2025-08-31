@@ -76,10 +76,10 @@ const ActionButtons = ({ scrolled }: any) => {
 				{languageOpen && (
 					<div className='absolute top-full right-0 mt-1 w-28 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
 						<div className='py-1'>
-							<button className='w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50'>
+							<button className='w-full text-left px-3 py-2'>
 								<PrimaryText>English</PrimaryText>
 							</button>
-							<button className='w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50'>
+							<button className='w-full text-left px-3 py-2'>
 								<PrimaryText>বাংলা</PrimaryText>
 							</button>
 						</div>

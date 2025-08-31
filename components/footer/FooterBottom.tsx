@@ -24,11 +24,11 @@ const FooterBottom = (props: Props) => {
 	];
 
 	return (
-		<div className='flex flex-col md:flex-row justify-evenly items-center gap-4 py-4 text-gray-400 text-sm'>
+		<div className='flex flex-col md:flex-row justify-evenly items-start lg:items-center gap-4 py-4 text-gray-400 text-sm'>
 			<div className='flex flex-col items-start gap-1'>
 				<span className='font-semibold text-white'>Shipping System:</span>
 				<div className='flex gap-1'>
-					<a href='#' className='ml-3'>
+					<a href='#' className='lg:ml-3'>
 						<img
 							src={'/locals/shipping-system.png'}
 							alt='shipping'

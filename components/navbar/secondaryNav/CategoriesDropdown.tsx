@@ -11,7 +11,7 @@ const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
-		<div className='relative h-full w-[260px]'>
+		<div className='relative h-full w-[200px] xl:w-[260px]'>
 			<button
 				onClick={() => setIsOpen(!isOpen)}
 				className={`w-full flex justify-between items-center gap-2 ${
@@ -20,7 +20,7 @@ const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 			>
 				<div className='flex gap-2 items-center'>
 					<Menu size={16} />
-					<PrimaryText className='uppercase text-white font-semibold'>
+					<PrimaryText className='uppercase text-white font-semibold lg:text-sm xl:text-base'>
 						ALL CATEGORIES
 					</PrimaryText>
 				</div>
