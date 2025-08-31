@@ -9,7 +9,7 @@ import Layout from '@/components/layout/Layout';
 import cartData from '@/app/api/fakeApi/cartData';
 import { CgNotes } from 'react-icons/cg';
 import TopCategories from '@/components/homepage/top-categories/TopCategories';
-
+// all pages
 export default function Home() {
 	return (
 		<>
