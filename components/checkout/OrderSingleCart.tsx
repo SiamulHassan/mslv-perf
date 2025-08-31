@@ -28,7 +28,7 @@ const OrderSingleCart = ({
 	onRemove,
 }: CartItemProps) => {
 	return (
-		<Flex className='w-full items-start justify-between not-first:border-t-2 border-[#ededed] p-4'>
+		<Flex className='w-full flex-wrap lg:flex-nowrap items-start justify-between not-first:border-t-2 border-[#ededed] p-4'>
 			{/* Left Side */}
 			<div className='flex items-center gap-4'>
 				<img
@@ -50,7 +50,7 @@ const OrderSingleCart = ({
 			</div>
 
 			{/* Right Side */}
-			<Flex className='flex-col items-end  gap-4'>
+			<Flex className='mt-4 ml-8 lg:mt-0 lg:flex-col items-center lg:items-end gap-4'>
 				{/* Delete Button */}
 				<button
 					onClick={() => onRemove(id)}
@@ -60,7 +60,7 @@ const OrderSingleCart = ({
 				</button>
 
 				{/* Quantity Controls */}
-				<Flex className='w-[120px] mt-8 items-center justify-between gap-2 bg-[#f0f0f0] rounded-full px-4 py-1'>
+				<Flex className='w-[120px] lg:mt-8 items-center justify-between gap-2 bg-[#f0f0f0] rounded-full px-4 py-1'>
 					<button
 						className='text-lg font-bold text-gray-600'
 						onClick={() => onDecrease(id)}

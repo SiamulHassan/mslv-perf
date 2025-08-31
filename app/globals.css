@@ -80,6 +80,12 @@ secondaryHeading => 600 / 500 20px
 	--color-signUpwith: #757575;
 	/* Sign in & login end */
 
+	/* career page start */
+	--color-career2ndColor: #008b8b;
+	--color-careerText2ndColor: #00000099;
+	--color-careerApplyBtnBg: #f0f0f0;
+	/* career page end */
+
 
 	/* spacing */
 	--spacing-sectionPaddingLg: 84px;
