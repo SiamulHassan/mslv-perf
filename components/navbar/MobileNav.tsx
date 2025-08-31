@@ -3,9 +3,22 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PiShoppingCartLight } from 'react-icons/pi';
-import { Container, Flex, InputField, LogoDark, LogoWhite } from '../reusables';
+import {
+	Container,
+	Flex,
+	InputField,
+	LogoDark,
+	LogoWhite,
+	Sidebar,
+	TextBase,
+} from '../reusables';
 import AnimatedMenuIcon from './AnimatedMenu';
 import { GoSearch } from 'react-icons/go';
+import Badge from './Badge';
+import { BsHandbag } from 'react-icons/bs';
+import { FiHeart } from 'react-icons/fi';
+import { LuCircleUserRound } from 'react-icons/lu';
+import { categoriesData } from '@/app/api/fakeApi/menuData';
 // import { Flex, InputField, TextBase } from '../reusables';
 // import Container from '../reusables/Container';
 // import AnimatedMenuIcon from './AnimatedMenu';
@@ -13,18 +26,20 @@ import { GoSearch } from 'react-icons/go';
 // import { categoriesData } from '@/lib/menuData';
 // import { navDataMobile } from '@/lib/navData';
 // import { Search } from 'lucide-react';
-
-const MobileNav = () => {
+type MobileNavProps = {
+	scrolled?: boolean;
+};
+const MobileNav = ({ scrolled }: MobileNavProps) => {
 	const [showMobileMenu, setShowMobileMenu] = useState(false);
 	const [showMobileSearch, setShowMobileSearch] = useState(false);
 	const [searchVal, setSearchVal] = useState('');
 	const handleSearch = () => {};
 	return (
-		<div className='lg:hidden mb-[10px] relative'>
+		<div className='lg:hidden relative'>
 			<Container>
 				{/* Menu overlay */}
 				{showMobileMenu && (
-					<div className='fixed inset-0 z-[10] bg-white'>
+					<div className='fixed inset-0 z-[99] bg-white'>
 						{/* Fixed nav */}
 						<div className='fixed top-0 left-0 w-full bg-white z-[11]'>
 							<Container>
@@ -38,38 +53,44 @@ const MobileNav = () => {
 											<LogoDark />
 										</Link>
 									</div>
-									<Flex className='items-end gap-2 justify-self-end'>
+									{/* <Flex className='items-end gap-2 justify-self-end'>
 										<PiShoppingCartLight className='text-[32px] text-secondaryColor' />
-									</Flex>
+									</Flex> */}
 								</nav>
 							</Container>
 						</div>
 
 						{/* Scrollable menu content */}
-						{/* <div className='mt-[84px] h-[calc(100vh-84px)] overflow-y-auto'>
+						<div className='mt-[84px] h-[calc(100vh-84px)] overflow-y-auto'>
 							<Container>
-								<Sidebar>
-									<Sidebar.MenuItems data={categoriesData} isMobile={true} pagetype='category' />
-									<CustomDivider />
-									<Sidebar.MenuItems data={navDataMobile} isMobile={true} pagetype='brand' />
-									<CustomDivider />
+								<Sidebar hoverable={false}>
+									<Sidebar.MenuItems
+										data={categoriesData}
+										pagetype='category'
+										isMobile={true}
+									/>
 								</Sidebar>
-								<Link href={'/sing-in'} className='inline-block py-1'>
+
+								{/* <Link href={'/sing-in'} className='inline-block py-1'>
 									<TextBase
-										className={`uppercase text-black hover:text-secondaryColor`}
+										className={`uppercase text-black hover:text-secondaryColor font-bold`}
 									>
 										Sign In
 									</TextBase>
-								</Link>
+								</Link> */}
 							</Container>
-						</div> */}
+						</div>
 					</div>
 				)}
 
 				{/* Normal nav when menu closed */}
 				{!showMobileMenu && (
-					<div>
-						<nav className='grid grid-cols-3 items-center mt-[10px] mb-[14px] lg:mb-[25px] relative z-[11]'>
+					<div className={`${scrolled ? 'pb-4' : 'pb-0'}`}>
+						<nav
+							className={`grid grid-cols-3 items-center mt-[10px] ${
+								scrolled ? 'mb-[14px]' : 'mb-0'
+							} lg:mb-[25px] relative z-[11]`}
+						>
 							<AnimatedMenuIcon
 								showMobileMenu={showMobileMenu}
 								setShowMobileMenu={setShowMobileMenu}
@@ -79,14 +100,33 @@ const MobileNav = () => {
 									<LogoDark />
 								</Link>
 							</div>
-							<Flex className='items-center gap-2 justify-self-end'>
+							<Flex className='items-center gap-3 justify-self-end'>
 								<GoSearch
-									className='text-categroyMenu w-[20px] h-[20px]'
+									className='text-categroyMenu w-[22px] h-[22px]'
 									onClick={() => setShowMobileSearch(!showMobileSearch)}
 								/>
-								<Link href='/cart'>
-									<PiShoppingCartLight className='text-[32px] text-secondaryColor' />
-								</Link>
+								<Flex className='items-center gap-3 relative'>
+									<div className='relative'>
+										<Badge>
+											<span>0</span>
+										</Badge>
+										<BsHandbag className='w-[22px] h-[22px] text-black' />
+									</div>
+									<Flex
+										className='cursor-pointer gap-2 relative'
+										// onClick={() => setShowCart(!showCart)}
+									>
+										<FiHeart className='w-[22px] h-[22px] text-black' />
+										<Badge>
+											<span>0</span>
+										</Badge>
+										{/* {showCart && (
+							<div className='absolute top-[54px] right-0 z-[99]'>
+								<CartModal />
+							</div>
+						)} */}
+									</Flex>
+								</Flex>
 							</Flex>
 						</nav>
 
@@ -96,9 +136,9 @@ const MobileNav = () => {
 								placeholder='Search'
 								value={searchVal}
 								onChange={handleSearch}
-								className={
-									'lg:hidden ring-0 focus:ring-0 border-2 focus:border-secondaryColor'
-								}
+								className={`lg:hidden ring-0 focus:ring-0 border-1 ${
+									scrolled ? 'border-primaryText' : ''
+								}`}
 							/>
 						)}
 					</div>
