@@ -87,9 +87,7 @@ const MobileNav = ({ scrolled }: MobileNavProps) => {
 				{!showMobileMenu && (
 					<div className={`${scrolled ? 'pb-4' : 'pb-0'}`}>
 						<nav
-							className={`grid grid-cols-3 items-center mt-[10px] ${
-								scrolled ? 'mb-[14px]' : 'mb-0'
-							} lg:mb-[25px] relative z-[11]`}
+							className={`grid grid-cols-3 items-center mt-[10px] mb-[10px] lg:mb-[25px] relative z-[11]`}
 						>
 							<AnimatedMenuIcon
 								showMobileMenu={showMobileMenu}
