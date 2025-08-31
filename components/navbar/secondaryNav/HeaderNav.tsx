@@ -3,20 +3,24 @@ import CategoriesDropdown from './CategoriesDropdown';
 
 import Navigation from './Navigation';
 
-const Header = () => {
+type HeaderProps = {
+	scrolled?: boolean;
+};
+
+const Header = ({ scrolled }: HeaderProps) => {
 	return (
 		<header className='w-full'>
 			{/* Main Header */}
 			<div className=''>
-				<div className='grid grid-cols-[0.5fr_1fr_1fr] w-full'>
+				<div className='grid grid-cols-[0.6fr_1fr_1fr] w-full'>
 					{/* Categories Dropdown */}
-					<CategoriesDropdown />
+					<CategoriesDropdown scrolled={scrolled}/>
 
 					{/* Navigation */}
-					<Navigation />
+					<Navigation scrolled={scrolled} />
 
 					{/* Action Buttons */}
-					<ActionButtons />
+					<ActionButtons scrolled={scrolled}/>
 				</div>
 			</div>
 		</header>

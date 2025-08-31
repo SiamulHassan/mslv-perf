@@ -5,6 +5,7 @@ import { Menu, ChevronDown, ChevronRight } from 'lucide-react';
 
 import Link from 'next/link';
 import slugify from 'slugify';
+import { PrimaryText, SecondaryText } from '../index';
 
 type MenuItemProps = {
 	data: any[];
@@ -115,14 +116,14 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 											} flex justify-between items-center cursor-pointer hover:text-secondaryColor ${
 												hasSub ? 'font-medium' : ''
 											} ${
-												isExpanded ? 'text-mainHeader' : 'text-primaryColor'
+												isExpanded ? 'text-mainHeader' : 'text-categroyMenu'
 											}`}
 											onClick={() => hasSub && toggleExpand(parent._id)}
 										>
 											{isMobile ? (
 												<div
 													className={`uppercase font-primary ${
-														isExpanded ? 'text-mainHeader' : 'text-black'
+														isExpanded ? 'text-mainHeader' : 'text-categroyMenu'
 													} hover:text-secondaryColor`}
 												>
 													{/* {parent?.icon && (
@@ -130,16 +131,16 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 										)} */}
 													{pagetype == 'brand' ? (
 														<Link href={`/brands/${parent?.name}`}>
-															<p className='font-primary'>{parent?.name}</p>
+															<PrimaryText>{parent?.name}</PrimaryText>
 														</Link>
 													) : (
-														<p className='font-primary'>{parent?.name}</p>
+														<PrimaryText>{parent?.name}</PrimaryText>
 													)}
 												</div>
 											) : (
 												<div
 													className={`font-primary flex gap-3 items-center ${
-														isExpanded ? 'text-mainHeader' : 'text-primaryText'
+														isExpanded ? 'text-mainHeader' : 'text-categroyMenu'
 													} hover:text-secondaryColor`}
 												>
 													{parent?.icon && (
@@ -154,12 +155,10 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 													)}
 													{pagetype == 'brand' ? (
 														<Link href={`/brands/${parent?.name}`}>
-															<p className='font-primary'>{parent?.name}</p>
+															<PrimaryText>{parent?.name}</PrimaryText>
 														</Link>
 													) : (
-														<p className='font-primaryFont font-light tracking-wide text-[16px]'>
-															{parent?.name}
-														</p>
+														<PrimaryText>{parent?.name}</PrimaryText>
 													)}
 												</div>
 											)}
@@ -210,32 +209,29 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 													href={`/${pagetype}/${slugify(activeParent?.name)}`}
 													className='block'
 												>
-													<p
-														className={`font-primary flex gap-2 items-center hover:text-secondaryColor transition-colors ${
+													<SecondaryText
+														className={`hover:text-mainHeader transition-colors ${
 															isMobile ? 'uppercase text-sm' : 'text-sm'
 														}`}
 													>
-														{/* {sub?.icon && (
-															<sub.icon size={16} className='text-black' />
-														)} */}
 														{sub?.name}
-													</p>
+													</SecondaryText>
 												</Link>
 											) : (
 												<Link
 													href={`/${pagetype}/${slugify(sub?.name)}`}
 													className='block'
 												>
-													<p
-														className={`font-primary flex gap-2 items-center hover:text-mainHeader transition-colors ${
-															isMobile ? 'uppercase text-sm' : 'text-sm'
+													<SecondaryText
+														className={`hover:text-mainHeader transition-colors ${
+															isMobile ? 'uppercase' : ''
 														}`}
 													>
 														{/* {sub?.icon && (
 															<sub.icon size={16} className='text-black' />
 														)} */}
 														{sub?.name}
-													</p>
+													</SecondaryText>
 												</Link>
 											)}
 										</li>

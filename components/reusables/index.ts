@@ -1,5 +1,6 @@
 export * from './Sidebar/index';
 export * from './Logo/index';
+export * from './Fonts/index';
 export { default as Container } from './Container';
 export { default as Flex } from './Flex';
 export { default as InputField } from './InputField';
@@ -10,3 +11,5 @@ export { default as CartButton } from './CartButton';
 export { default as CartDiscountBadge } from './CartDiscountBadge';
 export { default as CategoryBadges } from './CategoryBadges';
 export { default as ShopProductCard } from './ShopProductCard';
+export { default as SecondaryHead } from './SecondaryHead';
+export { default as Forminput } from './Forminput';

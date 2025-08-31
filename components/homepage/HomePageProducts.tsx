@@ -19,24 +19,24 @@ type dataProps = {
 const HomePageProducts = ({ data }: dataProps) => {
 	return (
 		<>
-			<Flex className='gap-6 flex-wrap'>
+			<div className='grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6'>
 				{data?.map(item => (
 					<ProductCards
 						key={item.id}
 						title={item.title}
 						image={item.image}
-						discount={item.discount}
+						discount={item?.discount}
 						rating={item.rating}
 						price={item.price}
 						oldPrice={item.oldPrice}
 					/>
 				))}
-			</Flex>
+			</div>
 
 			<Flex className='justify-end w-full my-8 font-primary'>
 				<Link
 					href='#'
-					className='cursor-pointer hover:text-[#009f9f] hover:opacity-100 flex items-center gap-2 text-xl opacity-50'
+					className='cursor-pointer hover:text-[#009f9f] hover:opacity-100 flex items-center gap-2 font-normal text-[24px] opacity-50'
 				>
 					View More <BsArrowRight />
 				</Link>
