@@ -6,7 +6,7 @@ type Props = {};
 
 const BulkOrderCompo = (props: Props) => {
 	return (
-		<section className='py-20 '>
+		<section className='py-20 font-primaryFont'>
 			<Container>
 				<div className='bg-white rounded-2xl font-primary shadow-xl p-8 border border-[#ededed]'>
 					<SecondaryHead secondaryHead='Bulk Order' />

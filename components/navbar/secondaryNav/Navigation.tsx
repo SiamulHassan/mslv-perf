@@ -6,7 +6,7 @@ const Navigation = ({ scrolled }: any) => {
 		{ label: 'HOME', href: '/', active: true },
 		{ label: 'SHOP', href: '/shop' },
 		{ label: 'BLOG', href: '/blog' },
-		{ label: 'ABOUT US', href: '/about' },
+		{ label: 'ABOUT US', href: '/about-us' },
 		{ label: 'CONTACT US', href: '/contact-us' },
 	];
 

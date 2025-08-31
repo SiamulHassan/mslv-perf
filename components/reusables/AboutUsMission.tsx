@@ -1,0 +1,26 @@
+import React from 'react'
+import { Flex } from '@/components/reusables';
+import { ImQuotesLeft } from "react-icons/im";
+
+type Props = {
+  missionImg: string;
+  missionInfo: string;
+  missionColor: string;
+  bandStyle: string;
+  extraStyle?: React.CSSProperties;
+}
+
+const AboutUsMission = ({ missionImg, missionInfo, missionColor, bandStyle, extraStyle }: Props) => {
+  return (
+    <Flex className='flex-col lg:flex-row justify-around gap-10 p-8 items-center' style={{ ...extraStyle }}>
+      <img loading='lazy' src={missionImg} alt="#" className='lg:h-[300px]'/>
+      <div className='mt-6 py-8  px-12 text-center relative  bg-[#fff] rounded-3xl shadow-[2px_2px_10px_#00000044]'>
+        <ImQuotesLeft className='text-4xl' style={{ color: `${missionColor}` }} />
+        <p className='font-primary font-normal text-lg mt-6'>{missionInfo}</p>
+        <span className={`absolute top-[50%] translate-y-[-50%] w-full h-[50px] opacity-70 ${bandStyle}`} style={{backgroundColor: `${missionColor}`}}></span>
+      </div>
+    </Flex>
+  )
+}
+
+export default AboutUsMission

@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import Slider from 'react-slick';
 import { Flex } from '../reusables';
 import { productCartPageImg } from '@/app/api/fakeApi/productCartPageData';

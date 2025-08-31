@@ -26,14 +26,14 @@ const LoginCompo = (props: Props) => {
   };
 
   return (
-    <Flex className="w-full lg:w-[500px] m-auto p-10 bg-[#fff] my-40 flex-col justify-center rounded-3xl shadow-lg">
+    <Flex className="font-primaryFont w-full lg:w-[500px] m-auto p-10 bg-fullBosxColor my-40 flex-col justify-center rounded-3xl shadow-lg border border-boxStroke">
 
-      <h1 className="text-3xl font-bold text-center text-gray-900 mb-6">LOGIN</h1>
+      <h1 className="text-3xl font-semibold text-center text-[#000000] mb-6">LOGIN</h1>
 
       {/* Tab Navigation */}
       <Flex className="mb-8 border border-[#00000033] rounded-xl font-primary font-normal text-xl overflow-hidden">
-        <button className="py-2 w-full bg-gradient-to-r from-[#008f8e] to-[#00ccbe] rounded-r-xl text-[#ffffff]">Login</button>
-        <Link href="/register" className='py-2 w-full text-center'>Sign Up</Link>
+        <button className="py-2 w-full bg-gradient-to-r from-gradientFrom to-gradientTo rounded-r-xl text-[#ffffff]">Login</button>
+        <Link href="/sign-up" className='py-2 w-full text-center'>Sign Up</Link>
       </Flex>
 
       <form onSubmit={handleSubmit}>
@@ -53,12 +53,12 @@ const LoginCompo = (props: Props) => {
           className='mt-4'
         />
 
-        <button className="my-8 font-primary font-normal text-red-300 hover:text-red-500 duration-300 cursor-pointer">
+        <button className="my-8  font-normal text-red-300 hover:text-red-500 duration-300 cursor-pointer">
           Forgot password?
         </button>
 
         <button onClick={handleSubmit}
-          className="font-primary font-normal text-xl py-2 w-full bg-gradient-to-r hover:bg-gradient-to-l from-[#008f8e] to-[#00ccbe] text-[#ffffff] rounded-2xl cursor-pointer">
+          className=" font-normal text-xl py-2 w-full bg-gradient-to-r hover:bg-gradient-to-l from-gradientFrom to-gradientTo text-[#ffffff] rounded-2xl cursor-pointer">
           Login
         </button>
       </form>

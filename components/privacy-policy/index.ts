@@ -1,0 +1,7 @@
+export { default } from './PrivacyPolicy'
+export { default as PrivacyPolicyTop } from './PrivacyPolicyTop'
+export { default as PrivacyPolicyTop2 } from './PrivacyPolicyTop2'
+export { default as PrivacyPolicyTop3 } from './PrivacyPolicyTop3'
+export { default as PrivacyPolicyTop4 } from './PrivacyPolicyTop4'
+export { default as PrivacyPolicyTop5 } from './PrivacyPolicyTop5'
+export { default as PrivacyPolicyBottom } from './PrivacyPolicyBottom'

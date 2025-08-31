@@ -30,14 +30,14 @@ const RegisterCompo = (props: Props) => {
   };
 
   return (
-    <Flex className="w-full lg:w-[500px] m-auto p-10 bg-[#fff] my-40 flex-col justify-center rounded-3xl shadow-lg">
+    <Flex className="font-primaryFont w-full lg:w-[500px] m-auto p-10 bg-fullBosxColor my-40 flex-col justify-center border border-boxStroke rounded-3xl shadow-lg">
 
-      <h1 className="text-3xl font-bold text-center text-gray-900 mb-6">Sign Up</h1>
+      <h1 className="text-3xl font-semibold text-center text-[#000000] mb-6">Sign Up</h1>
 
       {/* Tab Navigation */}
       <Flex className="mb-8 border border-[#00000033] rounded-xl font-primary font-normal text-xl overflow-hidden">
-          <Link href="/login" className='py-2 w-full text-center'>Login</Link>
-        <button className="py-2 w-full bg-gradient-to-r from-[#008f8e] to-[#00ccbe] text-white font-medium rounded-l-xl">Sign Up</button>
+          <Link href="/login" className='py-2 w-full text-center text-[#000000]'>Login</Link>
+        <button className="py-2 w-full bg-gradient-to-r from-gradientFrom to-gradientTo text-white font-normal rounded-l-xl">Sign Up</button>
       </Flex>
 
       <form onSubmit={handleSubmit}>
@@ -76,19 +76,19 @@ const RegisterCompo = (props: Props) => {
         />
 
         <button onClick={handleSubmit}
-          className="mt-8 font-primary font-normal text-xl py-2 w-full bg-gradient-to-r hover:bg-gradient-to-l from-[#008f8e] to-[#00ccbe] text-[#ffffff] rounded-2xl cursor-pointer">
+          className="mt-8 font-normal text-xl py-2 w-full bg-gradient-to-r hover:bg-gradient-to-l from-gradientFrom to-gradientTo text-[#ffffff] rounded-2xl cursor-pointer">
           Sign Up
         </button>
 
         <Flex className='mt-4 justify-center items-center gap-3'>
-          <p className="font-primary font-normal text-sm text-gray-600">
+          <p className="font-normal text-sm text-signUpwith">
             Sign up with
           </p>
-          <button className="border-2 rounded-sm p-1 opacity-50">
-            <FaFacebook className='text-xl' />
+          <button className="border-2 border-signUpwith rounded-sm p-1 opacity-50">
+            <FaFacebook className='text-xl text-signUpwith' />
           </button>
-          <button className="border-2 rounded-sm p-1 opacity-50">
-            <TfiEmail className='text-xl' />
+          <button className="border-2 border-signUpwith rounded-sm p-1 opacity-50">
+            <TfiEmail className='text-xl text-signUpwith' />
           </button>
         </Flex>
       </form>
