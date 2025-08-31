@@ -72,16 +72,8 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 					const childSubs = getSubcategoriesForParent(expanded);
 
 					return childSubs && childSubs.length > 0 ? (
-						<div className='absolute top-0 -right-[241px] z-[99] flex-grow w-[242px]'>
+						<div className='hidden lg:block absolute top-0 -right-[241px] z-[99] flex-grow w-[242px]'>
 							<div className='bg-white shadow-sm'>
-								{/* Subcategory Header */}
-								{/* <div className='bg-gray-50 px-4 py-2 border-b border-subHeader'>
-									<p className='font-medium text-primaryColor text-sm'>
-										{activeParent?.name} Categories
-									</p>
-								</div> */}
-
-								{/* childSubs Subcategories List */}
 								<SubCategories
 									childSubs={childSubs}
 									activeParent={activeParent}

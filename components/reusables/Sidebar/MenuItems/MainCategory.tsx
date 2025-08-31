@@ -92,6 +92,50 @@ const MainCategory = ({
 									<ChevronRight size={16} />
 								))}
 						</div>
+						{/* Subcategories for mobile*/}
+						{hasSub && isExpanded && (
+							<ul className='divide-y divide-secondaryBorder lg:hidden'>
+								{childSubs?.map((sub: any) => (
+									<li
+										key={sub?._id}
+										className={`${
+											isMobile
+												? 'pl-6 p-2 border-0'
+												: 'pl-6 p-2 border-secondaryBorder first:border-t'
+										}`}
+									>
+										{sub?.name?.includes('All') ||
+										sub?.name?.includes('all') ? (
+											<Link
+												href={`/${pagetype}/${slugify(parent?.name)}`}
+												className='block'
+											>
+												<SecondaryText
+													className={`${
+														isMobile ? 'uppercase' : 'hover:text-primaryColor'
+													}`}
+												>
+													{sub?.name}
+												</SecondaryText>
+											</Link>
+										) : (
+											<Link
+												href={`/${pagetype}/${slugify(sub?.name)}`}
+												className='block'
+											>
+												<SecondaryText
+													className={`${
+														isMobile ? 'uppercase' : 'hover:text-primaryColor'
+													}`}
+												>
+													{sub?.name}
+												</SecondaryText>
+											</Link>
+										)}
+									</li>
+								))}
+							</ul>
+						)}
 					</li>
 				);
 			})}

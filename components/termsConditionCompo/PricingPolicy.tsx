@@ -11,7 +11,7 @@ const PricingPolicy = (props: Props) => {
       <Container>
         <Flex className='flex-col-reverse md:flex-row items-center justify-between gap-10'>
           <div>
-            <img loading='lazy' src="/locals/16.2 Terms & Condition.webp" alt="terms and conditions" className='' />
+            <img loading='lazy' src="/locals/pricing-policy.webp" alt="terms and conditions" className='' />
           </div>
 
           <ul className='w-fit font-primary font-normal text-base text-[#000000da] p-10 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>

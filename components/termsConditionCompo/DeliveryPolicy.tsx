@@ -19,7 +19,7 @@ const DeliveryPolicy = (props: Props) => {
           </ul>
 
           <div>
-            <img loading='lazy' src="/locals/16.3 Terms & Condition.webp" alt="terms and conditions" />
+            <img loading='lazy' src="/locals/delivery-policy.webp" alt="terms and conditions" />
           </div>
         </Flex>
       </Container>

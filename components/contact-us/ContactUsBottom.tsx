@@ -24,7 +24,7 @@ const ContactUsBottom = (props: Props) => {
       </div>
 
       <div className='md:w-[600px]'>
-        <img loading='lazy' src="/locals/5.1 Contact Us.webp" alt="contact us image" />
+        <img loading='lazy' src="/locals/contactus-bottom.webp" alt="contact us image" />
       </div>
     </Flex>
   )
