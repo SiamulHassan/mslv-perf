@@ -76,7 +76,13 @@ export const useNavContext = () => {
 	return context;
 };
 
-const ColorSidebar = ({ children }: { children: React.ReactNode }) => {
+const ColorSidebar = ({
+	children,
+	isMobile = false,
+}: {
+	children: React.ReactNode;
+	isMobile?: boolean;
+}) => {
 	const [selectedFilters, setSelectedFilters] = useState<{
 		[key: string]: string[];
 	}>({});
@@ -118,7 +124,13 @@ const ColorSidebar = ({ children }: { children: React.ReactNode }) => {
 				updatePriceRange,
 			}}
 		>
-			<div className='border-r border-subHeader w-full lg:max-w-[300px] h-full'>
+			<div
+				className={`${
+					isMobile
+						? 'p-6'
+						: 'border-r border-subHeader w-full lg:max-w-[300px] h-full'
+				}`}
+			>
 				{children}
 			</div>
 		</SidebarContext.Provider>

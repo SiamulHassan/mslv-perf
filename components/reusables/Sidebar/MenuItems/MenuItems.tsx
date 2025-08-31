@@ -1,9 +1,6 @@
 'use client';
-import Link from 'next/link';
 import React, { useState } from 'react';
-import { PrimaryText, SecondaryText } from '../../Fonts';
 
-import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useNavContext } from '../Sidebar';
 import { MainCategory, SubCategories } from './index';
 type MenuItemProps = {

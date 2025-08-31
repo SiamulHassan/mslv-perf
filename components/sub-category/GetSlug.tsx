@@ -17,7 +17,7 @@ const GetSlug = () => {
 			.replace(/-/g, ' ') // replace - with space
 			.replace(/\b\w/g, char => char.toUpperCase()); // capitalize first letters
 	return (
-		<nav className='bg-primaryText w-max px-4 py-2 text-white'>
+		<nav className={`bg-primaryText w-max px-4 py-2 text-white`}>
 			<ol className='flex items-center space-x-2'>
 				{segments.map((segment, index) => {
 					const href = '/' + segments.slice(0, index + 1).join('/'); // build href
