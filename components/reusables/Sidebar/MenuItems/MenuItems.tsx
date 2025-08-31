@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import React, { useState } from 'react';
 import { PrimaryText, SecondaryText } from '../../Fonts';
-import slugify from 'slugify';
+
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useNavContext } from '../Sidebar';
 import { MainCategory, SubCategories } from './index';

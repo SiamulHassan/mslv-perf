@@ -2,9 +2,9 @@
 import Link from 'next/link';
 import React, { useState } from 'react';
 import { PrimaryText, SecondaryText } from '../../Fonts';
-import slugify from 'slugify';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useNavContext } from '../Sidebar';
+import { slugify } from '@/lib/slugify';
 
 const MainCategory = ({
 	isMobile,
@@ -53,9 +53,11 @@ const MainCategory = ({
 											</PrimaryText>
 										</Link>
 									) : (
-										<PrimaryText className='lg:text-sm xl:text-base'>
-											{parent?.name}
-										</PrimaryText>
+										<Link href={`/${slugify(parent?.name)}`}>
+											<PrimaryText className='lg:text-sm xl:text-base'>
+												{parent?.name}
+											</PrimaryText>
+										</Link>
 									)}
 								</div>
 							) : (
