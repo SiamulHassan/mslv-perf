@@ -16,7 +16,7 @@ const Footer = (props: Props) => {
 				<FooterTop />
 
 				{/* Middle */}
-				<div className='grid md:grid-cols-5 gap-8 py-8 border-b border-t border-gray-400'>
+				<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 py-8 border-b border-t border-gray-400'>
 					{footerSections.map((section, i) => (
 						<FooterColumn key={i} section={section} />
 					))}

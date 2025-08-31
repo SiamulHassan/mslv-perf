@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PiShoppingCartLight } from 'react-icons/pi';
-import { Container, Flex, InputField } from '../reusables';
+import { Container, Flex, InputField, LogoDark, LogoWhite } from '../reusables';
 import AnimatedMenuIcon from './AnimatedMenu';
 import { GoSearch } from 'react-icons/go';
 // import { Flex, InputField, TextBase } from '../reusables';
@@ -35,14 +35,7 @@ const MobileNav = () => {
 									/>
 									<div className='h-[50px] justify-self-center'>
 										<Link href='/'>
-											<Image
-												src='/logo.png'
-												width={0}
-												height={0}
-												sizes='(max-width: 768px)'
-												alt='logo image'
-												className='w-auto h-full object-contain'
-											/>
+											<LogoDark />
 										</Link>
 									</div>
 									<Flex className='items-end gap-2 justify-self-end'>
@@ -83,14 +76,7 @@ const MobileNav = () => {
 							/>
 							<div className='h-[45px] justify-self-center'>
 								<Link href='/'>
-									<Image
-										src='/logo.png'
-										width={0}
-										height={0}
-										sizes='(max-width: 768px)'
-										alt='logo image'
-										className='w-auto h-full object-contain'
-									/>
+									<LogoDark />
 								</Link>
 							</div>
 							<Flex className='items-center gap-2 justify-self-end'>

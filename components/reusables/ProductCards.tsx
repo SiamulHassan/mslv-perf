@@ -6,6 +6,7 @@ import Flex from './Flex';
 import { CgEye } from 'react-icons/cg';
 import CartDiscountBadge from './CartDiscountBadge';
 import Link from 'next/link';
+import { SecondaryHeading, SecondaryText } from './index';
 
 type ProductCardProps = {
 	title: string;
@@ -26,16 +27,16 @@ const ProductCards = ({
 }: ProductCardProps) => {
 	return (
 		<Link href={`/products/ksi23230hg`}>
-			<div className='p-4 bg-white rounded-xl shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200'>
+			<div className='p-4 bg-white rounded-xl shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-card-addToCartBtn duration-200'>
 				{/* Image & Discount */}
 				<div className='relative'>
 					{discount ? <CartDiscountBadge discount={discount} /> : null}
 					<Flex className='absolute flex-col top-2 right-2 gap-2'>
 						<button className='flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'>
-							<BiHeart className='text-gray-500 text-[16px]' />
+							<BiHeart className='text-card-wishlistColor text-[16px]' />
 						</button>
 						<button className='flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'>
-							<CgEye className='text-gray-500 text-[16px]' />
+							<CgEye className='text-card-quicviewColor text-[16px]' />
 						</button>
 					</Flex>
 					<img
@@ -47,9 +48,9 @@ const ProductCards = ({
 
 				{/* Product Info */}
 				<div className='px-4 pt-4 font-primary'>
-					<h3 className='text-[20px] font-bold text-gray-800 text-center line-clamp-2 h-[54px]'>
+					<SecondaryHeading className='text-center line-clamp-2 h-[54px]'>
 						{title}
-					</h3>
+					</SecondaryHeading>
 
 					{/* Rating */}
 					<Flex className='justify-center items-center gap-[2px] text-yellow-500 text-sm my-6'>
@@ -58,34 +59,34 @@ const ProductCards = ({
 								key={i}
 								size={24}
 								className={
-									i < Math.floor(rating) ? 'fill-yellow-500' : 'text-gray-300'
+									i < Math.floor(rating) ? 'fill-yellow-500' : 'text-textGray'
 								}
 							/>
 						))}
-						<span className='text-gray-600 ml-2'>({rating.toFixed(1)})</span>
+						<span className='text-textGray ml-2'>({rating.toFixed(1)})</span>
 					</Flex>
 
 					{/* Price */}
 					<Flex className='justify-center items-center gap-2 mb-6'>
 						{oldPrice && (
-							<span className='font-semibold line-through text-gray-400 text-[14px]'>
+							<SecondaryText className='font-semibold line-through text-textGray'>
 								৳ {oldPrice.toFixed(2)}
-							</span>
+							</SecondaryText>
 						)}
-						<span className='text-green-600 font-bold text-[20px]'>
+						<SecondaryHeading className='text-primaryText font-bold'>
 							৳ {price.toFixed(2)}
-						</span>
+						</SecondaryHeading>
 					</Flex>
 
 					{/* Buttons */}
 					<Flex className='gap-4 justify-between'>
 						<CartButton
-							buttonColor='bg-[#009f9f] hover:bg-[#00d0b0]'
+							buttonColor='bg-card-orderNowBtn hover:bg-card-addToCartBtn'
 							buttonName='Order Now'
 							onClick={() => {}}
 						/>
 						<CartButton
-							buttonColor='bg-[#00d0b0] hover:bg-[#009f9f]'
+							buttonColor='bg-card-addToCartBtn hover:bg-card-orderNowBtn'
 							buttonName='Add to Cart'
 							onClick={() => {}}
 						/>

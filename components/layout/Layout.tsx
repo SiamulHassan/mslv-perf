@@ -10,7 +10,7 @@ const Layout = ({ children, slug }: LayoutProps) => {
 	return (
 		<div className='flex flex-col h-screen'>
 			<Navbar />
-			<nav className='bg-subHeader'>
+			<nav className='bg-subHeader hidden lg:block'>
 				<Container>
 					<Header />
 				</Container>
