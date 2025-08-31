@@ -1,5 +1,5 @@
 import React from 'react'
-import { CareerBottom, CareerList, CareerTop } from '@/components/career'
+import { CareerBottom, CareerBottomCounter, CareerList, CareerTop } from '@/components/career'
 
 type Props = {}
 
@@ -9,6 +9,7 @@ const CareerCompo = (props: Props) => {
       <CareerTop />
       <CareerList />
       <CareerBottom />
+      <CareerBottomCounter />
     </>
   )
 }

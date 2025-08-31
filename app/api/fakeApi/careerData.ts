@@ -1,4 +1,8 @@
-import { PiOfficeChairLight } from "react-icons/pi"
+import { BiSolidDrink } from "react-icons/bi"
+import { FiAward } from "react-icons/fi"
+import { GiGraduateCap } from "react-icons/gi"
+import { LuBookUser, LuMapPin } from "react-icons/lu"
+import { PiOfficeChairLight, PiWineFill } from "react-icons/pi"
 
 export const careerHead = {
   subtitle: "Join Us",
@@ -33,9 +37,6 @@ export const careerList = [
 ]
 
 export const careerBottom = {
-
-  company: "Careerly",
-  title: "Your Life At Careerly",
   description: "At Careerly we believe in working together and working hard. With over 800,000 happy clients, we are looking for dynamic and creative individuals who are willing to dedicate themselves to providing innovative products and services for our clients. Besides getting the opportunity to unlock your true potential, at Careerly you can also network with some of the most talented people in the industry, go on annual picnics outside the country and enjoy many other benefits by working with us.",
   benefits: [
     {
@@ -46,27 +47,49 @@ export const careerBottom = {
     {
       title: "Great Co-Workers",
       description: "Work with some of the best talent in the industry and build strong networks with them.",
-      icon: "user_star"
+      icon: LuBookUser
     },
     {
       title: "Easy Location",
       description: "Commute easily to work at your convenience and enjoy compensation for transport costs.",
-      icon: "location_pin"
+      icon: LuMapPin
     },
     {
       title: "Education Opportunities",
       description: "Get resources for developing your skills and knowledge to kickstart your career.",
-      icon: "graduation_cap"
+      icon: GiGraduateCap
     },
     {
       title: "Free Lunch & Snacks",
       description: "Enjoy free delicious meals prepared by our trusted vendors for lunch and for snacks.",
-      icon: "wine_glass"
+      icon: PiWineFill
     },
     {
       title: "Performance Award",
       description: "Get awarded for better performance every 6 months and be recognized for your work.",
-      icon: "award_badge"
+      icon: FiAward
     }
   ]
 }
+
+export const careerPageCounter = [
+  {
+    title : "TEAM MEMBERS",
+    number : '50+'
+  },
+
+  {
+    title : "TOTAL PRODUCTS",
+    number : "30+"
+  },
+
+  {
+    title : "HAPPY USERS",
+    number : "600,000+"
+  },
+
+  {
+    title : "HAPPY MOMENTS",
+    number : '25K'
+  }
+]

@@ -8,10 +8,10 @@ type Props = {
 
 const CareerBottomCards = ({icon, title, description}: Props) => {
   return (
-    <div className='w-[300px]'>
-      <span>{icon}</span>
-      <h5>{title}</h5>
-      <p>{description}</p>
+    <div className='sm:w-[300px]'>
+      <span className='flex justify-center text-career2ndColor text-3xl'>{icon}</span>
+      <h5 className='font-semibold mt-2'>{title}</h5>
+      <p className='mt-5 text-sm text-careerText2ndColor'>{description}</p>
     </div>
   )
 }
