@@ -76,6 +76,7 @@ secondaryHeading => 600 / 500 20px
 	30rem ==> 480
 	40rem ==> 640
 	48rem ==> 768
+	64rem ==> 1024
 	*/
 	--breakpoint-xs: 30rem;
 	--breakpoint-sm: 40rem;
