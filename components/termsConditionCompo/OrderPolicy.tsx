@@ -21,7 +21,7 @@ const OrderPolicy = (props: Props) => {
 					<div>
 						<img
 							loading='lazy'
-							src='/locals/16.1 Terms & Condition.webp'
+							src='/locals/orderpolicy.webp'
 							alt='terms and conditions'
 						/>
 					</div>
