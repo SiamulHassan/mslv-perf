@@ -8,7 +8,7 @@ const ShopPage = () => {
 	return (
 		<Layout>
 			<Container>
-				<div className='grid grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8 mb-12'>
+				<div className='grid grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8'>
 					<div className='w-full h-full'>
 						<ShopPageSidebar />
 					</div>
@@ -18,7 +18,7 @@ const ShopPage = () => {
 							alt='shop-banner'
 							className='w-full h-[480px]'
 						/>
-						<div className='product-card mt-6'>
+						<div className='product-card mt-6 pb-16'>
 							{/* <HomePageProducts
 								data={(cartData['New Arrivals'], cartData['Upcoming Stock'])}
 							/> */}

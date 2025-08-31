@@ -36,6 +36,7 @@ secondaryHeading => 600 / 500 20px
 	--color-mainHeader: #008b8b;
 	--color-subHeader: #d8d8d8;
 	--color-textGray: #6a7282;
+	--color-paginationBg: #dadada;
 	--color-categoryBtn: #353535;
 	--color-stickyHeader: #008b8b;
 	/* header styling ends */
@@ -48,6 +49,7 @@ secondaryHeading => 600 / 500 20px
 	/* homepage colors starts */
 	--color-categroyMenu: #000;
 	/* --color-categroyMenu: #4e4e4e; */
+	--color-arrivalPageTag: #e54563;
 	--color-newArrivalBtn: #00c896;
 	--color-card-offerColor: #ff0000;
 	--color-card-wishlistColor: #ffadad;

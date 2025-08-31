@@ -1,6 +1,6 @@
 'use client';
 import React, { createContext, useContext, useState } from 'react';
-import { Flex } from '../reusables';
+import { Flex, PrimaryText } from '../reusables';
 import { ChevronDown, ChevronUp, X, Minus } from 'lucide-react';
 
 // Add CSS for dual range slider
@@ -203,11 +203,11 @@ const PriceRangeDisplay = () => {
 
 					{/* Price Display and Filter Button */}
 					<div className='flex justify-between items-center pt-2 pb-4'>
-						<div className='font-primaryFont font-normal text-[14px] text-primaryText'>
+						<PrimaryText>
 							Price: ${minValue} - ${maxValue}
-						</div>
+						</PrimaryText>
 						<button
-							className='cursor-pointer px-4 py-1 bg-white text-primaryText text-sm hover:bg-black/90 hover:text-white transition-colors'
+							className='cursor-pointer px-4 py-1 bg-white font-primaryFont font-normal text-primaryText text-sm hover:bg-black/90 hover:text-white transition-colors'
 							onClick={handleFilterAll}
 						>
 							Filter
