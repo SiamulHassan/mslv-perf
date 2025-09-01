@@ -6,7 +6,7 @@ type Props = {}
 
 const ReturnPolicyCardSec = (props: Props) => {
   return (
-    <Flex className='py-10 justify-center gap-14'>
+    <Flex className='py-10 justify-center gap-14 font-primaryFont'>
       {
         returnPolicyCard?.map(item => (
           <ReturnPolicyCards 

@@ -3,6 +3,7 @@ import React from 'react';
 import { Flex } from '@/components/reusables';
 import { OrderSingleCart } from '../checkout';
 import { checkoutData } from '@/app/api/fakeApi/productCartDetails';
+import Link from 'next/link';
 
 type Props = {};
 
@@ -80,9 +81,13 @@ const AllWishList = (props: Props) => {
 				</ul>
 
 				{/* Checkout Button */}
-				<button className='w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2'>
+
+				<Link
+					href='/checkout'
+					className='w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2'
+				>
 					Go to Checkout →
-				</button>
+				</Link>
 			</div>
 		</Flex>
 	);

@@ -37,15 +37,16 @@ const OrderSingleCart = ({
 					alt={title}
 					className='w-20 h-20 md:w-24 md:h-24 rounded-lg object-cover border border-gray-200'
 				/>
-				<div className='flex-1 flex flex-col gap-1'>
-					<h3 className='text-gray-900 font-semibold text-sm md:text-base'>
-						{title}
-					</h3>
-					<p className='text-gray-600 text-xs md:text-sm'>Size: {size}</p>
-					<p className='text-gray-600 text-xs md:text-sm'>Color: {color}</p>
-					<p className='text-gray-900 font-semibold mt-2 text-base md:text-lg'>
-						৳{price}
+
+				<div className='text-cartMainColor'>
+					<h3 className='font-semibold text-cartListHeadSize'>{title}</h3>
+					<p className='font-semibold text-cartListInfoSize'>
+						Size: {size}
 					</p>
+					<p className=' font-semibold text-cartListInfoSize'>
+						Color: {color}
+					</p>
+					<p className='mt-4 font-semibold text-cartListInfoSize'>৳{price}</p>
 				</div>
 			</div>
 

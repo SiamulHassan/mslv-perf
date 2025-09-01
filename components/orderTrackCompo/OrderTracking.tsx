@@ -1,17 +1,18 @@
 import React from 'react'
 import { Flex } from '@/components/reusables'
 import { orderTrackData } from '@/app/api/fakeApi/orderTracking'
+import OrderTrackSmDevice from './OrderTrackSmDevice'
 
 type Props = {}
 
 const OrderTracking = (props: Props) => {
   return (
-    <div className="p-10 border-b border-t border-[#00000022]">
+    <div className="p-10 border-b border-t border-[#00000022] font-primaryFont">
 
-      <p className='font-semibold text-lg text-[#000]'>Items from the order</p>
-      <div className="relative">
+      <p className='font-semibold text-lg text-orderTrackMainColor'>Items from the order</p>
+      <div className="relative mt-10 hidden sm:block">
         {/* Icons above the progress bar */}
-        <Flex className="justify-around relative">
+        <Flex className="justify-around">
           {
             orderTrackData?.map((step) => (
               <div key={step.id} className="flex flex-col items-center">
@@ -53,12 +54,15 @@ const OrderTracking = (props: Props) => {
             orderTrackData?.map((step) => (
               <div key={step.id} className="text-center">
                 <h3 className="font-semibold text-sm">{step.title}</h3>
-                <p className="text-xs font-medium text-[#00000088]">{step.date}</p>
+                <p className="text-xs font-medium text-orderTrackSubColor">{step.date}</p>
               </div>
             ))
           }
         </div>
       </div>
+
+      {/* for small device */}
+      <OrderTrackSmDevice />
     </div>
   )
 }

@@ -3,6 +3,7 @@ import React from 'react';
 import { Flex } from '@/components/reusables';
 import { OrderSingleCart } from '../checkout';
 import { checkoutData } from '@/app/api/fakeApi/productCartDetails';
+import Link from 'next/link';
 
 type Props = {};
 
@@ -59,30 +60,33 @@ const AllWishList = (props: Props) => {
 				</Flex>
 
 				{/* Price Breakdown */}
-				<ul className='flex flex-col gap-3'>
-					<li className='flex justify-between'>
+				<ul className='mb-6 text-cartMainColor'>
+					<li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Subtotal</span>
 						<span className='font-medium'>$</span>
 					</li>
-					<li className='flex justify-between'>
+					<li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Discount (-10%)</span>
 						<span className='font-medium text-red-600'>-$</span>
 					</li>
-					<li className='flex justify-between'>
+					<li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Delivery Fee</span>
 						<span className='font-medium'>$</span>
 					</li>
-					<hr className='border-gray-200 my-2' />
-					<li className='flex justify-between'>
+					<hr className='border-gray-200' />
+					<li className='mt-3 flex justify-between'>
 						<span className='font-semibold'>Total</span>
 						<span className='font-semibold'>$</span>
 					</li>
 				</ul>
 
 				{/* Checkout Button */}
-				<button className='w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2'>
+				<Link
+					href='/checkout'
+					className='w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2'
+				>
 					Go to Checkout →
-				</button>
+				</Link>
 			</div>
 		</Flex>
 	);

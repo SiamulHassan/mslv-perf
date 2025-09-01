@@ -8,9 +8,9 @@ type Props = {}
 
 const OrderTrackTop = (props: Props) => {
   return (
-    <section className='pt-10 lg:w-[850px] m-auto'>
-      <Link href="#" className='font-semibold text-3xl flex items-center gap-0'>
-        <RiArrowLeftSLine className='text-5xl text-[#00000088]' />
+    <section className='pt-10 lg:w-[850px] m-auto font-primaryFont'>
+      <Link href="#" className='font-semibold text-3xl flex items-center gap-0 text-orderTrackMainColor'>
+        <RiArrowLeftSLine className='text-5xl text-orderTrackSubColor' />
         Product Code
       </Link>
 
@@ -22,7 +22,7 @@ const OrderTrackTop = (props: Props) => {
             value='productCode'
             placeholder='Product Code'
             onChange={() => { }}
-            className='rounded-none! border-2 border-[#00000088] placeholder:text-[#00000088]' />
+            className='rounded-none! border-2 border-[#00000088] placeholder:text-orderTrackSubColor' />
         </li>
 
         <li>
@@ -32,7 +32,7 @@ const OrderTrackTop = (props: Props) => {
             value='mobileNumber'
             placeholder='Mobile Number'
             onChange={() => { }}
-            className='rounded-none! border-2 border-[#00000088] placeholder:text-[#00000088]' />
+            className='rounded-none! border-2 border-[#00000088] placeholder:text-orderTrackSubColor' />
         </li>
 
         <li className='flex justify-center'>
