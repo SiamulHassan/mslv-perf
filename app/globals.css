@@ -32,6 +32,11 @@ secondaryHeading => 600 / 500 20px
 }
 
 @theme inline {
+
+		/* navbar colors start */
+		--color-navActive: #009689;
+		/* navbar colors ends */
+
 	/* header styling starts */
 	--color-mainHeader: #008b8b;
 	--color-subHeader: #d8d8d8;
