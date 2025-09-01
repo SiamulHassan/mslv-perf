@@ -61,7 +61,7 @@ const ActionButtons = ({ scrolled }: any) => {
 				<button
 					onClick={() => setLanguageOpen(!languageOpen)}
 					className={`flex items-center gap-1 text-sm font-medium ${
-						scrolled ? 'text-white' : 'text-gray-700'
+						scrolled ? 'text-white' : 'text-primaryText'
 					} hover:text-teal-600 transition-colors duration-200`}
 				>
 					ENG
