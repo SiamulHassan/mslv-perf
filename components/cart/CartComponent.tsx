@@ -5,10 +5,10 @@ type Props = {};
 
 const CartComponent = (props: Props) => {
 	return (
-		<>
+		<div className='flex flex-col  '>
 			<CartTop />
 			<CartBottom />
-		</>
+		</div>
 	);
 };
 

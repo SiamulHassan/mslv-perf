@@ -1,14 +1,14 @@
-import React from 'react'
-import { SecondaryHead } from '../reusables'
+import React from 'react';
+import { SecondaryHead } from '../reusables';
 
-type Props = {}
+type Props = {};
 
 const WishListTop = (props: Props) => {
-  return (
-    <section className='py-10'>
-      <SecondaryHead secondaryHead='Wish List' />
-    </section >
-  )
-}
+	return (
+		<section className='pt-10 px-4 md:px-0 text-center'>
+			<SecondaryHead secondaryHead='Wish List' />
+		</section>
+	);
+};
 
-export default WishListTop
+export default WishListTop;

@@ -1,15 +1,15 @@
-import React from 'react'
-import { WishListBottom, WishListTop } from '@/components/wish-list'
+import React from 'react';
+import { WishListBottom, WishListTop } from '@/components/wish-list';
 
-type Props = {}
+type Props = {};
 
 const WishListComponent = (props: Props) => {
-  return (
-    <>
-      <WishListTop />
-      <WishListBottom />
-    </>
-  )
-}
+	return (
+		<div className='flex flex-col'>
+			<WishListTop />
+			<WishListBottom />
+		</div>
+	);
+};
 
-export default WishListComponent
+export default WishListComponent;
