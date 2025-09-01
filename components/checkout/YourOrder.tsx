@@ -7,6 +7,10 @@ import { OrderSingleCart } from './index';
 type Props = {};
 
 const YourOrder = (props: Props) => {
+
+	const [selectedMethod, setSelectedMethod] = React.useState('');
+	const [isAgreed, setIsAgreed] = React.useState(true);
+
 	const [formData, setFormData] = React.useState({
 		coupon: '',
 	});
@@ -16,7 +20,7 @@ const YourOrder = (props: Props) => {
 	};
 
 	return (
-		<div className='grow'>
+		<section >
 			<h4 className='font-normal text-2xl text-[#000000e3]'>Your Order</h4>
 			<form className='w-full mt-2 bg-white rounded-4xl shadow-xl p-8 ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
 				{checkoutData.map(items => (
@@ -29,9 +33,9 @@ const YourOrder = (props: Props) => {
 						color={items?.color}
 						price={items?.price}
 						quantity={1}
-						onIncrease={id => {}}
-						onDecrease={id => {}}
-						onRemove={id => {}}
+						onIncrease={id => { }}
+						onDecrease={id => { }}
+						onRemove={id => { }}
 					/>
 				))}
 
@@ -55,8 +59,122 @@ const YourOrder = (props: Props) => {
 					<h3>Total</h3>
 					<p>$1246</p>
 				</Flex>
+
+				<div className="mt-10">
+					<h2 className="text-lg font-semibold text-gray-800 mb-6">Payment Methods</h2>
+
+					{/* Cash on Delivery */}
+					<div className="mb-6">
+						<label className="flex items-center space-x-3 cursor-pointer">
+							<input
+								type="radio"
+								name="payment"
+								value="cod"
+								checked={selectedMethod === 'cod'}
+								onChange={(e) => setSelectedMethod(e.target.value)}
+								className="w-4 h-4 text-gray-600"
+							/>
+							<span className="text-gray-600 text-sm">Cash on Delivery</span>
+						</label>
+					</div>
+
+					{/* Payment Options Grid */}
+					<Flex className=" flex-wrap gap-3">
+						{/* bKash */}
+						<div
+							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'bkash' ? 'border-pink-500 bg-pink-50' : 'border-gray-300'
+								}`}
+							onClick={() => setSelectedMethod('bkash')}
+						>
+							<div className="flex items-center justify-center h-8">
+								<span className="text-pink-600 font-bold text-sm">bKash</span>
+							</div>
+						</div>
+
+						{/* Roket */}
+						<div
+							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'roket' ? 'border-orange-500 bg-orange-50' : 'border-gray-300'
+								}`}
+							onClick={() => setSelectedMethod('roket')}
+						>
+							<div className="flex items-center justify-center h-8">
+								<span className="text-orange-600 font-bold text-sm">রকেট</span>
+							</div>
+						</div>
+
+						{/* Nexus */}
+						<div
+							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'nexus' ? 'border-purple-500 bg-purple-50' : 'border-gray-300'
+								}`}
+							onClick={() => setSelectedMethod('nexus')}
+						>
+							<div className="flex items-center justify-center h-8">
+								<span className="text-purple-600 font-bold text-sm">nexus</span>
+							</div>
+						</div>
+
+						{/* PayPal */}
+						<div
+							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'paypal' ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
+								}`}
+							onClick={() => setSelectedMethod('paypal')}
+						>
+							<div className="flex items-center justify-center h-8">
+								<span className="text-blue-600 font-bold text-sm">PayPal</span>
+							</div>
+						</div>
+
+						{/* Visa */}
+						<div
+							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'visa' ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
+								}`}
+							onClick={() => setSelectedMethod('visa')}
+						>
+							<div className="flex items-center justify-center h-8">
+								<span className="text-blue-600 font-bold text-sm">VISA</span>
+							</div>
+						</div>
+
+						{/* Mastercard */}
+						<div
+							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'mastercard' ? 'border-red-500 bg-red-50' : 'border-gray-300'
+								}`}
+							onClick={() => setSelectedMethod('mastercard')}
+						>
+							<div className="flex items-center justify-center h-8">
+								<span className="text-red-600 font-bold text-sm">MasterCard</span>
+							</div>
+						</div>
+					</Flex>
+
+					{/* Terms Checkbox */}
+					<div className="my-6">
+						<label className="flex items-start space-x-3 cursor-pointer">
+							<input
+								type="checkbox"
+								checked={isAgreed}
+								onChange={(e) => setIsAgreed(e.target.checked)}
+								className="w-4 h-4 mt-0.5 text-green-500 bg-gray-100 border-gray-300 rounded focus:ring-green-500"
+							/>
+							<span className="text-xs text-gray-500 leading-relaxed">
+								I agree to Terms & Conditions, Refund Policy and Privacy Policy of MSLV.
+							</span>
+						</label>
+					</div>
+
+					{/* Confirm Button */}
+					<button
+						className={`w-full py-3 rounded-full lg:text-2xl font-normal text-white transition-colors ${isAgreed && selectedMethod
+							? 'bg-black hover:bg-gray-800'
+							: 'bg-gray-400 cursor-not-allowed'
+							}`}
+						disabled={!isAgreed || !selectedMethod}
+					>
+						Confirm
+					</button>
+				</div>
 			</form>
-		</div>
+		</section>
 	);
 };
 

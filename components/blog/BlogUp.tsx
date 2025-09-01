@@ -17,7 +17,7 @@ const BlogUp = () => {
 			{/* right */}
 			<div className='space-y-6 flex-1'>
 				<div>
-					<h1 className='text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-4'>
+					<h1 className='text-3xl md:text-4xl font-bold text-blogMain leading-tight mb-4'>
 						Mens Premium Blank T-shirt - Green |{' '}
 						<span className='text-green-700'>
 							Organic Ringspun Combed Compact Cotton
@@ -32,7 +32,7 @@ const BlogUp = () => {
 
 				{/* Social Share */}
 				<Flex className='items-center gap-4'>
-					<span className='text-gray-700 font-medium'>Share Post :</span>
+					<span className='text-blogSecond font-medium'>Share Post :</span>
 					<Flex className='items-center gap-3'>
 						{
 							socialLinks?.map((link) => (

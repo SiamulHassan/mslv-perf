@@ -8,13 +8,13 @@ type Props = {}
 
 const OrderTrackTop = (props: Props) => {
   return (
-    <section className='py-20 lg:w-[850px] m-auto'>
+    <section className='pt-10 lg:w-[850px] m-auto'>
       <Link href="#" className='font-semibold text-3xl flex items-center gap-0'>
         <RiArrowLeftSLine className='text-5xl text-[#00000088]' />
         Product Code
       </Link>
 
-      <ul className='mt-5 flex flex-col gap-5 px-30 py-10 bg-[#fff] rounded-3xl shadow-3xl'>
+      <ul className='mt-5 flex flex-col gap-5 lg:px-30 p-10 bg-[#fff] rounded-3xl shadow-3xl'>
         <li>
           <Forminput
             type='number'

@@ -13,7 +13,7 @@ const PrivacyPolicyTop = (props: Props) => {
           <p className='mt-15'>{privacyPolicies.main_content}</p>
         </div>
 
-          <img src="/locals/17. Privacy & Policy.webp" alt="image" className='lg:w-[600px] lg:h-[300px]'/>
+          <img src="/locals/privacy-policy1.webp" alt="image" className='lg:w-[600px] lg:h-[300px]'/>
       </Flex>
     </section>
   )

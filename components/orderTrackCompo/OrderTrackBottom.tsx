@@ -3,6 +3,7 @@ import React from 'react'
 import { RiArrowLeftSLine } from 'react-icons/ri'
 import { Flex } from '@/components/reusables'
 import { orderDetailsHead } from '@/app/api/fakeApi/orderDetails'
+import { OrderTracking, ReturnFromOrder } from '@/components/orderTrackCompo'
 
 type Props = {}
 
@@ -12,7 +13,7 @@ const OrderTrackBottom = (props: Props) => {
       <Link href="#" className='font-semibold text-3xl flex items-center gap-0'> <RiArrowLeftSLine className='text-5xl text-[#00000088]' /> Order Details</Link>
 
       <div className='mt-5 bg-[#fff] rounded-3xl shadow-3xl'>
-        <Flex className='flex-wrap sm:flex-nowrap sm:items-center gap-5 sm:gap-8 p-10'>
+        <Flex className='flex-wrap sm:flex-nowrap sm:items-center gap-5 sm:gap-10 p-10'>
           {
             orderDetailsHead.map((item, i) => (
               <ul key={i}>
@@ -23,13 +24,9 @@ const OrderTrackBottom = (props: Props) => {
           }
         </Flex>
 
-        <div className='p-10 border-b border-t border-[#00000022]'>
-          <p className='font-semibold text-lg text-[#000]'>Order Tracking</p>
-        </div>
+        <OrderTracking />
 
-        <div className='p-10'>
-          <p className='font-semibold text-lg text-[#000]'>Return From Order</p>
-        </div>
+        <ReturnFromOrder />
       </div>
     </section>
   )

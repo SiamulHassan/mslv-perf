@@ -8,9 +8,9 @@ type Props = {}
 
 const AllWishList = (props: Props) => {
   return (
-      <Flex className='flex-wrap justify-center gap-10 lg:justify-between mt-10 mb-20 items-start'>
+      <Flex className='flex-col items-center lg:flex-row justify-center gap-10 lg:justify-between mt-10 mb-20 lg:items-start'>
       {/* Select All and Delete */}
-      <Flex className='flex-col gap-10 w-[900px]'>
+      <Flex className='flex-col gap-10 w-full lg:w-[900px]'>
         <Flex className="items-center justify-between bg-[#fff] rounded-full p-5 ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]">
           <div className="flex items-center gap-3">
             <input
@@ -48,12 +48,12 @@ const AllWishList = (props: Props) => {
         </div>
       </Flex>
 
-      <div className="p-5 lg:p-10 rounded-3xl bg-[#fff] ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]">
+      <div className="w-full lg:w-fit p-5 lg:p-10 rounded-3xl bg-[#fff] ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]">
         <h3 className="text-xl font-semibold mb-6">Order Summary</h3>
 
         {/* Coupon Code */}
         <div className="mb-6">
-          <div className="flex-wrap gap-2">
+          <Flex className="flex-wrap gap-2">
             <input
               type="text"
               placeholder="Coupon Code"
@@ -62,7 +62,7 @@ const AllWishList = (props: Props) => {
             <button className="bg-black text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors">
               Apply
             </button>
-          </div>
+          </Flex>
         </div>
 
         {/* Price Breakdown */}

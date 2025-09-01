@@ -28,13 +28,13 @@ export const aboutUsMissionData = [
   {
     id: 1,
     missionColor: "#feb028",
-    missionImg : "/locals/4.1 About Us.webp",
+    missionImg : "/locals/about-us2.webp",
     missionInfo: "Our journey began with a vision to make stylish and high-quality clothing accessible to the people of Bangladesh. Every piece we create is designed in line with international fashion trends, while keeping prices within the reach of our local customers."
   },
   {
     id: 2,
     missionColor: "#e36a67",
-    missionImg : "/locals/4.2 About Us.webp",
+    missionImg : "/locals/about-us3.webp",
     missionInfo: "We craft a wide range of apparel for men, women, and children, including t-shirts, hoodies, trousers, shirts, and seasonal wear. Designed to suit everyday use, office occasions, and special events.Our creative design team consistently introduces fresh collections inspired by global trends, while our skilled artisans and experienced professionals ensure uncompromising quality in every piece."
   }
 ]

@@ -21,7 +21,7 @@ const BillingDetails = (props: Props) => {
 	};
 
 	return (
-		<div className='grow'>
+		<section className='w-full lg:w-fit'>
 			<h4 className='font-normal text-2xl text-[#000000e3]'>Billing Details</h4>
 			<form className='w-full mt-2 bg-white rounded-xl shadow-xl p-8 border border-[#ededed]'>
 				<Flex className='flex-col lg:flex-row gap-10 mb-5'>
@@ -114,7 +114,7 @@ const BillingDetails = (props: Props) => {
 					/>
 				</div>
 			</form>
-		</div>
+		</section>
 	);
 };
 

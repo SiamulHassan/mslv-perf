@@ -9,7 +9,7 @@ const BusinessWithUsTop = (props: Props) => {
     <Container className='py-20 font-primaryFont'>
       <Flex className='flex-col-reverse lg:flex-row items-center justify-center gap-15'>
         <div>
-          <img loading='lazy' src="/locals/23. Business With Us.webp" alt="images" className='lg:h-[600px]' />
+          <img loading='lazy' src="/locals/business-with-us-1.webp" alt="images" className='lg:h-[600px]' />
         </div>
 
         <ul className='lg:w-[600px] p-10 bg-[#fff] rounded-2xl shadow-2xl'>
