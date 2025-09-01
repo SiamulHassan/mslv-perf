@@ -22,6 +22,7 @@ const shoppingCart = [
 		linkTo: '/order-complete',
 	},
 ];
+// build
 const CartTop = (props: Props) => {
 	return (
 		<section className='py-10 text-cartMainColor'>
