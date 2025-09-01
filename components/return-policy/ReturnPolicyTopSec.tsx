@@ -20,7 +20,7 @@ const ReturnPolicyTopSec = (props: Props) => {
             {returnPolicyHead.info}
           </p>
         </div>
-        <img loading='lazy' src="/locals/18. Refund & Return Policy.webp" alt="refund image" className='lg:w-[600px]' />
+        <img loading='lazy' src="/locals/return-policy.webp" alt="refund image" className='lg:w-[600px]' />
       </Container>
     </Flex>
   )

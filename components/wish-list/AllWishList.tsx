@@ -7,19 +7,24 @@ import { checkoutData } from '@/app/api/fakeApi/productCartDetails';
 type Props = {};
 
 const AllWishList = (props: Props) => {
-	return (
-		<Flex className='flex-wrap justify-center gap-10 lg:justify-between mt-10 mb-20 items-start'>
-			{/* Select All and Delete */}
-			<Flex className='flex-col gap-10 w-[900px]'>
-				<Flex className='items-center justify-between bg-[#fff] rounded-full p-5 ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
-					<div className='flex items-center gap-3'>
-						<input type='checkbox' className='w-4 h-4 rounded' />
-						<span className='text-gray-600'>Select All</span>
-					</div>
-					<button className='bg-black text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors'>
-						Delete
-					</button>
-				</Flex>
+  return (
+      <Flex className='flex-col items-center lg:flex-row justify-center gap-10 lg:justify-between mt-10 mb-20 lg:items-start'>
+      {/* Select All and Delete */}
+      <Flex className='flex-col gap-10 w-full lg:w-[900px]'>
+        <Flex className="items-center justify-between bg-[#fff] rounded-full p-5 ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]">
+          <div className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              className="w-4 h-4 rounded"
+            />
+            <span className="text-gray-600">Select All</span>
+          </div>
+          <button
+            className="bg-black text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors"
+          >
+            Delete
+          </button>
+        </Flex>
 
 				{/* Cart Items */}
 				<div className='p-5 bg-[#fff] rounded-3xl ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
@@ -41,22 +46,22 @@ const AllWishList = (props: Props) => {
 				</div>
 			</Flex>
 
-			<div className='p-5 lg:p-10 rounded-3xl bg-[#fff] ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
-				<h3 className='text-xl font-semibold mb-6'>Order Summary</h3>
+      <div className="w-full lg:w-fit p-5 lg:p-10 rounded-3xl bg-[#fff] ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]">
+        <h3 className="text-xl font-semibold mb-6">Order Summary</h3>
 
-				{/* Coupon Code */}
-				<div className='mb-6'>
-					<div className='flex gap-2'>
-						<input
-							type='text'
-							placeholder='Coupon Code'
-							className='inline-block flex-1 px-4 py-2 bg-[#00000022] placeholder-[#00000088] border border-gray-200 rounded-lg outline-none'
-						/>
-						<button className='bg-black text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors'>
-							Apply
-						</button>
-					</div>
-				</div>
+        {/* Coupon Code */}
+        <div className="mb-6">
+          <Flex className="flex-wrap gap-2">
+            <input
+              type="text"
+              placeholder="Coupon Code"
+              className="flex-1 px-4 py-2 bg-[#00000022] placeholder-[#00000088] border border-gray-200 rounded-lg outline-none"
+            />
+            <button className="bg-black text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors">
+              Apply
+            </button>
+          </Flex>
+        </div>
 
 				{/* Price Breakdown */}
 				<ul className='mb-6'>

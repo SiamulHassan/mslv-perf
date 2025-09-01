@@ -4,7 +4,7 @@ import {
 	footerShippings,
 } from '@/app/api/fakeApi/footerData';
 import React from 'react';
-import { Flex } from '../reusables';
+import { Flex } from '@/components/reusables';
 import { AiOutlineInstagram } from 'react-icons/ai';
 import { FaLinkedin, FaTiktok, FaYoutube } from 'react-icons/fa';
 import { RiFacebookCircleFill } from 'react-icons/ri';
@@ -42,7 +42,7 @@ const FooterBottom = (props: Props) => {
 
 			<div className='flex flex-col items-start gap-2'>
 				<span className='font-semibold text-white'>Payment Method:</span>
-				<div className='flex gap-2'>
+				<Flex className='flex-wrap gap-2'>
 					<div className='bg-white w-[60px] h-[35px] px-2 rounded-md flex justify-center items-center'>
 						<img
 							src='/locals/bkash.png'
@@ -81,7 +81,7 @@ const FooterBottom = (props: Props) => {
 
 					{/* {footerPayments.map((src, i) => (
           ))} */}
-				</div>
+				</Flex>
 			</div>
 
 			<div className='flex flex-col items-start gap-2'>

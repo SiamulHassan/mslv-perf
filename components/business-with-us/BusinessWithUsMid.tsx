@@ -27,7 +27,7 @@ const BusinessWithUsMid = (props: Props) => {
           </ul>
 
           <div>
-            <img loading='lazy' src="/locals/23.1 Business With Us.webp" alt="images" className='lg:h-[600px]' />
+            <img loading='lazy' src="/locals/business-with-us-2.webp" alt="images" className='lg:h-[600px]' />
           </div>
         </Flex>
       </Container>

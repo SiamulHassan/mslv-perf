@@ -10,7 +10,7 @@ const ContactUsPage = (props: Props) => {
 			<section className='bg-[#ffffff] pb-18'>
 				<SecondaryHead
 					secondaryHead='Contact Us'
-					className='border-[#00000088]! pt-6'
+					className='border-b-2 border-[#00000033]! pt-6'
 				/>
 
 				<Container>
