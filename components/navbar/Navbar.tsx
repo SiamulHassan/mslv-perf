@@ -54,7 +54,9 @@ const Navbar = () => {
 			</div>
 
 			{/* mobile version */}
-			<MobileNav />
+			<Container>
+				<MobileNav />
+			</Container>
 
 			{/* if scrolled: Mobile  */}
 			<div
