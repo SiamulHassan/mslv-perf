@@ -7,12 +7,12 @@ type Props = {
   missionInfo: string;
   missionColor: string;
   bandStyle: string;
-  extraStyle?: React.CSSProperties;
+  extraStyle?: string;
 }
 
 const AboutUsMission = ({ missionImg, missionInfo, missionColor, bandStyle, extraStyle }: Props) => {
   return (
-    <Flex className='flex-col lg:flex-row justify-around gap-10 p-8 items-center' style={{ ...extraStyle }}>
+    <Flex className={`flex-col lg:flex-row justify-around gap-10 p-8 items-center ${extraStyle}`}>
       <img loading='lazy' src={missionImg} alt="#" className='lg:h-[300px]'/>
       <div className='mt-6 py-8  px-12 text-center relative  bg-[#fff] rounded-3xl shadow-[2px_2px_10px_#00000044]'>
         <ImQuotesLeft className='text-4xl' style={{ color: `${missionColor}` }} />
