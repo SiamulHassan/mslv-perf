@@ -87,7 +87,7 @@ export default function Home() {
 						icon={<CgNotes />}
 					/>
 					<HomePageProducts data={cartData['Top Rated']} link='top-rated' />
-					<div className='bg-white mb-16 py-8'>
+					<div className='bg-white mb-section py-8'>
 						<Subscription />
 					</div>
 				</Container>

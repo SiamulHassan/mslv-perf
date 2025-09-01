@@ -1,17 +1,16 @@
-import React from 'react'
-import { AllOrders } from '@/components/cart'
+import React from 'react';
+import { AllOrders } from '@/components/cart';
 
-type Props = {}
+type Props = {};
 
 const CartBottom = (props: Props) => {
-  return (
-    <section className='mt-10 font-primaryFont'>
+	return (
+		<section className='mt-10 px-4 md:px-0 mb-section font-primaryFont'>
+			<p className='font-semibold text-lg text-[#000] '>Your Cart</p>
 
-      <p className='font-semibold text-lg text-[#000]'>Your Cart</p>
+			<AllOrders />
+		</section>
+	);
+};
 
-      <AllOrders />
-    </section>
-  )
-}
-
-export default CartBottom
+export default CartBottom;

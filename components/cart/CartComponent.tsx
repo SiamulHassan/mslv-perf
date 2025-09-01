@@ -1,15 +1,15 @@
-import React from 'react'
-import { CartBottom, CartTop } from '@/components/cart'
+import React from 'react';
+import { CartBottom, CartTop } from '@/components/cart';
 
-type Props = {}
+type Props = {};
 
 const CartComponent = (props: Props) => {
-  return (
-    <>
-      <CartTop />
-      <CartBottom />
-    </>
-  )
-}
+	return (
+		<div className='flex flex-col  '>
+			<CartTop />
+			<CartBottom />
+		</div>
+	);
+};
 
-export default CartComponent
+export default CartComponent;

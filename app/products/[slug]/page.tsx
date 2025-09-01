@@ -6,7 +6,7 @@ import React from 'react';
 const SingleProductPage = () => {
 	return (
 		<Layout>
-			<Container className='py-10'>
+			<Container className='pt-10 mb-section'>
 				<ProductCartTop />
 				<ProductCartInfos />
 			</Container>

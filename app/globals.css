@@ -29,9 +29,14 @@ secondaryHeading => 600 / 500 20px
 	--primaryFonts: 'Poppins', sans-serif;
 	--bodyColor: #f0f0f0;
 	--hover-bestSellerBtn: #ffa41b;
+	
 }
 
+
 @theme inline {
+	--radius-sm: 4px;
+  --radius-md: 12px;
+	--spacing-section: 6rem;
 	/* header styling starts */
 	--color-mainHeader: #008b8b;
 	--color-subHeader: #d8d8d8;
@@ -160,7 +165,6 @@ body {
 	color: var(--secondary-border);
 }
 
-////////////////// single product page swiper
 .swiper-container {
 	width: 100%;
 	height: 100%;
