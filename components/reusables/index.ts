@@ -1,6 +1,7 @@
 export * from './Sidebar/index';
 export * from './Logo/index';
 export * from './Fonts/index';
+export * from './buttons/index';
 export { default as Container } from './Container';
 export { default as Flex } from './Flex';
 export { default as InputField } from './InputField';
