@@ -10,7 +10,7 @@ type Props = {}
 
 const BlogPageCompo = (props: Props) => {
   return (
-      <Container className='p-5 font-primaryFont font-normal lg:w-[900px] m-auto'>
+      <Container className='p-5 font-primaryFont font-normal text-blogDetailsMainColor lg:w-[900px] m-auto'>
         <BlogPageHeader />
 
         <Flex className='py-[40px] items-center gap-4 justify-center'>
@@ -26,7 +26,7 @@ const BlogPageCompo = (props: Props) => {
 
         <BlogPageImage img={blogDetailsData.img} alt={blogDetailsData.alt} />
 
-        <p className='text-xl text-[#000] whitespace-pre-line mt-20'>{blogDetailsData.content}</p>
+        <p className='text-xl  whitespace-pre-line mt-20'>{blogDetailsData.content}</p>
 
         <p className='text-lg opacity-70 mt-10 mb-15'>{blogDetailsData.date}</p>
       </Container>

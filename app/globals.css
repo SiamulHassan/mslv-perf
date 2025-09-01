@@ -29,9 +29,19 @@ secondaryHeading => 600 / 500 20px
 	--primaryFonts: 'Poppins', sans-serif;
 	--bodyColor: #f0f0f0;
 	--hover-bestSellerBtn: #ffa41b;
+	
 }
 
+
 @theme inline {
+
+		/* navbar colors start */
+		--color-navActive: #009689;
+		/* navbar colors ends */
+
+	--radius-sm: 4px;
+  --radius-md: 12px;
+	--spacing-section: 6rem;
 	/* header styling starts */
 	--color-mainHeader: #008b8b;
 	--color-subHeader: #d8d8d8;
@@ -72,44 +82,103 @@ secondaryHeading => 600 / 500 20px
 	--color-bodyColor: var(--bodyColor);
 	--font-primaryFont: var(--primaryFonts);
 
-		/* about us colors start */
-		--color-aboutUsHead: #000;
-		--color-aboutUsInfo : #4a5565;
-			/* about us colors ends */
+/* about us colors start */
+--color-aboutUsHead: #000;
+--color-aboutUsInfo : #4a5565;
+/* about us colors ends */
 
-	/* Sign in & login start */
-	--font-mainFont: var(--primaryFonts)
-	--color-fullBosxColor: #ffffff;
-	--color-gradientFrom : #008B8B; 
-	--color-gradientTo : #00CEBF;
-	--color-boxStroke: #A0A0A0; 
-	--color-signUpwith: #757575;
-	/* Sign in & login end */
+			/* cart colors start */
+			--color-cartMainColor: #000;
+			--text-cartHeadSize : 36px;
+			--text-cartSubHeadSize : 20px;
+			--text-cartSubSize : 18px;
+			--text-cartListHeadSize: 16px
+			--text-cartListInfoSize: 14px;
+			/* cart colors end */
 
-		/* blog colors start */
-		--color-blogMain: #000;
-		--color-blogSecond: #364153;
-		/* blog colors ends */
+/* Sign in & login start */
+--font-mainFont: var(--primaryFonts)
+--color-fullBosxColor: #ffffff;
+--color-gradientFrom : #008B8B; 
+--color-gradientTo : #00CEBF;
+--color-boxStroke: #A0A0A0; 
+--color-signUpwith: #757575;
+/* Sign in & login end */
 
-	/* career page start */
-	--color-career2ndColor: #008b8b;
-	--color-careerText2ndColor: #00000099;
-	--color-careerApplyBtnBg: #f0f0f0;
-	/* career page end */
+/* blog colors start */
+--color-blogMain: #000;
+--color-blogSecond: #364153;
+/* blog colors ends */
 
-		/* contact us start */
-		--color-infoHead : #000;
-		--color-infos: #000000bb; 
-			/* contact us end */
+		/* blog details colors start */
+		--color-blogDetailsMainColor: #000;
+		/* blog details colors end */
 
-				/* apply colors start */
-				--color-applyMain : #000;
-				/* apply colors end */
+		/* share idea colors start */
+		--color-shareIdeaColor : #000;
+		/* share idea colors end */
 
-	/* spacing */
-	--spacing-sectionPaddingLg: 84px;
-	--spacing-sectionPaddingSm: 44px;
+		/* return policy colors start */
+		--color-returnPolicyHeadColor: #000000c7;
+		--color-returnPolicyInfoColor: #00000099;
+		/* return policy colors end */
 
+/* career page start */
+--color-career2ndColor: #008b8b;
+--color-careerText2ndColor: #00000099;
+--color-careerApplyBtnBg: #f0f0f0;
+/* career page end */
+
+/* contact us start */
+--color-infoHead : #000;
+--color-infos: #000000bb; 
+/* contact us end */
+
+/* apply colors start */
+--color-applyMain : #000;
+/* apply colors end */
+
+				/* business with us colors start */
+				--color-businessWithUsMainColor: #000;
+			--text-businessWithUsHeadSize : 36px;
+			--text-businessWithUsSubHeadSize : 24px;
+			--text-businessWithUsSubSize : 18px;
+				/* business with us colors end */
+
+      /* faq colors start */
+			--color-faqMainColor : #000;
+			--color-faqSubInfoColor : #000000a8;
+			--text-faqHeadSize: 24px;
+			--text-faqSubInfoSize: 18px;
+			/* faq colors end */
+			
+      /* privacy policy colors start */
+			--color-privacyPolicyMainColor:#000;
+			--color-privacyPolicyTitleColor : #000000be;
+			--text-privacyPolicyTitleSize : 20px;
+      /* privacy policy colors end */
+
+      /* wish list colors start */
+			--color-wishListMainColor: #000;
+			--text-wishListMainSize: 20px;
+      /* wish list colors end */
+
+      /* terms conditions colors start */
+			--color-termsConditionsMainColor: #5167c9;
+			--color-termsConditionsSubColor: #000000d3;
+      /* terms conditions colors end */
+
+			 /* order track colors start */
+			 --color-orderTrackMainColor: #000;
+			 --color-orderTrackSubColor : #00000088;
+			  /* order track colors end */
+
+/* spacing */
+--spacing-sectionPaddingLg: 84px;
+--spacing-sectionPaddingSm: 44px;
+/* border radius */
+--radius-sm: 4px;
+--radius-md: 12px;
 	/* custom breakpoints 
 	30rem ==> 480
 	40rem ==> 640
@@ -158,7 +227,6 @@ body {
 	color: var(--secondary-border);
 }
 
-////////////////// single product page swiper
 .swiper-container {
 	width: 100%;
 	height: 100%;

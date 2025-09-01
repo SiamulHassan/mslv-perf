@@ -8,7 +8,7 @@ const BusinessWithUsBottom = (props: Props) => {
   return (
     <section className='py-20 font-primaryFont'>
       <Container>
-        <Flex className='flex-col-reverse lg:flex-row items-center justify-center gap-15'>
+        <Flex className='flex-col-reverse lg:flex-row items-center justify-center gap-15 text-businessWithUsSubSize'>
 
           <div>
             <img loading='lazy' src="/locals/business-with-us-3.webp" alt="images" className='lg:h-[600px]' />

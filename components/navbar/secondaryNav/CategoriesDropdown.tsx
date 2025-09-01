@@ -36,22 +36,22 @@ const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 			{isOpen && (
 				<div className='absolute top-full left-0 mt-1 w-64 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
 					<div className='py-2'>
-						<PrimaryText className='hover:bg-gray-50'>
+						<PrimaryText className='font-light hover:bg-gray-50'>
 							<a href='#' className='block px-4 py-2'>
 								Mens Fashion
 							</a>
 						</PrimaryText>
-						<PrimaryText className='hover:bg-gray-50'>
+						<PrimaryText className='font-light hover:bg-gray-50'>
 							<a href='#' className='block px-4 py-2'>
 								Womens Fashion
 							</a>
 						</PrimaryText>
-						<PrimaryText className='hover:bg-gray-50'>
+						<PrimaryText className='font-light hover:bg-gray-50'>
 							<a href='#' className='block px-4 py-2'>
 								Kids Fashion
 							</a>
 						</PrimaryText>
-						<PrimaryText className='hover:bg-gray-50'>
+						<PrimaryText className='font-light hover:bg-gray-50'>
 							<a href='#' className='block px-4 py-2'>
 								Family
 							</a>

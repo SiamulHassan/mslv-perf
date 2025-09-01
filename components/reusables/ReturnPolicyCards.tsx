@@ -16,7 +16,7 @@ const ReturnPolicyCards = ({ returnPolicyNumber, returnPolicyContent }: Props) =
         </Flex>
         <span className='bg-[#45b78c] font-semibold text-base text-[#ffffff] w-5 h-5 rounded-bl-sm bottom-[50%] translate-y-[60%] translate-x-[-10%] absolute z-10' />
       </Flex>
-      <p className='mt-4 font-normal text-lg text-[#00000088]'>{returnPolicyContent}</p>
+      <p className='mt-4 font-normal text-lg text-returnPolicyInfoColor'>{returnPolicyContent}</p>
     </div>
   )
 }

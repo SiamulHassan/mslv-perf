@@ -13,13 +13,13 @@ const BusinessWithUsTop = (props: Props) => {
         </div>
 
         <ul className='lg:w-[600px] p-10 bg-[#fff] rounded-2xl shadow-2xl'>
-          <li className='text-4xl'>{businessWithUsApi.title}</li>
-          <li className='my-6 text-2xl'>{businessWithUsApi.secondHead}</li>
+          <li className='text-businessWithUsHeadSize'>{businessWithUsApi.title}</li>
+          <li className='my-6 text-businessWithUsSubHeadSize'>{businessWithUsApi.secondHead}</li>
           <li>{businessWithUsApi.description_bengali}</li>
           <li className='mt-6'>{businessWithUsApi.offer_title_bengali}</li>
           {
             businessWithUsApi?.services_bengali.map((service, index) => (
-              <li key={index} className='list-disc lg:ml-30 my-2'>{service}</li>
+              <li key={index} className='list-disc lg:ml-25 my-2 text-businessWithUsMainColor text-businessWithUsSubSize'>{service}</li>
             ))
           }
         </ul>

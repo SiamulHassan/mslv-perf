@@ -1,7 +1,12 @@
+'use client'
 import { PrimaryText } from '@/components/reusables/Fonts';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const Navigation = ({ scrolled }: any) => {
+
+	const pathName = usePathname()
+
 	const navItems = [
 		{ label: 'HOME', href: '/', active: true },
 		{ label: 'SHOP', href: '/shop' },
@@ -10,21 +15,25 @@ const Navigation = ({ scrolled }: any) => {
 		{ label: 'CONTACT US', href: '/contact-us' },
 	];
 
+	const activeNav = (href: string) => {
+		return pathName === href
+	}
+
 	return (
 		<nav className='flex items-center space-x-6'>
 			{navItems.map((item: any) => (
 				<Link key={item.label} href={item.href}>
-					<PrimaryText
-						className={`lg:text-sm xl:text-base transition-colors duration-200 ${
-							item.active && scrolled
-								? 'text-black border-b-2 border-black'
-								: item.active && !scrolled
-								? 'text-teal-600 border-b-2 border-teal-600'
-								: !item.active && scrolled
-								? 'text-white'
-								: 'text-categroyMenu hover:text-teal-600'
-						}`}
-					>
+					 <PrimaryText
+            className={`font-light lg:text-sm xl:text-base transition-colors duration-200 ${
+              activeNav(item.href) && scrolled
+                ? "text-black border-b-2 border-black"
+                : activeNav(item.href) && !scrolled
+                ? "text-navActive border-b-2 border-navActive"
+                : !activeNav(item.href) && scrolled
+                ? "text-white"
+                : "text-categroyMenu hover:text-navActive"
+            }`}
+          >
 						{item.label}
 					</PrimaryText>
 				</Link>

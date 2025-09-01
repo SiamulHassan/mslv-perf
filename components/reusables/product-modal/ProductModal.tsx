@@ -1,12 +1,12 @@
 import React from 'react';
 import Flex from '../Flex';
+import { ImageArea, ProductDetails } from './index';
 
 const ProductModal = () => {
 	return (
-		<Flex className='flex-col md:flex-row gap-10 pb-10 border-b-2 border-[#00000066]'>
-			ongi
-			{/* <ProductImageArea />
-			<ProductCartDetails /> */}
+		<Flex className='flex-col lg:flex-row gap-10 pb-4 w-full'>
+			<ImageArea />
+			<ProductDetails />
 		</Flex>
 	);
 };

@@ -27,18 +27,19 @@ const Modal = ({ isOpen, onClose, children }: ModalProps) => {
 			onClick={onClose} // close on backdrop click
 		>
 			<div
-				className='bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 relative w-max'
+				className='bg-white dark:bg-gray-800 rounded-md shadow-lg p-6 relative max-w-[365px] xs:max-w-[465px] sm:max-w-[600px] lg:max-w-[1200px] mx-4'
 				onClick={e => e.stopPropagation()} // prevent closing when clicking inside
 			>
 				{/* Close Button */}
 				<button
 					onClick={onClose}
-					className='absolute top-3 right-3 text-gray-500 hover:text-gray-800 dark:hover:text-white'
+					className='absolute top-1 right-2 text-gray-500 hover:text-gray-800 dark:hover:text-white'
 				>
 					✕
 				</button>
-
-				{children}
+				<div className='overflow-y-auto h-[495px] lg:h-[595px] overflow-hidden'>
+					{children}
+				</div>
 			</div>
 		</div>,
 		document.body

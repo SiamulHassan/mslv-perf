@@ -6,7 +6,13 @@ import Flex from './Flex';
 import { CgEye } from 'react-icons/cg';
 import CartDiscountBadge from './CartDiscountBadge';
 import Link from 'next/link';
-import { Container, Modal, SecondaryHeading, SecondaryText } from './index';
+import {
+	Container,
+	Modal,
+	ProductModal,
+	SecondaryHeading,
+	SecondaryText,
+} from './index';
 import { ProductCartInfos, ProductCartTop } from '../single-product';
 
 type ProductCardProps = {
@@ -26,7 +32,6 @@ const ProductCards = ({
 	oldPrice,
 }: ProductCardProps) => {
 	const [isOpen, setIsOpen] = useState(false);
-	// const [showProductModal, setShowProductModal] = useState(false);
 
 	const handleShowProductModal = (e: React.MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault(); // Prevent default navigation
@@ -117,7 +122,7 @@ const ProductCards = ({
 			{/* Render Modal Outside Link */}
 			{isOpen && (
 				<Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-					<ProductCartTop />
+					<ProductModal />
 				</Modal>
 			)}
 		</>

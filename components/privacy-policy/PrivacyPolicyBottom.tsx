@@ -6,7 +6,7 @@ type Props = {}
 
 const PrivacyPolicyBottom = (props: Props) => {
   return (
-    <section className='bg-[#fff] py-20 text-[#000000bb] mt-15 lg:mt-0'>
+    <section className='bg-[#fff] py-20  mt-15 lg:mt-0 font-primaryFont text-privacyPolicyMainColor'>
       <Container>
         <ul>
           <li>{privacyPolicies?.privacy_policy_section.point_4}</li>

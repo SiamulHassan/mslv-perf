@@ -8,7 +8,7 @@ const BusinessWithUsMid = (props: Props) => {
   return (
     <section className='bg-[#fff] py-20 font-primaryFont'>
       <Container>
-        <Flex className='flex-col lg:flex-row items-center justify-center gap-15'>
+        <Flex className='flex-col lg:flex-row items-center justify-center gap-15 text-businessWithUsSubSize'>
 
           <ul className='lg:w-[600px] p-10 bg-[#f0f0f0] rounded-2xl'>
             <li className='mt-6'>{businessWithUsApi.our_offers.title_bengali}</li>

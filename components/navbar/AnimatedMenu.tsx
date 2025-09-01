@@ -8,7 +8,7 @@ export default function AnimatedMenuIcon({
 	return (
 		<button
 			onClick={() => setShowMobileMenu(!showMobileMenu)}
-			className='relative w-[20px] h-[20px] flex justify-center cursor-pointer'
+			className='relative w-[20px] h-[20px] flex justify-center cursor-pointer top-2 left-4' 
 		>
 			{/* Line 1 */}
 			<span

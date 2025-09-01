@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { BiSolidTrash } from 'react-icons/bi';
 import { Flex } from '@/components/reusables';
@@ -28,55 +29,55 @@ const OrderSingleCart = ({
 	onRemove,
 }: CartItemProps) => {
 	return (
-		<Flex className='w-full flex-wrap lg:flex-nowrap items-start justify-between not-first:border-t-2 border-[#ededed] p-4'>
-			{/* Left Side */}
-			<div className='flex items-center gap-4'>
+		<div className='w-full p-4 bg-white rounded-2xl shadow-sm ring ring-[#ededed] flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center'>
+			{/* Left Side: Image + Info */}
+			<div className='flex items-start lg:items-center gap-4 flex-1'>
 				<img
 					src={image}
 					alt={title}
-					className='w-16 h-16 rounded-lg object-cover border'
+					className='w-20 h-20 md:w-24 md:h-24 rounded-lg object-cover border border-gray-200'
 				/>
 
-				<div>
-					<h3 className='font-semibold text-gray-900'>{title}</h3>
-					<p className='text-[12px] font-semibold text-gray-900'>
+				<div className='text-cartMainColor'>
+					<h3 className='font-semibold text-cartListHeadSize'>{title}</h3>
+					<p className='font-semibold text-cartListInfoSize'>
 						Size: {size}
 					</p>
-					<p className='text-[12px] font-semibold text-gray-900'>
+					<p className=' font-semibold text-cartListInfoSize'>
 						Color: {color}
 					</p>
-					<p className='mt-4 text-base font-semibold text-gray-800'>৳{price}</p>
+					<p className='mt-4 font-semibold text-cartListInfoSize'>৳{price}</p>
 				</div>
 			</div>
 
-			{/* Right Side */}
-			<Flex className='mt-4 ml-8 lg:mt-0 lg:flex-col items-center lg:items-end gap-4'>
+			{/* Right Side: Quantity + Delete */}
+			<div className='flex flex-row  md:flex-col  items-center  md:items-end  gap-3'>
 				{/* Delete Button */}
 				<button
 					onClick={() => onRemove(id)}
-					className='text-red-500 hover:text-red-600'
+					className='shrink-0 h-9 w-9 flex items-center justify-center text-red-500 hover:text-red-600 md:self-end'
 				>
-					<BiSolidTrash size={20} />
+					<BiSolidTrash size={22} />
 				</button>
 
 				{/* Quantity Controls */}
-				<Flex className='w-[120px] lg:mt-8 items-center justify-between gap-2 bg-[#f0f0f0] rounded-full px-4 py-1'>
+				<Flex className='w-[110px] md:w-[120px] items-center justify-between gap-2 bg-[#f0f0f0] rounded-full px-3 py-1 mt-1'>
 					<button
-						className='text-lg font-bold text-gray-600'
 						onClick={() => onDecrease(id)}
+						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors'
 					>
 						-
 					</button>
-					<span className='text-gray-800'>{quantity}</span>
+					<span className='text-gray-800 font-medium'>{quantity}</span>
 					<button
-						className='text-lg font-bold text-gray-600'
 						onClick={() => onIncrease(id)}
+						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors'
 					>
 						+
 					</button>
 				</Flex>
-			</Flex>
-		</Flex>
+			</div>
+		</div>
 	);
 };
 

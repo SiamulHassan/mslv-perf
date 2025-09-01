@@ -7,14 +7,14 @@ type Props = {}
 
 const PricingPolicy = (props: Props) => {
   return (
-    <section className='bg-[#ffffff] py-6'>
+    <section className='bg-[#ffffff] py-6 font-primaryFont text-termsConditionsSubColor'>
       <Container>
         <Flex className='flex-col-reverse md:flex-row items-center justify-between gap-10'>
           <div>
             <img loading='lazy' src="/locals/pricing-policy.webp" alt="terms and conditions" className='' />
           </div>
 
-          <ul className='w-fit font-primary font-normal text-base text-[#000000da] p-10 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>
+          <ul className='w-fit font-primary font-normal text-base p-10 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>
             <li>{termsAndConditions?.pricing_policy.title}</li>
             {
               termsAndConditions?.pricing_policy.points.map((item) => (

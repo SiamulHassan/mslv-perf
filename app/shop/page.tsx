@@ -21,7 +21,7 @@ const ShopPage = () => {
 							alt='shop-banner'
 							className='w-full h-[300px] md:h-[480px]'
 						/>
-						<div className='product-card mt-6 pb-16'>
+						<div className='product-card mt-6 mb-section'>
 							{/* <HomePageProducts
 								data={(cartData['New Arrivals'], cartData['Upcoming Stock'])}
 							/> */}
