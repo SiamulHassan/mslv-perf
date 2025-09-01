@@ -48,6 +48,7 @@ const MobileNav = ({ scrolled }: MobileNavProps) => {
 										showMobileMenu={showMobileMenu}
 										setShowMobileMenu={setShowMobileMenu}
 									/>
+									{/* max-w-[240px] h-[48px] text-white */}
 									<div className='h-[50px] justify-self-center'>
 										<Link href='/'>
 											<LogoDark />

@@ -10,7 +10,7 @@ const TopCategories = () => {
 				<hr className='border-subHeader mb-6' />
 
 				{/* Categories grid */}
-				<div className='flex flex-wrap gap-14'>
+				<div className='grid grid-cols-[repeat(auto-fit,minmax(96px,1fr))] gap-x-6 gap-y-10'>
 					{topCategoriesData?.map((cat: any) => (
 						<TopCatCard key={cat.id} category={cat} />
 					))}

@@ -2,9 +2,9 @@
 import Link from 'next/link';
 import React, { useState } from 'react';
 import { PrimaryText, SecondaryText } from '../../Fonts';
-import slugify from 'slugify';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useNavContext } from '../Sidebar';
+import { slugify } from '@/lib/slugify';
 
 const SubCategories = ({
 	childSubs,
@@ -37,7 +37,7 @@ const SubCategories = ({
 							</SecondaryText>
 						</Link>
 					) : (
-						<Link href={`/${pagetype}/${slugify(sub?.name)}`} className='block'>
+						<Link href={`/${slugify(activeParent?.name)}/${slugify(sub?.name)}`} className='block'>
 							<SecondaryText
 								className={`hover:text-mainHeader transition-colors ${
 									isMobile ? 'uppercase' : ''

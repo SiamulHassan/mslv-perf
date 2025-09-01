@@ -17,6 +17,7 @@ export * from './blog-details';
 export * from './privacy-policy'
 export * from './return-policy'
 export * from './blog'
+export * from './sub-category/index'
 export * from './cart'
 export * from './career'
 export * from './apply'

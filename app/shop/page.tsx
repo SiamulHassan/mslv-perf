@@ -2,23 +2,26 @@ import { Container, ShopProductCard } from '@/components';
 import Layout from '@/components/layout/Layout';
 import React from 'react';
 import cartData from '../api/fakeApi/cartData';
-import { ShopPageSidebar } from '@/components/shop-page';
+import { FilterMobile, ShopPageSidebar } from '@/components/shop-page';
 const data = [...cartData['New Arrivals'], ...cartData['Upcoming Stock']];
 const ShopPage = () => {
 	return (
 		<Layout>
 			<Container>
-				<div className='grid grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8 mb-12'>
-					<div className='w-full h-full'>
+				<div className='grid grid-cols-1 lg:grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8'>
+					<div className='w-full h-full hidden lg:block'>
 						<ShopPageSidebar />
 					</div>
+					{/* mobile version shop page sidebar */}
+					<FilterMobile />
+
 					<div>
 						<img
 							src='/locals/shop/shop-banner.png'
 							alt='shop-banner'
-							className='w-full h-[480px]'
+							className='w-full h-[300px] md:h-[480px]'
 						/>
-						<div className='product-card mt-6'>
+						<div className='product-card mt-6 pb-16'>
 							{/* <HomePageProducts
 								data={(cartData['New Arrivals'], cartData['Upcoming Stock'])}
 							/> */}

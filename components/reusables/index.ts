@@ -20,5 +20,7 @@ export { default as PrivacyPolicyCard } from './PrivacyPolicyCard';
 export { default as ReturnPolicyCards } from './ReturnPolicyCards';
 export { default as ReturnPolicyBottomCards } from './ReturnPolicyBottomCards';
 export { default as BlogCard } from './BlogCard';
+export { default as Pagination } from './Pagination';
+
 export { default as SingleCareerCard } from './SingleCareerCard';
 export { default as CareerBottomCards } from './CareerBottomCards';
