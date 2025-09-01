@@ -48,7 +48,7 @@ const MainCategory = ({
 										)} */}
 
 									{/* <Link href={`/${slugify(parent?.name)}`}> */}
-									<PrimaryText className='lg:text-sm xl:text-base'>
+									<PrimaryText className='font-light lg:text-sm xl:text-base'>
 										{parent?.name}
 									</PrimaryText>
 									{/* </Link> */}
@@ -68,7 +68,7 @@ const MainCategory = ({
 										/>
 									)}
 
-									<PrimaryText className='lg:text-sm xl:text-base'>
+									<PrimaryText className='lg:text-sm xl:text-base font-light'>
 										{parent?.name}
 									</PrimaryText>
 								</div>
@@ -97,7 +97,7 @@ const MainCategory = ({
 											className='block'
 										>
 											<SecondaryText
-												className={`${
+												className={`font-light ${
 													isMobile ? 'uppercase' : 'hover:text-primaryColor'
 												}`}
 											>

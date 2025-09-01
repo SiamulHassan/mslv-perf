@@ -29,9 +29,9 @@ const MobileNav = ({ scrolled }: MobileNavProps) => {
 								setShowMobileMenu={setShowMobileMenu}
 							/>
 							{/* max-w-[240px] h-[48px] text-white */}
-							<div className='h-[45px] justify-self-center'>
+							<div className='h-[45px] justify-self-center mt-4'>
 								<Link href='/'>
-									<LogoDark height={45} width={145} />
+									<LogoDark height={45} width={245} />
 								</Link>
 							</div>
 							{/* <Flex className='items-end gap-2 justify-self-end'>

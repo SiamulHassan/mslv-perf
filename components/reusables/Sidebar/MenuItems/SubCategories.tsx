@@ -23,33 +23,23 @@ const SubCategories = ({
 							: 'mx-2'
 					}`}
 				>
-					{sub?.name?.includes('All') || sub?.name?.includes('all') ? (
-						<Link
-							href={`/${pagetype}/${slugify(activeParent?.name)}`}
-							className='block'
+					<Link
+						href={`/categories/${slugify(activeParent?.name)}/${slugify(
+							sub?.name
+						)}`}
+						className='block'
+					>
+						<SecondaryText
+							className={`font-light hover:text-mainHeader transition-colors ${
+								isMobile ? 'uppercase' : ''
+							}`}
 						>
-							<SecondaryText
-								className={`hover:text-mainHeader transition-colors ${
-									isMobile ? 'uppercase text-sm' : 'text-sm'
-								}`}
-							>
-								{sub?.name}
-							</SecondaryText>
-						</Link>
-					) : (
-						<Link href={`/categories/${slugify(activeParent?.name)}/${slugify(sub?.name)}`} className='block'>
-							<SecondaryText
-								className={`hover:text-mainHeader transition-colors ${
-									isMobile ? 'uppercase' : ''
-								}`}
-							>
-								{/* {sub?.icon && (
+							{/* {sub?.icon && (
 															<sub.icon size={16} className='text-black' />
 														)} */}
-								{sub?.name}
-							</SecondaryText>
-						</Link>
-					)}
+							{sub?.name}
+						</SecondaryText>
+					</Link>
 				</li>
 			))}
 		</ul>
