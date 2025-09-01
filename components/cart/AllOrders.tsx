@@ -65,7 +65,7 @@ const AllOrders = (props: Props) => {
         </Flex>
 
         {/* Price Breakdown */}
-        <ul className="mb-6">
+        <ul className="mb-6 text-cartMainColor">
           <li className="mt-3 flex justify-between">
             <span className="text-gray-600">Subtotal</span>
             <span className="font-medium">$</span>

@@ -38,7 +38,7 @@ export const businessWithUsApi = {
     contact_info: [
       "business@mslvfashion.com",
       "+8801XXXXXXXXX",
-      "অথবা ফর্ম পূরণ করুন 👉 [Business Inquiry Form]tt"
+      "অথবা ফর্ম পূরণ করুন 👉"
     ]
   }
 }

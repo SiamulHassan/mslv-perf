@@ -82,6 +82,15 @@ secondaryHeading => 600 / 500 20px
 		--color-aboutUsInfo : #4a5565;
 			/* about us colors ends */
 
+			/* cart colors start */
+			--color-cartMainColor: #000;
+			--text-cartHeadSize : 36px;
+			--text-cartSubHeadSize : 20px;
+			--text-cartSubSize : 18px;
+			--text-cartListHeadSize: 16px
+			--text-cartListInfoSize: 14px;
+			/* cart colors end */
+
 	/* Sign in & login start */
 	--font-mainFont: var(--primaryFonts)
 	--color-fullBosxColor: #ffffff;
@@ -95,6 +104,19 @@ secondaryHeading => 600 / 500 20px
 		--color-blogMain: #000;
 		--color-blogSecond: #364153;
 		/* blog colors ends */
+
+		/* blog details colors start */
+		--color-blogDetailsMainColor: #000;
+		/* blog details colors end */
+
+		/* share idea colors start */
+		--color-shareIdeaColor : #000;
+		/* share idea colors end */
+
+		/* return policy colors start */
+		--color-returnPolicyHeadColor: #000000c7;
+		--color-returnPolicyInfoColor: #00000099;
+		/* return policy colors end */
 
 	/* career page start */
 	--color-career2ndColor: #008b8b;
@@ -110,6 +132,41 @@ secondaryHeading => 600 / 500 20px
 				/* apply colors start */
 				--color-applyMain : #000;
 				/* apply colors end */
+
+				/* business with us colors start */
+				--color-businessWithUsMainColor: #000;
+			--text-businessWithUsHeadSize : 36px;
+			--text-businessWithUsSubHeadSize : 24px;
+			--text-businessWithUsSubSize : 18px;
+				/* business with us colors end */
+
+      /* faq colors start */
+			--color-faqMainColor : #000;
+			--color-faqSubInfoColor : #000000a8;
+			--text-faqHeadSize: 24px;
+			--text-faqSubInfoSize: 18px;
+			/* faq colors end */
+			
+      /* privacy policy colors start */
+			--color-privacyPolicyMainColor:#000;
+			--color-privacyPolicyTitleColor : #000000be;
+			--text-privacyPolicyTitleSize : 20px;
+      /* privacy policy colors end */
+
+      /* wish list colors start */
+			--color-wishListMainColor: #000;
+			--text-wishListMainSize: 20px;
+      /* wish list colors end */
+
+      /* terms conditions colors start */
+			--color-termsConditionsMainColor: #5167c9;
+			--color-termsConditionsSubColor: #000000d3;
+      /* terms conditions colors end */
+
+			 /* order track colors start */
+			 --color-orderTrackMainColor: #000;
+			 --color-orderTrackSubColor : #00000088;
+			  /* order track colors end */
 
 	/* spacing */
 	--spacing-sectionPaddingLg: 84px;

@@ -6,10 +6,10 @@ type Props = {}
 
 const DeliveryPolicy = (props: Props) => {
   return (
-    <section className='py-6'>
+    <section className='py-6font-primaryFont text-termsConditionsSubColor'>
       <Container>
         <Flex className=' flex-col md:flex-row items-center gap-10 justify-between'>
-          <ul className='font-primary font-normal text-base text-[#000000da] px-10 md:px-20 py-8 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>
+          <ul className='font-primary font-normal text-base px-10 md:px-20 py-8 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>
             <li>{termsAndConditions?.delivery_policy.title}</li>
             {
               termsAndConditions?.delivery_policy.points.map((item) => (
