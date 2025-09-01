@@ -1,35 +1,34 @@
-import React from 'react'
-import { Flex, SecondaryHead } from '@/components/reusables'
-import Link from 'next/link'
+import React from 'react';
+import { Flex, SecondaryHead } from '@/components/reusables';
+import Link from 'next/link';
 
-type Props = {}
+type Props = {};
 
 const shoppingCart = [
-  {
-    id: 1,
-    name: 'Shopping Cart',
-    linkTo: "/shopping-cart"
-  },
+	{
+		id: 1,
+		name: 'Shopping Cart',
+		linkTo: '/shopping-cart',
+	},
 
-  {
-    id: 2,
-    name: 'Checkout Details',
-    linkTo: "/checkout-details"
-  },
+	{
+		id: 2,
+		name: 'Checkout Details',
+		linkTo: '/checkout-details',
+	},
 
-  {
-    id: 3,
-    name: 'Order Complete',
-    linkTo: "/order-complete"
-  },
-]
+	{
+		id: 3,
+		name: 'Order Complete',
+		linkTo: '/order-complete',
+	},
+];
 
 const CartTop = (props: Props) => {
-
-  return (
-    <section className='py-10'>
-      <SecondaryHead border={false} secondaryHead='Your Shopping Cart' />
-
+	return (
+		<section className='py-10'>
+			<SecondaryHead border={false} secondaryHead='Your Shopping Cart' />
+			{/* 
       <Flex className='flex-wrap justify-center gap-5 mt-5'>
         {shoppingCart.map((item) => (
           <Link
@@ -42,9 +41,9 @@ const CartTop = (props: Props) => {
             {item.name}
           </Link>
         ))}
-      </Flex>
-    </section>
-  )
-}
+      </Flex> */}
+		</section>
+	);
+};
 
-export default CartTop
+export default CartTop;
