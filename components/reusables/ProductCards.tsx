@@ -32,7 +32,6 @@ const ProductCards = ({
 	oldPrice,
 }: ProductCardProps) => {
 	const [isOpen, setIsOpen] = useState(false);
-	// const [showProductModal, setShowProductModal] = useState(false);
 
 	const handleShowProductModal = (e: React.MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault(); // Prevent default navigation
