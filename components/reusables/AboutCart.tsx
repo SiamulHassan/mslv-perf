@@ -17,7 +17,7 @@ const AboutCart = ({ cartIcon, cartIconBg, cartDescription }: Props) => {
         <div className='rounded-full' style={{ backgroundColor: cartIconBg }}>
           <img src={cartIcon} alt="#" className='w-[50px] h-[50px] rounded-full opacity-50' />
         </div>
-        <p className='text-gray-600'>{cartDescription}</p>
+        <p className='text-aboutUsInfo'>{cartDescription}</p>
       </Flex>
     </>
   )

@@ -6,7 +6,7 @@ type Props = {};
 
 const ContactUsTop = (props: Props) => {
 	return (
-		<Flex className='justify-between flex-col md:flex-row items-center gap-10 py-15'>
+		<Flex className='justify-between flex-col md:flex-row items-center gap-10 py-15 font-primaryFont'>
 			<div className='md:w-[600px]'>
 				<img
 					loading='lazy'

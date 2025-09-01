@@ -72,6 +72,11 @@ secondaryHeading => 600 / 500 20px
 	--color-bodyColor: var(--bodyColor);
 	--font-primaryFont: var(--primaryFonts);
 
+		/* about us colors start */
+		--color-aboutUsHead: #000;
+		--color-aboutUsInfo : #4a5565;
+			/* about us colors ends */
+
 	/* Sign in & login start */
 	--font-mainFont: var(--primaryFonts)
 	--color-fullBosxColor: #ffffff;
@@ -81,12 +86,25 @@ secondaryHeading => 600 / 500 20px
 	--color-signUpwith: #757575;
 	/* Sign in & login end */
 
+		/* blog colors start */
+		--color-blogMain: #000;
+		--color-blogSecond: #364153;
+		/* blog colors ends */
+
 	/* career page start */
 	--color-career2ndColor: #008b8b;
 	--color-careerText2ndColor: #00000099;
 	--color-careerApplyBtnBg: #f0f0f0;
 	/* career page end */
 
+		/* contact us start */
+		--color-infoHead : #000;
+		--color-infos: #000000bb; 
+			/* contact us end */
+
+				/* apply colors start */
+				--color-applyMain : #000;
+				/* apply colors end */
 
 	/* spacing */
 	--spacing-sectionPaddingLg: 84px;

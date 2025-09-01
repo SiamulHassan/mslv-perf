@@ -13,7 +13,7 @@ const AboutUsBottomSec = (props: Props) => {
             <AboutUsMission
               key={mission.id}
               {...mission}
-              extraStyle={i % 2 !== 0 ? { flexDirection: 'row-reverse' } : {}}
+              extraStyle={i % 2 !== 0 ? 'lg:flex-row-reverse' : "" }
               bandStyle={i % 2 === 0 ? 'right-[-45%] translate-x-[50%]' : 'left-[-45%] translate-x-[-50%]'} />
           ))
         }
