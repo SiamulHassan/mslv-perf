@@ -93,7 +93,7 @@ const MainCategory = ({
 										}`}
 									>
 										<Link
-											href={`/${parent?.name}/${slugify(sub?.name)}`}
+											href={`/categories/${parent?.name}/${slugify(sub?.name)}`}
 											className='block'
 										>
 											<SecondaryText

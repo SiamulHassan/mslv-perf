@@ -37,7 +37,7 @@ const SubCategories = ({
 							</SecondaryText>
 						</Link>
 					) : (
-						<Link href={`/${slugify(activeParent?.name)}/${slugify(sub?.name)}`} className='block'>
+						<Link href={`/categories/${slugify(activeParent?.name)}/${slugify(sub?.name)}`} className='block'>
 							<SecondaryText
 								className={`hover:text-mainHeader transition-colors ${
 									isMobile ? 'uppercase' : ''
