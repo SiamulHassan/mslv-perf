@@ -20,7 +20,7 @@ const ShareIdeaForm = (props: Props) => {
 
   return (
     <form className='mt-30'>
-      <Flex className='gap-10'>
+      <Flex className='flex-col sm:flex-row sm:gap-10'>
         <Forminput
           labelText='Full Name'
           type='text'
@@ -42,7 +42,6 @@ const ShareIdeaForm = (props: Props) => {
       </Flex>
 
       {/* email */}
-      <div className='mt-15'>
         <Forminput
           labelText='Email'
           type='email'
@@ -51,10 +50,9 @@ const ShareIdeaForm = (props: Props) => {
           onChange={handleChange}
           placeholder=''
         />
-      </div>
 
       {/* topic name and upload file */}
-      <Flex className='mt-15 gap-10'>
+      <Flex className='flex-col sm:flex-row sm:gap-10'>
         <Forminput
           labelText='Topic Name'
           type='text'

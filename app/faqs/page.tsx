@@ -1,4 +1,4 @@
-import FaqPage from '@/components/faq';
+import FaqPage from '@/components/faqs';
 import Layout from '@/components/layout/Layout';
 import React from 'react';
 

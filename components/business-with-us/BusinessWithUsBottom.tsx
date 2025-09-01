@@ -11,7 +11,7 @@ const BusinessWithUsBottom = (props: Props) => {
         <Flex className='flex-col-reverse lg:flex-row items-center justify-center gap-15'>
 
           <div>
-            <img loading='lazy' src="/locals/23.2 Business With Us.webp" alt="images" className='lg:h-[600px]' />
+            <img loading='lazy' src="/locals/business-with-us-3.webp" alt="images" className='lg:h-[600px]' />
           </div>
 
           <ul className='lg:w-[600px] p-10 bg-[#fff] rounded-2xl shadow-2xl'>

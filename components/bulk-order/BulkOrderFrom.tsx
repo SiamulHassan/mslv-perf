@@ -23,8 +23,8 @@ const BulkOrderForm = (props: Props) => {
   };
 
   return (
-    <form className='mt-30'>
-      <Flex className='gap-10'>
+    <form className='mt-30 text-colorBlack'>
+      <Flex className='flex-col sm:flex-row sm:gap-10'>
         <Forminput
           labelText='Full Name'
           type='text'
@@ -46,7 +46,6 @@ const BulkOrderForm = (props: Props) => {
       </Flex>
 
       {/* email */}
-      <div className='mt-15'>
         <Forminput
           labelText='Email'
           type='email'
@@ -55,10 +54,8 @@ const BulkOrderForm = (props: Props) => {
           onChange={handleChange}
           placeholder=''
         />
-      </div>
 
       {/* address */}
-      <div className='mt-15'>
         <Forminput
           labelText='Address'
           type='text'
@@ -68,10 +65,9 @@ const BulkOrderForm = (props: Props) => {
           required
           placeholder=''
         />
-      </div>
 
       {/* product name/code and qty */}
-      <Flex className='mt-15 gap-10'>
+      <Flex className='flex-col sm:flex-row sm:gap-10'>
         <Forminput
           labelText='Product Name/Code'
           type='text'
@@ -93,7 +89,7 @@ const BulkOrderForm = (props: Props) => {
       </Flex>
 
       {/* fabric type & fabric gsm */}
-      <Flex className='mt-15 gap-10'>
+      <Flex className='flex-col sm:flex-row sm:gap-10'>
         <Forminput
           labelText='Fabric Type'
           type='text'
@@ -113,7 +109,7 @@ const BulkOrderForm = (props: Props) => {
       </Flex>
 
       {/* fabric color and time frame */}
-      <Flex className='mt-15 gap-10'>
+      <Flex className='flex-col sm:flex-row sm:gap-10'>
         <Forminput
           labelText='Fabric Color'
           type='text'

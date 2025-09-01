@@ -5,13 +5,13 @@ type Props = {}
 
 const ContactUsBottom = (props: Props) => {
   return (
-    <Flex className='justify-between flex-col-reverse md:flex-row items-center py-15'>
-      <div className='font-primary md:w-[600px] p-10 rounded-2xl shadow-[4px_4px_10px_#d765f388] bg-[#fff]'>
-        <h3 className='font-semibold text-lg text-[#000]'>Contact Us</h3> 
-        <p className='font-normal text-lg text-[#000000bb]'>For any questions, feedback, companies. or support, please feel free to get in touch with us.</p>
+    <Flex className='justify-between flex-col-reverse md:flex-row items-center py-15 font-primaryFont'>
+      <div className='md:w-[600px] p-10 rounded-2xl shadow-[4px_4px_10px_#d765f388] bg-[#fff]'>
+        <h3 className='font-semibold text-lg text-infoHead'>Contact Us</h3> 
+        <p className='font-normal text-lg text-infos'>For any questions, feedback, companies. or support, please feel free to get in touch with us.</p>
 
-        <h3 className='font-semibold text-lg text-[#000] mt-10'>Address:</h3>
-        <ul className='font-normal text-lg text-[#000000bb]'>
+        <h3 className='font-semibold text-lg text-infotext-infoHead mt-10'>Address:</h3>
+        <ul className='font-normal text-lg text-infos'>
           <li>Shop No.10, Aziz Super Market,<br />Dhaka - 1000, Bangladesh</li><br /> 
           <li>Mobile: +88 017989438494</li>
           <li>Email: support@mslvfashion.com</li>
@@ -19,8 +19,8 @@ const ContactUsBottom = (props: Props) => {
           <li>Social Media: Facebook, Youtube, Tiktok, <br /> Linkedin, Instagram.</li>
         </ul>
 
-        <h3 className='font-semibold text-lg text-[#000] mt-10'>Customer Service Hours:</h3>
-        <p className='font-normal text-lg text-[#000000bb]'>Everyday from 10:00 AM to 8:00 PM</p>
+        <h3 className='font-semibold text-lg text-infoHead mt-10'>Customer Service Hours:</h3>
+        <p className='font-normal text-lg text-infos'>Everyday from 10:00 AM to 8:00 PM</p>
       </div>
 
       <div className='md:w-[600px]'>
