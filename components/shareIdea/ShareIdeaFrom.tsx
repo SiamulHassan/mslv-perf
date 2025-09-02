@@ -19,7 +19,7 @@ const ShareIdeaForm = (props: Props) => {
   };
 
   return (
-    <form className='mt-30 font-primaryFont text-shareIdeaColor'>
+    <form className='sm:mt-5 font-primaryFont text-shareIdeaColor'>
       <Flex className='flex-col sm:flex-row sm:gap-10'>
         <Forminput
           labelText='Full Name'

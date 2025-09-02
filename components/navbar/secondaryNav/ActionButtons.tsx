@@ -14,7 +14,7 @@ const ActionButtons = ({ scrolled }: any) => {
 			<Link href={'/order-track'}>
 				<button
 					className={`flex items-center gap-2 text-sm font-medium cursor-pointer ${scrolled ? 'text-white' : 'text-categroyMenu'
-						} hover:text-mainHeader transition-colors duration-200`}
+						}  transition-colors duration-200`}
 				>
 					<Flex className='justify-center items-center w-[20px] h-[20px] bg-red-400 rounded-full relative z-50'>
 						<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 z-10'></span>
@@ -29,8 +29,8 @@ const ActionButtons = ({ scrolled }: any) => {
 			<div className='relative'>
 				<button
 					onClick={() => setCurrencyOpen(!currencyOpen)}
-					className={`flex items-center gap-1 text-sm font-medium ${scrolled ? 'text-white' : 'text-categroyMenu'
-						} hover:text-mainHeader transition-colors duration-200`}
+					className={`flex items-center gap-1 text-sm font-medium cursor-pointer ${scrolled ? 'text-white' : 'text-categroyMenu'
+						} transition-colors duration-200`}
 				>
 					{/* <span className='w-4 h-3 bg-green-600 rounded-sm mr-1'></span> */}
 					BDT ৳
@@ -61,8 +61,8 @@ const ActionButtons = ({ scrolled }: any) => {
 			<div className='relative'>
 				<button
 					onClick={() => setLanguageOpen(!languageOpen)}
-					className={`flex items-center gap-1 text-sm font-medium ${scrolled ? 'text-white' : 'text-primaryText'
-						} hover:text-teal-600 transition-colors duration-200`}
+					className={`flex items-center gap-1 text-sm font-medium cursor-pointer ${scrolled ? 'text-white' : 'text-primaryText'
+						}  transition-colors duration-200`}
 				>
 					ENG
 					<ChevronDown

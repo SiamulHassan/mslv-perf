@@ -23,7 +23,7 @@ const TermsConditionBottom = (props: Props) => {
           <li className='font-semibold'>{termsAndConditions?.terms_of_use.title}</li>
           {
             termsAndConditions?.terms_of_use.points.map((item) => (
-              <li key={item.number} className='flex mt-4'><span>{item.number}.</span> {item.text}</li>
+              <li key={item.number} className='flex mt-4 gap-2'><span>{item.number}.</span> {item.text}</li>
             ))
           }
         </ul>
