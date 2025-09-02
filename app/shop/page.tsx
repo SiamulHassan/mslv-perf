@@ -28,7 +28,7 @@ const ShopPage = () => {
 							className='w-full h-[300px] md:h-[480px]'
 						/> */}
 
-						<Flex className='py-12 justify-between'>
+						<Flex className='pt-2 pb-12 justify-between'>
 							<Flex className='flex-col sm:flex-row gap-4 sm:items-center text-[#00000077]'>
 								<p>Sort by : </p>
 								<select name="" id="" className='border border-[#00000044] rounded-sm outline-none'>
