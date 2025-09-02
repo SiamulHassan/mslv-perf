@@ -24,9 +24,9 @@ const ProductImageArea: React.FC = () => {
 	};
 
 	return (
-		<div className='p-2 border border-[#00000088] h-fit'>
+		<div className='p-2 border border-[#00000088] w-full sm:w-fit h-fit'>
 			{/* Main Image Slider */}
-			<div className=" mb-4 w-full md:w-[400px] h-[300px] md:h-[400px] lg:h-[400px] overflow-hidden">
+			<div className=" mb-4 w-full lg:w-[400px] xl:w-[600px] overflow-hidden">
 				<Slider
 					dots={false}
 					infinite={false}

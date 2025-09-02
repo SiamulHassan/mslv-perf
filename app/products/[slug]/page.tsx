@@ -1,6 +1,6 @@
 import { Container } from '@/components';
 import Layout from '@/components/layout/Layout';
-import { ProductCartInfos, ProductCartTop } from '@/components/single-product';
+import { ProductCartInfos, ProductCartTop, ProductPageRelated } from '@/components/single-product';
 import React from 'react';
 
 const SingleProductPage = () => {
@@ -9,6 +9,7 @@ const SingleProductPage = () => {
 			<Container className='pt-10 mb-section'>
 				<ProductCartTop />
 				<ProductCartInfos />
+				<ProductPageRelated />
 			</Container>
 		</Layout>
 	);

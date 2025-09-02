@@ -6,7 +6,7 @@ type Props = {}
 
 const CareerTop = (props: Props) => {
   return (
-    <section className='px-30 py-10 mt-10 bg-[#ffffff] font-primaryFont'>
+    <section className='px-10 lg:px-30 py-10 mt-10 bg-[#ffffff] font-primaryFont'>
       <Flex className='flex-col sm:flex-row  items-center justify-between gap-10'>
         <div>
           <h2 className='text-3xl'>{careerHead.subtitle}</h2>

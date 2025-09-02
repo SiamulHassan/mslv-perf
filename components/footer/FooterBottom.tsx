@@ -30,9 +30,11 @@ const FooterBottom = (props: Props) => {
 				<div className='flex gap-1'>
 					<a href='#' className='lg:ml-3'>
 						<img
-							src={'/locals/shipping-system.png'}
+							loading='lazy'
+							referrerPolicy='no-referrer'
+							src={'https://pathao.com/bn/wp-content/uploads/sites/6/2023/10/logo_white_pathao.svg'}
 							alt='shipping'
-							className='w-[300px] h-[30px]  '
+							className='ml-4 h-[30px]'
 						/>
 					</a>
 					{/* {footerShippings.map((src, i) => (
@@ -40,7 +42,7 @@ const FooterBottom = (props: Props) => {
 				</div>
 			</div>
 
-			<div className='flex flex-col items-start gap-2'>
+			<Flex className='flex-col items-start gap-2'>
 				<span className='font-semibold text-white'>Payment Method:</span>
 				<Flex className='flex-wrap gap-2'>
 					<div className='bg-white w-[60px] h-[35px] px-2 rounded-md flex justify-center items-center'>
@@ -82,11 +84,11 @@ const FooterBottom = (props: Props) => {
 					{/* {footerPayments.map((src, i) => (
           ))} */}
 				</Flex>
-			</div>
+			</Flex>
 
 			<div className='flex flex-col items-start gap-2'>
 				<span className='font-semibold text-white'>Our Social Links:</span>
-				<Flex className=' items-center gap-3'>
+				<Flex className='flex-wrap items-center gap-3'>
 					{icons.map((item, index) => (
 						<a
 							href='#'

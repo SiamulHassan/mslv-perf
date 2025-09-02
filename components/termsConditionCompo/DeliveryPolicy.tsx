@@ -6,7 +6,7 @@ type Props = {}
 
 const DeliveryPolicy = (props: Props) => {
   return (
-    <section className='py-6font-primaryFont text-termsConditionsSubColor'>
+    <section className='py-6 font-primaryFont text-termsConditionsSubColor'>
       <Container>
         <Flex className=' flex-col md:flex-row items-center gap-10 justify-between'>
           <ul className='font-primary font-normal text-base px-10 md:px-20 py-8 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>

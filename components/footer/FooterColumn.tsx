@@ -9,8 +9,8 @@ interface Props {
 const FooterColumn: React.FC<Props> = ({ section }) => {
 	return (
 		<div>
-			<h3 className='font-semibold text-white mb-3'>{section.title}</h3>
-			<ul className='space-y-2 text-gray-300 text-sm'>
+			<h3 className='font-semibold text-white text-lg mb-3'>{section.title}</h3>
+			<ul className='space-y-1 text-gray-300 text-base'>
 				{section?.links?.map((link, i) => (
 					<li key={i}>
 						<Link href={link.href} className='hover:text-white transition'>

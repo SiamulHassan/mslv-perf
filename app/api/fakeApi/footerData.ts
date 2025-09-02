@@ -48,7 +48,7 @@ export const footerSections: FooterSection[] = [
 			{ label: 'Bulk Order', href: '/bulk-order' },
 			{ label: 'Business With Us', href: '/business-with-us' },
 			{ label: 'Be a Wholeseller', href: '/' },
-			{ label: 'Latest News', href: '/' },
+			{ label: 'Latest News', href: '/blog' },
 			{ label: 'Share Your Idea', href: '/share-idea' },
 			{ label: 'Career', href: '/career' },
 		],
@@ -56,8 +56,8 @@ export const footerSections: FooterSection[] = [
 ];
 
 export const footerApps = [
-	{ label: 'App Store', img: '/appstore.png', href: '#' },
-	{ label: 'Google Play', img: '/googleplay.png', href: '#' },
+	{ label: 'App Store', img: '/locals/appStore.png', href: '#' },
+	{ label: 'Google Play', img: '/locals/googlePlay.png', href: '#' },
 ];
 
 export const footerPayments = [

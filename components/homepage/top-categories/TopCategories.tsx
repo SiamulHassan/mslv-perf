@@ -1,21 +1,57 @@
+'use client';
 import { topCategoriesData } from '@/app/api/fakeApi/topCategoryData';
 import TopCatCard from './TopCatCard';
+import Slider from 'react-slick';
+
+// Import slick styles
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 
 const TopCategories = () => {
+
+	const settings = {
+		dots: false,
+    infinite: true,
+    autoplay: true,
+    speed: 4000,             
+    autoplaySpeed: 4,        
+    cssEase: "linear",       
+    slidesToShow: 7,
+    slidesToScroll: 1,       
+    arrows: false,
+    pauseOnHover: false, 
+		responsive: [
+			{
+				breakpoint: 1024,
+				settings: {
+					slidesToShow: 4,
+				}
+			},
+			{
+				breakpoint: 640,
+				settings: {
+					slidesToShow: 2,
+				}
+			}
+		]
+	};
+
 	return (
 		<section className='py-12'>
-			<div className=''>
-				{/* Title */}
-				<h2 className='text-[28px] font-semibold mb-2'>Top Categories</h2>
-				<hr className='border-subHeader mb-6' />
+			{/* Title */}
+			<h2 className='text-[28px] font-semibold mb-2'>Top Categories</h2>
+			<hr className='border-subHeader mb-6' />
 
-				{/* Categories grid */}
-				<div className='grid grid-cols-[repeat(auto-fit,minmax(96px,1fr))] gap-x-6 gap-y-10'>
-					{topCategoriesData?.map((cat: any) => (
-						<TopCatCard key={cat.id} category={cat} />
-					))}
-				</div>
-			</div>
+				<Slider {...settings}>
+					{
+						topCategoriesData?.map((cat: any) => (
+							<div key={cat.id} className='px-2 h-fit'>
+								<TopCatCard category={cat} />
+							</div>
+						))
+					}
+				</Slider>
 		</section>
 	);
 };

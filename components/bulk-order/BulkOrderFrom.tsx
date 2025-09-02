@@ -23,7 +23,7 @@ const BulkOrderForm = (props: Props) => {
   };
 
   return (
-    <form className='mt-30 text-colorBlack'>
+    <form className='sm:mt-30 text-colorBlack'>
       <Flex className='flex-col sm:flex-row sm:gap-10'>
         <Forminput
           labelText='Full Name'

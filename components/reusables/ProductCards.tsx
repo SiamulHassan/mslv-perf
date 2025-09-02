@@ -42,7 +42,7 @@ const ProductCards = ({
 	return (
 		<>
 			<Link href={`/products/ksi23230hg`}>
-				<div className='p-4 bg-white rounded-xl shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-card-addToCartBtn duration-200'>
+				<div className='p-4 bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-card-addToCartBtn duration-200'>
 					{/* Image & Discount */}
 					<div className='relative'>
 						{discount ? <CartDiscountBadge discount={discount} /> : null}
@@ -105,12 +105,12 @@ const ProductCards = ({
 						{/* Buttons */}
 						<Flex className='gap-4 justify-between'>
 							<CartButton
-								buttonColor='bg-card-orderNowBtn hover:bg-card-addToCartBtn'
+								buttonColor='bg-card-orderNowBtn hover:bg-card-addToCartBtn rounded-none'
 								buttonName='Order Now'
 								onClick={() => {}}
 							/>
 							<CartButton
-								buttonColor='bg-card-addToCartBtn hover:bg-card-orderNowBtn'
+								buttonColor='bg-card-addToCartBtn hover:bg-card-orderNowBtn rounded-none'
 								buttonName='Add to Cart'
 								onClick={() => {}}
 							/>

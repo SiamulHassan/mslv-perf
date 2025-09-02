@@ -24,7 +24,7 @@ const BillingDetails = (props: Props) => {
 		<section className='w-full lg:w-fit'>
 			<h4 className='font-normal text-2xl text-[#000000e3]'>Billing Details</h4>
 			<form className='w-full mt-2 bg-white rounded-xl shadow-xl p-8 border border-[#ededed]'>
-				<Flex className='flex-col lg:flex-row gap-10 mb-5'>
+				<Flex className='flex-col lg:flex-row lg:gap-10 mb-5'>
 					<Forminput
 						labelText='Full Name'
 						type='text'
@@ -57,7 +57,7 @@ const BillingDetails = (props: Props) => {
 				/>
 
 				{/* district and thana */}
-				<Flex className='gap-10 py-5 flex-col lg:flex-row'>
+				<Flex className='lg:gap-10 py-5 flex-col lg:flex-row'>
 					<Forminput
 						labelText='District'
 						type='text'

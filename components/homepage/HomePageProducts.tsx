@@ -37,7 +37,7 @@ const HomePageProducts = ({ data, link }: dataProps) => {
 			<Flex className='justify-end w-full my-8 font-primary'>
 				<Link
 					href={link || '/'}
-					className='cursor-pointer hover:text-[#009f9f] hover:opacity-100 flex items-center gap-2 font-normal text-[24px] opacity-50'
+					className='cursor-pointer hover:text-[#009f9f] hover:opacity-100 flex items-center gap-2 font-normal text-xl opacity-50'
 				>
 					View More <BsArrowRight />
 				</Link>
