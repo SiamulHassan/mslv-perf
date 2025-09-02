@@ -15,6 +15,9 @@ type ProductCardProps = {
 	rating: number;
 	price: number;
 	oldPrice?: number;
+	gridColDesign?: string;
+	gridColExtraDesign?: string;
+	gridColBtnDesign?: string;
 };
 
 const ShopProductCard = ({
@@ -24,10 +27,13 @@ const ShopProductCard = ({
 	rating,
 	price,
 	oldPrice,
+	gridColDesign,
+	gridColExtraDesign,
+	gridColBtnDesign,
 }: any) => {
 	return (
 		<Link href={`/products/ksi23230hg`}>
-			<Flex className='flex-col bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200'>
+			<Flex className={`${gridColDesign} bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200`}>
 				{/* Image & Discount */}
 				<div className='relative'>
 					{discount ? <CartDiscountBadge discount={discount} /> : null}
@@ -42,19 +48,19 @@ const ShopProductCard = ({
 					<img
 						src={image}
 						alt={title}
-						className='w-full h-[250px] bg-gray-200 object-cover'
+						className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 					/>
 				</div>
 
 				{/* Product Info */}
 				<div className='font-primaryFont '>
 					<div className='p-4'>
-						<SecondaryHeading className='text-center line-clamp-2 h-[54px]'>
+						<SecondaryHeading className={`${gridColExtraDesign} line-clamp-2 h-[54px]`}>
 							{title}
 						</SecondaryHeading>
 
 						{/* Rating */}
-						<Flex className='justify-center items-center gap-1 text-yellow-500 text-sm my-2'>
+						<Flex className={`${gridColExtraDesign} items-center gap-1 text-yellow-500 text-sm my-2`}>
 							{Array.from({ length: 5 }).map((_, i) => (
 								<BiStar
 									key={i}
@@ -68,25 +74,25 @@ const ShopProductCard = ({
 						</Flex>
 
 						{/* Price */}
-						<Flex className='justify-center items-center gap-2 mb-6'>
-						{oldPrice && (
-							<SecondaryText className='font-semibold line-through text-textGray'>
-								৳ {oldPrice.toFixed(2)}
-							</SecondaryText>
-						)}
-						<SecondaryHeading className='text-primaryText font-bold'>
-							৳ {price.toFixed(2)}
-						</SecondaryHeading>
-					</Flex>
+						<Flex className={`${gridColExtraDesign} items-center gap-2 mb-6`}>
+							{oldPrice && (
+								<SecondaryText className='font-semibold line-through text-textGray'>
+									৳ {oldPrice.toFixed(2)}
+								</SecondaryText>
+							)}
+							<SecondaryHeading className='text-primaryText font-bold'>
+								৳ {price.toFixed(2)}
+							</SecondaryHeading>
+						</Flex>
 					</div>
 
 					{/* Buttons */}
 					<div className=''>
 						<CartButton
-							buttonColor='rounded-none bg-card-orderNowBtn hover:bg-card-addToCartBtn'
+							buttonColor={`${gridColBtnDesign} rounded-none bg-card-orderNowBtn hover:bg-card-addToCartBtn`}
 							buttonName='Order Now'
 							hasIcon={true}
-							onClick={() => {}}
+							onClick={() => { }}
 						/>
 					</div>
 				</div>
