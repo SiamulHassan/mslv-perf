@@ -16,7 +16,7 @@ const NavMiddle = () => {
 	const router = useRouter();
 	return (
 		<div className='w-full grid grid-cols-[max-content_1fr_max-content] items-center gap-x-4'>
-			<div className='max-w-[240px] h-[48px] text-white'>
+			<div className='max-w-[240px] text-white'>
 				<Link href='/'>
 					<LogoWhite />
 				</Link>
@@ -28,7 +28,7 @@ const NavMiddle = () => {
 					placeholder='Search'
 					value={searchVal}
 					onChange={handleSearch}
-					className={'w-full'}
+					className={'w-full focus:ring-0'}
 				/>
 
 				<div className='absolute top-[50%] translate-y-[-50%] right-[14px] group-focus-within:text-button text-borderBg text-2xl flex justify-center items-center cursor-pointer'>
@@ -58,9 +58,9 @@ const NavMiddle = () => {
 							<span>0</span>
 						</Badge>
 					</Link>
-					<Flex className='gap-2 cursor-pointer '>
+					<Link href='/login' className='flex gap-2 cursor-pointer '>
 						<LuCircleUserRound className='w-[28px] h-[28px] text-white' />
-					</Flex>
+					</Link>
 				</Flex>
 			</Flex>
 		</div>

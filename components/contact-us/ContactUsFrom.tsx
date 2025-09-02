@@ -36,7 +36,6 @@ const ContactUsFrom = (props: Props) => {
         onChange={handleChange}
         required
         placeholder='Mobile Number'
-        className='my-5'
       />
 
       <Forminput

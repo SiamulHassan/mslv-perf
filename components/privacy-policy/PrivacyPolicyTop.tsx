@@ -10,7 +10,7 @@ const PrivacyPolicyTop = (props: Props) => {
       <Flex className='flex-col lg:flex-row items-center gap-14'>
         <div>
           <h1 className='font-semibold text-privacyPolicyTitleSize text-privacyPolicyTitleColor'>{privacyPolicies.title}</h1>
-          <p className='mt-15 text-privacyPolicyMainColor'>{privacyPolicies.main_content}</p>
+          <p className='mt-5 lg:mt-15 text-privacyPolicyMainColor'>{privacyPolicies.main_content}</p>
         </div>
 
           <img src="/locals/privacy-policy1.webp" alt="image" className='lg:w-[600px] lg:h-[300px]'/>

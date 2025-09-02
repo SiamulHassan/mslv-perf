@@ -17,14 +17,14 @@ export const careerList = [
     careerTitle: "Product Developer",
     deadlineDate: "31st Dec 2023",
     vacancies: "No of vacancies: 2",
-    applyLink: "#"
+    applyLink: "/apply"
   },
 
   {
     id: 2,
     careerTitle: "Sewing Developer",
     deadlineDate: "31st Dec 2023",
-    applyLink: "#"
+    applyLink: "/apply"
   },
 
   {
@@ -32,7 +32,7 @@ export const careerList = [
     careerTitle: "Quality Developer",
     deadlineDate: "21st June 2023",
     vacancies: "No of vacancies: 1",
-    applyLink: "#"
+    applyLink: "/apply"
   }
 ]
 

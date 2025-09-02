@@ -2,6 +2,7 @@ import cartData from '@/app/api/fakeApi/cartData';
 import {
 	CategoryBadges,
 	Container,
+	FilterMobile,
 	Pagination,
 	ShopPageSidebar,
 	ShopProductCard,
@@ -14,10 +15,13 @@ const page = () => {
 	return (
 		<Layout>
 			<Container>
-				<div className='grid grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8'>
-					<div className='w-full h-full'>
+				<div className='grid grid-cols-1 lg:grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8'>
+					<div className='w-full h-full hidden lg:block'>
 						<ShopPageSidebar />
 					</div>
+					{/* mobile version shop page sidebar */}
+					<FilterMobile />
+
 					<div>
 						<CategoryBadges
 							className='bg-arrivalPageTag'

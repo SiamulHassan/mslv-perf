@@ -25,7 +25,7 @@ const SingleCareerCard = ({careerTitle, deadlineDate, vacancies, applyLink}: car
       </div>
 
       <Link href={applyLink}>
-        <button className='px-8 py-2 bg-careerApplyBtnBg rounded-full text-career2ndColor font-semibold'>Apply Now</button>
+        <button className='px-8 py-2 bg-careerApplyBtnBg rounded-full text-career2ndColor font-semibold cursor-pointer'>Apply Now</button>
       </Link>
     </Flex>
   )

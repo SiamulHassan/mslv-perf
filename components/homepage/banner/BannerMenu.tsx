@@ -17,7 +17,7 @@ const BannerMenu = () => {
 				</div>
 				<div className=''>
 					<BannerSlider />
-					<div className='mt-4 lg:px-4'>
+					<div className='mt-4'>
 						<FeaturesBar />
 					</div>
 				</div>

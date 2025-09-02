@@ -7,7 +7,7 @@ import {
 	ShopProductCard,
 } from '@/components';
 import Layout from '@/components/layout/Layout';
-import React from 'react';
+import React, { useState } from 'react';
 const data = [...cartData['New Arrivals'], ...cartData['Upcoming Stock']];
 const page = () => {
 	return (
@@ -31,6 +31,15 @@ const page = () => {
 						<div className='product-card lg:mt-12 mb-14'>
 							<div className='grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10'>
 								{data?.map(item => (
+									// <ShopProductCard
+									// 	key={item.id}
+									// 	title={item.title}
+									// 	image={item.image}
+									// 	discount={item.discount}
+									// 	rating={item.rating}
+									// 	price={item.price}
+									// 	oldPrice={item.oldPrice}
+									// />
 									<ShopProductCard
 										key={item.id}
 										title={item.title}
@@ -39,6 +48,8 @@ const page = () => {
 										rating={item.rating}
 										price={item.price}
 										oldPrice={item.oldPrice}
+										gridColDesign={'flex-col'}
+										gridColExtraDesign={'justify-center text-center'}
 									/>
 								))}
 							</div>

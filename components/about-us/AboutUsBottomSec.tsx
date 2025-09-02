@@ -6,7 +6,7 @@ type Props = {};
 
 const AboutUsBottomSec = (props: Props) => {
 	return (
-		<Flex className='flex-col gap-10 bg-[#f0f0f0] pt-[200px] mb-section overflow-x-hidden font-primaryFont'>
+		<Flex className='flex-col gap-10 bg-[#f0f0f0] sm:pt-[200px] mb-section overflow-x-hidden font-primaryFont'>
 			<Container>
 				{aboutUsMissionData?.map((mission, i) => (
 					<AboutUsMission

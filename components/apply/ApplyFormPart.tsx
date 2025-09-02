@@ -20,7 +20,7 @@ const ApplyFormPart = (props: Props) => {
   };
 
   return (
-    <form className='p-5 lg:px-10 rounded-2xl shadow-2xl bg-[#fff]'>
+    <form className='w-full lg:w-fit p-5 lg:px-10 rounded-2xl shadow-2xl bg-[#fff]'>
       <Forminput
         labelText='Name'
         type='text'

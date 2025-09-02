@@ -8,7 +8,7 @@ const ShareIdeaCompo = (props: Props) => {
 	return (
 		<section className='py-20'>
 			<Container>
-				<div className='bg-white rounded-2xl font-primary shadow-xl p-8 border border-[#ededed]'>
+				<div className='bg-white rounded-2xl font-primary shadow-xl p-8 border border-[#ededed] max-w-[800px] mx-auto'>
 					<SecondaryHead secondaryHead='Share Your Idea' />
 
 					<ShareIdeaForm />

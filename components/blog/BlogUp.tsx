@@ -1,6 +1,7 @@
 import React from 'react';
 import { Flex, PrimaryHeading, PrimaryText, SocialLinks } from '../reusables';
 import { socialLinks } from '@/app/api/fakeApi/blogDetails';
+import Link from 'next/link';
 
 const BlogUp = () => {
 	return (
@@ -52,11 +53,11 @@ const BlogUp = () => {
 				</PrimaryText>
 
 				{/* CTA Button */}
-				<div>
-					<button className='px-8 py-2 text-base font-medium border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-300'>
+				<Link href={`/blog/${'pr1'}`}>
+					<button className='px-8 py-2 text-base font-medium border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-300 cursor-pointer'>
 						Read More
 					</button>
-				</div>
+				</Link>
 			</div>
 		</Flex>
 	);

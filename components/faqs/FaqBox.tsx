@@ -7,7 +7,7 @@ type Props = {};
 
 const FaqBox = (props: Props) => {
 	return (
-		<div className='bg-white px-5 lg:px-20 pb-14 shadow-lg rounded-3xl lg:w-[1100px] m-auto my-20 text-faqMainColor'>
+		<div className='bg-white px-5 lg:px-20 pb-14 shadow-lg rounded-3xl lg:w-[1000px] m-auto my-20 text-faqMainColor'>
 			<img loading='lazy' src='/locals/faq.webp' alt='FAQ Image' />
 
 			<Flex className='items-center gap-2'>

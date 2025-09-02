@@ -4,7 +4,7 @@ const LogoWhite = (props: any) => (
 		xmlns='http://www.w3.org/2000/svg'
 		viewBox='0 0 382 69'
 		width={'auto'}
-		height={50}
+		height={40}
 		{...props}
 	>
 		<style>
