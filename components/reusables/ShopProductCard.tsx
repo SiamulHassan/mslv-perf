@@ -27,7 +27,7 @@ const ShopProductCard = ({
 }: any) => {
 	return (
 		<Link href={`/products/ksi23230hg`}>
-			<div className='bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200'>
+			<Flex className='flex-col bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200'>
 				{/* Image & Discount */}
 				<div className='relative'>
 					{discount ? <CartDiscountBadge discount={discount} /> : null}
@@ -47,7 +47,7 @@ const ShopProductCard = ({
 				</div>
 
 				{/* Product Info */}
-				<div className='font-primary '>
+				<div className='font-primaryFont '>
 					<div className='p-4'>
 						<SecondaryHeading className='text-center line-clamp-2 h-[54px]'>
 							{title}
@@ -90,7 +90,7 @@ const ShopProductCard = ({
 						/>
 					</div>
 				</div>
-			</div>
+			</Flex>
 		</Link>
 	);
 };

@@ -16,7 +16,7 @@ const NavMiddle = () => {
 	const router = useRouter();
 	return (
 		<div className='w-full grid grid-cols-[max-content_1fr_max-content] items-center gap-x-4'>
-			<div className='max-w-[240px] h-[48px] text-white'>
+			<div className='max-w-[240px] text-white'>
 				<Link href='/'>
 					<LogoWhite />
 				</Link>

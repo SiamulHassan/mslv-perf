@@ -125,11 +125,10 @@ const ColorSidebar = ({
 			}}
 		>
 			<div
-				className={`${
-					isMobile
-						? 'p-6'
-						: 'border-r border-subHeader w-full lg:max-w-[300px] h-full'
-				}`}
+				className={`${isMobile
+					? 'p-6'
+					: 'border-r border-subHeader w-full lg:max-w-[300px] h-full'
+					}`}
 			>
 				{children}
 			</div>
@@ -159,6 +158,7 @@ const PriceRangeDisplay = () => {
 		updatePriceRange(minValue.toString(), value.toString());
 	};
 
+	// ========== fillter all function ==========
 	const handleFilterAll = () => {
 		console.log('Apply all filters:', {
 			selectedFilters,
@@ -177,57 +177,68 @@ const PriceRangeDisplay = () => {
 	};
 
 	return (
-		<div className='border-b border-subHeader w-[95%]'>
-			<div className='flex justify-between items-center'>
-				<h3 className='font-medium text-[18px]'>Price</h3>
-				<button onClick={() => setOpen(!open)}>
-					{open ? <Minus size={16} /> : <ChevronDown size={16} />}
-				</button>
+		<>
+			<div className='border-b border-subHeader w-[95%] font-primaryFont'>
+				<Flex className='items-center justify-between gap-2 pt-2 pb-4 font-primary text-xl font-semibold  text-categroyMenu tracking-wide'>
+					Filter
+					<button onClick={handleFilterAll} className='px-2 text-sm font-normal text-[#00000099] bg-[#00000033] cursor-pointer'>Reset</button>
+				</Flex>
 			</div>
-
-			{open && (
-				<div className=''>
-					{/* Dual Range Slider */}
-					<div className='dual-range-container my-[10px]'>
-						{/* Active track */}
-						<div className='dual-range-track' style={getTrackStyle()}></div>
-
-						{/* Min range input */}
-						<input
-							type='range'
-							min={minLimit}
-							max={maxLimit}
-							value={minValue}
-							onChange={handleMinChange}
-							className='dual-range-input'
-						/>
-
-						{/* Max range input */}
-						<input
-							type='range'
-							min={minLimit}
-							max={maxLimit}
-							value={maxValue}
-							onChange={handleMaxChange}
-							className='dual-range-input'
-						/>
-					</div>
-
-					{/* Price Display and Filter Button */}
-					<div className='flex justify-between items-center pt-2 pb-4'>
-						<PrimaryText>
-							Price: ${minValue} - ${maxValue}
-						</PrimaryText>
-						<button
-							className='cursor-pointer px-4 py-1 bg-white font-primaryFont font-normal text-primaryText text-sm hover:bg-black/90 hover:text-white transition-colors'
-							onClick={handleFilterAll}
-						>
-							Filter
-						</button>
-					</div>
+			<div className='border-b pt-6 border-subHeader w-[95%]'>
+				<div className='flex justify-between items-center'>
+					<h3 className='font-medium text-[18px]'>Price</h3>
+					<button onClick={() => setOpen(!open)}>
+						{open ? <Minus size={16} /> : <ChevronDown size={16} />}
+					</button>
 				</div>
-			)}
-		</div>
+
+				{open && (
+					<div className=''>
+						{/* Dual Range Slider */}
+						<div className='dual-range-container my-[10px]'>
+							{/* Active track */}
+							<div className='dual-range-track' style={getTrackStyle()}></div>
+
+							{/* Min range input */}
+							<input
+								type='range'
+								min={minLimit}
+								max={maxLimit}
+								value={minValue}
+								onChange={handleMinChange}
+								className='dual-range-input'
+							/>
+
+							{/* Max range input */}
+							<input
+								type='range'
+								min={minLimit}
+								max={maxLimit}
+								value={maxValue}
+								onChange={handleMaxChange}
+								className='dual-range-input'
+							/>
+						</div>
+
+						{/* Price Display and Filter Button */}
+						<Flex className='items-center gap-2 pt-2 pb-4 font-primary text-[14px] lg:text-base text-categroyMenu font-normal tracking-wide'>
+							Price:
+							<input
+								value={minValue}
+								type="number"
+								onChange={(e) => setMinValue(Number(e.target.value))}
+								className='text-center w-[60px] border border-[#00000044] text-sm rounded-sm' />
+							-
+							<input
+								value={maxValue}
+								type="number"
+								onChange={(e) => setMaxValue(Number(e.target.value))}
+								className='text-center w-[60px] border border-[#00000044] text-sm rounded-sm' />
+						</Flex>
+					</div>
+				)}
+			</div>
+		</>
 	);
 };
 
@@ -326,11 +337,9 @@ const ColorFilter = () => {
 									/>
 									{/* Custom rounded checkbox with color */}
 									<div
-										className={`w-5 h-5 rounded-full ${
-											color.color
-										} outline-1 outline-offset-2 ${
-											isChecked ? 'outline-black' : 'outline-[#8b8b8b]'
-										} flex items-center justify-center`}
+										className={`w-5 h-5 rounded-full ${color.color
+											} outline-1 outline-offset-2 ${isChecked ? 'outline-black' : 'outline-[#8b8b8b]'
+											} flex items-center justify-center`}
 									>
 										{/* {isChecked && (
 											<div className='w-2 h-2 bg-white rounded-full'></div>
@@ -418,11 +427,10 @@ const MenuItems = ({
 											<div
 												className={`w-4 h-4 rounded-full ${getColorClass(
 													item.name
-												)} ${
-													item.name.toLowerCase() === 'black'
-														? 'border border-gray-300'
-														: ''
-												}`}
+												)} ${item.name.toLowerCase() === 'black'
+													? 'border border-gray-300'
+													: ''
+													}`}
 											></div>
 											{isChecked && (
 												<div className='absolute inset-0 flex items-center justify-center'>
