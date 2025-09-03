@@ -9,26 +9,27 @@ const ActionButtons = ({ scrolled }: any) => {
 	const [currencyOpen, setCurrencyOpen] = useState(false);
 
 	return (
-		<Flex className='items-center space-x-4 justify-self-end'>
+		<Flex className='items-center space-x-6 justify-self-end'>
 			{/* Order Tracking */}
-			<Link href={'/order-track'}>
+			<Link href={'/order-track'} target='_blank'>
 				<button
 					className={`flex items-center gap-2 text-sm font-medium cursor-pointer ${scrolled ? 'text-white' : 'text-categroyMenu'
 						}  transition-colors duration-200`}
 				>
 					<Flex className='justify-center items-center w-[20px] h-[20px] bg-red-400 rounded-full relative z-50'>
 						<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 z-10'></span>
-						<Truck className='w-[14px] h-[14px] text-white' />
+						<Truck className='w-[12px] h-[12px] text-white' />
 					</Flex>
 					Order Tracking
 				</button>
 			</Link>
-			<div className='w-[1.8px] h-[28px] bg-[#adadad]'></div>
+			<div className='w-[1.2px] h-[28px] bg-[#adadad]'></div>
 
 			{/* Currency Dropdown */}
 			<div className='relative'>
 				<button
-					onClick={() => setCurrencyOpen(!currencyOpen)}
+					onMouseMove={() => setCurrencyOpen(true)}
+					onMouseLeave={() => setCurrencyOpen(false)}
 					className={`flex items-center gap-1 text-sm font-medium cursor-pointer ${scrolled ? 'text-white' : 'text-categroyMenu'
 						} transition-colors duration-200`}
 				>
@@ -42,7 +43,10 @@ const ActionButtons = ({ scrolled }: any) => {
 				</button>
 
 				{currencyOpen && (
-					<div className='absolute top-full right-0 mt-1 w-32 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
+					<div
+						onMouseOver={() => setCurrencyOpen(true)}
+						onMouseLeave={() => setCurrencyOpen(false)}
+						className='absolute top-full right-0 w-32 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
 						<div className='py-1'>
 							<button className='w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2'>
 								{/* <span className='w-4 h-3 bg-green-400 rounded-sm'></span> */}
@@ -56,11 +60,12 @@ const ActionButtons = ({ scrolled }: any) => {
 					</div>
 				)}
 			</div>
-			<div className='w-[1.8px] h-[28px] bg-[#adadad]'></div>
+			<div className='w-[1.2px] h-[28px] bg-[#adadad]'></div>
 			{/* Language Dropdown */}
 			<div className='relative'>
 				<button
-					onClick={() => setLanguageOpen(!languageOpen)}
+					onMouseOver={() => setLanguageOpen(true)}
+					onMouseLeave={() => setLanguageOpen(false)}
 					className={`flex items-center gap-1 text-sm font-medium cursor-pointer ${scrolled ? 'text-white' : 'text-primaryText'
 						}  transition-colors duration-200`}
 				>
@@ -73,7 +78,10 @@ const ActionButtons = ({ scrolled }: any) => {
 				</button>
 
 				{languageOpen && (
-					<div className='absolute top-full right-0 mt-1 w-28 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
+					<div
+						onMouseOver={() => setLanguageOpen(true)}
+						onMouseLeave={() => setLanguageOpen(false)}
+						className='absolute top-full right-0 w-28 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
 						<div className='py-1'>
 							<button className='w-full text-left px-3 py-2'>
 								<PrimaryText>English</PrimaryText>

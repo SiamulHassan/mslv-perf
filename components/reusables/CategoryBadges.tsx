@@ -16,10 +16,8 @@ const CategoryBadges = ({
 }: categoryBadgeProps) => {
 	return (
 		<>
-			<Flex
-				className={`items-center gap-6 p-[2px] w-fit font-primary font-semibold text-[28px] text-[#ffffff] ${className}`}
-			>
-				<span className='inline-block pl-4'>{label}</span>
+			<Flex className={`items-stretch gap-6 p-[2px] w-fit font-primary font-semibold text-[28px] text-[#ffffff] ${className}`}>
+				<span className='pl-4'>{label}</span>
 				<span className={`p-2 bg-[#ffffff] ${iconColor}`}>{icon}</span>
 			</Flex>
 

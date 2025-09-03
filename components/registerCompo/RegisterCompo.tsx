@@ -30,7 +30,7 @@ const RegisterCompo = (props: Props) => {
   };
 
   return (
-    <Flex className="font-primaryFont w-full lg:w-[500px] m-auto p-10 bg-fullBosxColor my-40 flex-col justify-center border border-boxStroke rounded-3xl shadow-lg">
+    <Flex className="font-primaryFont w-full lg:w-[500px] m-auto p-10 bg-fullBosxColor my-20 flex-col justify-center border border-boxStroke rounded-3xl shadow-lg">
 
       <h1 className="text-3xl font-semibold text-center text-[#000000] mb-6">Sign Up</h1>
 

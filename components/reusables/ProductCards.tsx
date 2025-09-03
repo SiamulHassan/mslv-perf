@@ -66,32 +66,30 @@ const ProductCards = ({
 						<img
 							src={image}
 							alt={title}
-							className='w-full h-[250px] bg-gray-200 object-cover'
+							className='w-full h-[300px] bg-gray-200 object-cover'
 						/>
 					</div>
 
 					{/* Product Info */}
 					<div className='px-4 pt-4 font-primary'>
-						<SecondaryHeading className='text-center line-clamp-2 h-[54px]'>
+						<SecondaryHeading className='text-center line-clamp-2 h-[54px] font-medium'>
 							{title}
 						</SecondaryHeading>
 
 						{/* Rating */}
-						<Flex className='justify-center items-center gap-[2px] text-yellow-500 text-sm my-6'>
+						<Flex className='justify-center items-center gap-[2px] text-yellow-500 text-sm my-4'>
 							{Array.from({ length: 5 }).map((_, i) => (
 								<BiStar
 									key={i}
 									size={24}
-									className={
-										i < Math.floor(rating) ? 'fill-yellow-500' : 'text-textGray'
-									}
+									className={i < Math.floor(rating) ? 'fill-yellow-500' : 'text-textGray'}
 								/>
 							))}
 							<span className='text-textGray ml-2'>({rating.toFixed(1)})</span>
 						</Flex>
 
 						{/* Price */}
-						<Flex className='justify-center items-center gap-2 mb-6'>
+						<Flex className='justify-center items-center gap-2 mb-4'>
 							{oldPrice && (
 								<SecondaryText className='font-semibold line-through text-textGray'>
 									৳ {oldPrice.toFixed(2)}
@@ -107,12 +105,12 @@ const ProductCards = ({
 							<CartButton
 								buttonColor='bg-card-orderNowBtn hover:bg-card-addToCartBtn rounded-none'
 								buttonName='Order Now'
-								onClick={() => {}}
+								onClick={() => { }}
 							/>
 							<CartButton
 								buttonColor='bg-card-addToCartBtn hover:bg-card-orderNowBtn rounded-none'
 								buttonName='Add to Cart'
-								onClick={() => {}}
+								onClick={() => { }}
 							/>
 						</Flex>
 					</div>
