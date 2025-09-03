@@ -27,19 +27,28 @@ const FooterBottom = (props: Props) => {
 		<div className='flex flex-col md:flex-row justify-evenly items-start lg:items-center gap-4 py-4 text-gray-400 text-sm'>
 			<div className='flex flex-col items-start gap-1'>
 				<span className='font-semibold text-white'>Shipping System:</span>
-				<div className='flex gap-1'>
-					<a href='#' className='lg:ml-3'>
+				<Flex className='gap-3 lg:ml-4'>
+					<a href="#" className='bg-[#ffffff] px-2'>
 						<img
 							loading='lazy'
 							referrerPolicy='no-referrer'
-							src={'https://pathao.com/bn/wp-content/uploads/sites/6/2023/10/logo_white_pathao.svg'}
+							src={'https://pathao.com/bn/wp-content/uploads/sites/6/2019/02/Pathao_Logo-.svg'}
 							alt='shipping'
-							className='ml-4 h-[30px]'
+							className='w-[70px] h-full'
+						/>
+					</a>
+					<a href='#'>
+						<img
+							loading='lazy'
+							referrerPolicy='no-referrer'
+							src={'/locals/shippingSystem.png'}
+							alt='shipping'
+							className='h-[30px]'
 						/>
 					</a>
 					{/* {footerShippings.map((src, i) => (
           ))} */}
-				</div>
+				</Flex>
 			</div>
 
 			<Flex className='flex-col items-start gap-2'>
@@ -90,14 +99,8 @@ const FooterBottom = (props: Props) => {
 				<span className='font-semibold text-white'>Our Social Links:</span>
 				<Flex className='flex-wrap items-center gap-3'>
 					{icons.map((item, index) => (
-						<a
-							href='#'
-							key={index}
-							className='rounded-sm border border-[#ffffff]'
-						>
-							<button key={index} className='text-xl text-[#fff] p-1'>
-								<item.Icon />
-							</button>
+						<a href='#' key={index} className='rounded-sm border border-[#ffffff] text-xl text-[#fff] p-1'>
+							<item.Icon />
 						</a>
 					))}
 					{/* {socialSection?.links.map((link, i) => ( */}

@@ -11,7 +11,7 @@ const OrderPolicy = (props: Props) => {
 				<ul className='font-primary font-normal text-base px-10 md:px-20 py-8 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>
 					<li>{termsAndConditions?.order_policy.title}</li>
 					{termsAndConditions?.order_policy.points.map(item => (
-						<li key={item.number} className='flex mt-4 ml-4'>
+						<li key={item.number} className='flex gap-2 mt-4 ml-4'>
 							<span>{item.number}.</span> {item.text}
 						</li>
 					))}

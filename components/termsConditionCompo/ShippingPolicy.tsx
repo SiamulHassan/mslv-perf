@@ -13,7 +13,7 @@ const ShippingPolicy = (props: Props) => {
             <li className='font-semibold'>{termsAndConditions?.shipping_policy.title}</li>
             {
               termsAndConditions?.shipping_policy.points.map((item) => (
-                <li key={item.number} className='flex mt-4 ml-4'><span>{item.number}.</span> {item.text}</li>
+                <li key={item.number} className='flex gap-2 mt-4 ml-4'><span>{item.number}.</span> {item.text}</li>
               ))
             }
           </ul>

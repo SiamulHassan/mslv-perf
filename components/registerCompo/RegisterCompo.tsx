@@ -54,7 +54,6 @@ const RegisterCompo = (props: Props) => {
           placeholder="Email"
           value={formData.email}
           onChange={handleInputChange}
-          className='mt-5'
         />
 
         <Forminput
@@ -63,7 +62,6 @@ const RegisterCompo = (props: Props) => {
           placeholder="Password"
           value={formData.password}
           onChange={handleInputChange}
-          className='mt-5'
         />
 
         <Forminput
@@ -72,7 +70,6 @@ const RegisterCompo = (props: Props) => {
           placeholder="Confirm Password"
           value={formData.confirmPassword}
           onChange={handleInputChange}
-          className='mt-5'
         />
 
         <button onClick={handleSubmit}
