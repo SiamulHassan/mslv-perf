@@ -34,14 +34,14 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 	// styles isMobile
 
 	return (
-		<div className='relative w-full'>
+		<div className='relative w-full' onMouseLeave={() => setExpanded(null)}>
 			<div
 				className={`w-full transition-all duration-300 overflow-hidden
         ${
 					hoverable === true
 						? 'absolute top-[44px] left-0 w-full z-[20] bg-white' // Always absolute for hoverable
 						: 'relative z-[1]'
-				} 
+				}
         ${
 					isOpen
 						? 'opacity-100 visible pointer-events-auto translate-y-0 max-h-[1000px]'

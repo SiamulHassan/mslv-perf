@@ -39,6 +39,8 @@ const page = () => {
 										rating={item.rating}
 										price={item.price}
 										oldPrice={item.oldPrice}
+										gridColDesign={'flex-col'}
+										gridColExtraDesign={'justify-center text-center'}
 									/>
 								))}
 							</div>
