@@ -28,7 +28,7 @@ const CartTop = (props: Props) => {
 		<section className='py-10 text-cartMainColor'>
 			<SecondaryHead border={false} secondaryHead='Your Shopping Cart' />
 
-			<Flex className='flex-wrap justify-center gap-5 mt-5'>
+			{/* <Flex className='flex-wrap justify-center gap-5 mt-5'>
 				{shoppingCart?.map(item => (
 					<Link
 						key={item.id}
@@ -49,7 +49,7 @@ const CartTop = (props: Props) => {
 						{item.name}
 					</Link>
 				))}
-			</Flex>
+			</Flex> */}
 		</section>
 	);
 };
