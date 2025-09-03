@@ -30,7 +30,7 @@ const RegisterCompo = (props: Props) => {
   };
 
   return (
-    <Flex className="font-primaryFont w-full lg:w-[500px] m-auto p-10 bg-fullBosxColor my-40 flex-col justify-center border border-boxStroke rounded-3xl shadow-lg">
+    <Flex className="font-primaryFont w-full lg:w-[500px] m-auto p-10 bg-fullBosxColor my-20 flex-col justify-center border border-boxStroke rounded-3xl shadow-lg">
 
       <h1 className="text-3xl font-semibold text-center text-[#000000] mb-6">Sign Up</h1>
 
@@ -54,7 +54,6 @@ const RegisterCompo = (props: Props) => {
           placeholder="Email"
           value={formData.email}
           onChange={handleInputChange}
-          className='mt-5'
         />
 
         <Forminput
@@ -63,7 +62,6 @@ const RegisterCompo = (props: Props) => {
           placeholder="Password"
           value={formData.password}
           onChange={handleInputChange}
-          className='mt-5'
         />
 
         <Forminput
@@ -72,7 +70,6 @@ const RegisterCompo = (props: Props) => {
           placeholder="Confirm Password"
           value={formData.confirmPassword}
           onChange={handleInputChange}
-          className='mt-5'
         />
 
         <button onClick={handleSubmit}

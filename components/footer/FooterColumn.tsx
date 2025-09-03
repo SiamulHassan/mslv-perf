@@ -13,7 +13,7 @@ const FooterColumn: React.FC<Props> = ({ section }) => {
 			<ul className='space-y-1 text-gray-300 text-base'>
 				{section?.links?.map((link, i) => (
 					<li key={i}>
-						<Link href={link.href} className='hover:text-white transition'>
+						<Link href={link.href} target='_blank' className='hover:text-white transition'>
 							{link.label}
 						</Link>
 					</li>

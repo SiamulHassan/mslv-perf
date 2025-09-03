@@ -17,7 +17,7 @@ const NavMiddle = () => {
 	return (
 		<div className='w-full grid grid-cols-[max-content_1fr_max-content] items-center gap-x-4'>
 			<div className='max-w-[240px] text-white'>
-				<Link href='/'>
+				<Link href='/' target='_blank'>
 					<LogoWhite />
 				</Link>
 			</div>
@@ -39,6 +39,7 @@ const NavMiddle = () => {
 				<Flex className='items-center gap-6 relative'>
 					<Link
 						href='/cart'
+						target='_blank'
 						className='relative cursor-pointer inline-block'
 						// onClick={() => setShowCart(!showCart)}
 					>
@@ -52,13 +53,13 @@ const NavMiddle = () => {
 							</div>
 						)} */}
 					</Link>
-					<Link href='/wishlist' className='cursor-pointer relative'>
+					<Link href='/wishlist' target='_blank' className='cursor-pointer relative'>
 						<FiHeart className='w-[28px] h-[28px] text-white' />
 						<Badge>
 							<span>0</span>
 						</Badge>
 					</Link>
-					<Link href='/login' className='flex gap-2 cursor-pointer '>
+					<Link href='/login' target='_blank' className='flex gap-2 cursor-pointer '>
 						<LuCircleUserRound className='w-[28px] h-[28px] text-white' />
 					</Link>
 				</Flex>

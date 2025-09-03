@@ -25,33 +25,13 @@ const Sidebar = ({ children, hoverable }: SidebarProps) => {
 	const [isOpen, setIsOpen] = useState(hoverable ? false : true);
 	return (
 		<SidebarContext.Provider value={{ isOpen, setIsOpen, hoverable }}>
-			<div
-				className={`relative`}
-				onMouseLeave={() => hoverable === true && setIsOpen(false)}
-			>
-				{children}
-			</div>
+			<div className={`relative`}>{children}</div>
 		</SidebarContext.Provider>
-	);
-};
-
-// sidebar heading
-const MenuHeading = ({ children }: any) => {
-	const { isOpen, hoverable, setIsOpen } = useNavContext();
-	return (
-		<div
-			className='px-4 py-[10px] flex bg-black justify-between items-center relative'
-			onMouseEnter={() => hoverable === true && setIsOpen(true)}
-		>
-			{children}
-		</div>
 	);
 };
 
 // sidebar menu
 
-// assigning components
-Sidebar.MenuHeading = MenuHeading;
 Sidebar.MenuItems = MenuItems;
 
 export default Sidebar;

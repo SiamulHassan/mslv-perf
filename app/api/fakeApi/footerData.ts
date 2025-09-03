@@ -69,8 +69,39 @@ export const footerPayments = [
 ];
 
 export const footerShippings = [
-	'/pathao.png',
-	'/redx.png',
-	'/steadfast.png',
-	'/sundarban.png',
+	{
+		id: 1,
+		img: '/locals/shipping/pathao.png',
+		link: '#'
+	},
+
+	{
+		id: 2,
+		img: '/locals/shipping/sa-parivaban.png',
+		link: '#'
+	},
+
+	{
+		id: 3,
+		img: '/locals/shipping/sunderban-qurier.png',
+		link: '#'
+	},
+
+	{
+		id: 4,
+		img: '/locals/shipping/stead-fast.png',
+		link: '#'
+	},
+
+	{
+		id: 5,
+		img: '/locals/shipping/redx.png',
+		link: '#'
+	},
+
+	{
+		id: 6,
+		img: '/locals/shipping/cash-on-delivery.png',
+		link: '#'
+	}
 ];

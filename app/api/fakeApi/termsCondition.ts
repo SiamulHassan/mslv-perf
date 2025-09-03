@@ -33,7 +33,7 @@ export const termsAndConditions = {
       },
       {
         number: 2,
-        text: "Due to technical errors in the system, pricing information may occasionally be incorrect. In such cases, MBLV Fashion reserves the right to cancel the order. We apologize in advance for any inconvenience caused."
+        text: "Due to technical errors in the system, pricing information may occasionally be incorrect. In such cases, MSLV Fashion reserves the right to cancel the order. We apologize in advance for any inconvenience caused."
       }
     ]
   },

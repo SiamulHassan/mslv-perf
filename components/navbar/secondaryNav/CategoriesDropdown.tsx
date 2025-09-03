@@ -13,11 +13,15 @@ const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
-		<div className='relative h-full w-[200px] xl:w-[260px]'>
+		<div
+			className='relative h-full w-[200px] xl:w-[260px]'
+			onMouseLeave={() => setIsOpen(!isOpen)}
+		>
 			<button
-				onClick={() => setIsOpen(!isOpen)}
-				className={`w-full flex justify-between items-center gap-2 cursor-pointer  ${scrolled ? 'bg-[#1b6060]' : 'bg-categoryBtn'
-					} text-white px-4 py-[14px] transition-colors duration-200`}
+				onMouseEnter={() => setIsOpen(!isOpen)}
+				className={`w-full flex justify-between items-center gap-2 cursor-pointer  ${
+					scrolled ? 'bg-[#1b6060]' : 'bg-categoryBtn'
+				} text-white px-4 py-[14px] transition-colors duration-200`}
 			>
 				<div className='flex gap-2 items-center'>
 					<Menu size={16} />
@@ -27,16 +31,17 @@ const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 				</div>
 				<ChevronDown
 					size={14}
-					className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
-						}`}
+					className={`transition-transform duration-200 ${
+						isOpen ? 'rotate-180' : ''
+					}`}
 				/>
 			</button>
 
 			{/* Dropdown Menu */}
 			{isOpen && (
-				<div className='absolute top-full left-0 mt-1 w-64 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
+				<div className='absolute top-full left-0 w-64 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
 					<Sidebar>
-						<MenuItems data={categoriesData} pagetype="category" />
+						<MenuItems data={categoriesData} pagetype='category' />
 					</Sidebar>
 				</div>
 			)}

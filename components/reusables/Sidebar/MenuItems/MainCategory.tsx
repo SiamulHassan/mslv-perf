@@ -35,7 +35,9 @@ const MainCategory = ({
 							} flex justify-between items-center cursor-pointer hover:text-secondaryColor ${
 								hasSub ? 'font-medium' : ''
 							} ${isExpanded ? 'text-mainHeader' : 'text-categroyMenu'}`}
-							onClick={() => hasSub && toggleExpand(parent._id)}
+							onMouseEnter={() =>
+								hasSub ? toggleExpand(parent._id) : toggleExpand(null)
+							}
 						>
 							{isMobile ? (
 								<div

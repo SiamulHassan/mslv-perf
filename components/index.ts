@@ -22,3 +22,4 @@ export * from './cart';
 export * from './career';
 export * from './apply';
 export * from './orderTrackCompo'
+export * from './floatingManu';

@@ -30,7 +30,7 @@ const MobileNav = ({ scrolled }: MobileNavProps) => {
 							/>
 							{/* max-w-[240px] h-[48px] text-white */}
 							<div className='h-[45px] justify-self-center mt-4'>
-								<Link href='/'>
+								<Link href='/' target='_blank'>
 									<LogoDark height={45} width={245} />
 								</Link>
 							</div>

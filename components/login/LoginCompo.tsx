@@ -1,6 +1,6 @@
 "use client"
 import React, { useState } from 'react';
-import {Forminput, Flex} from '@/components/reusables';
+import { Forminput, Flex } from '@/components/reusables';
 import Link from 'next/link';
 
 type Props = {}
@@ -10,6 +10,7 @@ const LoginCompo = (props: Props) => {
   // ======== Form hook
   const [formData, setFormData] = useState({
     email: '',
+    phone: '',
     password: ''
   });
 
@@ -26,7 +27,7 @@ const LoginCompo = (props: Props) => {
   };
 
   return (
-    <Flex className="font-primaryFont w-full lg:w-[500px] m-auto p-10 bg-fullBosxColor my-40 flex-col justify-center rounded-3xl shadow-lg border border-boxStroke">
+    <Flex className="font-primaryFont w-full lg:w-[500px] m-auto p-10 bg-fullBosxColor my-20 flex-col justify-center rounded-3xl shadow-lg border border-boxStroke">
 
       <h1 className="text-3xl font-semibold text-center text-[#000000] mb-6">LOGIN</h1>
 
@@ -40,7 +41,14 @@ const LoginCompo = (props: Props) => {
         <Forminput
           type="text"
           name="email"
-          placeholder="Email / Mobile No"
+          placeholder="Email"
+          value={formData.email}
+          onChange={handleInputChange} />
+
+        <Forminput
+          type="number"
+          name="number"
+          placeholder="Mobile No"
           value={formData.email}
           onChange={handleInputChange} />
 
@@ -50,7 +58,6 @@ const LoginCompo = (props: Props) => {
           placeholder="Password"
           value={formData.password}
           onChange={handleInputChange}
-          className='mt-4'
         />
 
         <button className="my-8  font-normal text-red-300 hover:text-red-500 duration-300 cursor-pointer">

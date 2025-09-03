@@ -8,6 +8,7 @@ export const categoriesData = [
 		_id: '1',
 		name: 'Mens Fashion',
 		description: 'Mens Fashion',
+		image: '/locals/top-categories/topcat-1.png',
 		priority: 0,
 		status: 'active',
 		icon: IoShirtOutline,
@@ -17,6 +18,7 @@ export const categoriesData = [
 		_id: '2',
 		name: 'Womens Fashion',
 		description: 'Womens Fashion',
+		image: '/locals/top-categories/topcat-2.png',
 		priority: 0,
 		icon: PiHoodieLight,
 		status: 'active',
@@ -25,6 +27,7 @@ export const categoriesData = [
 	{
 		_id: '3',
 		name: 'Kids Fashion',
+		image: '/locals/top-categories/topcat-3.png',
 		description: 'Kids Fashion',
 		priority: 0,
 		status: 'active',
@@ -120,6 +123,7 @@ export const categoriesData = [
 	{
 		_id: '11',
 		name: 'Family',
+		image: '/locals/top-categories/topcat-4.png',
 		description: 'Family',
 		priority: 0,
 		status: 'active',
@@ -129,6 +133,7 @@ export const categoriesData = [
 	{
 		_id: '12',
 		name: 'Eid Collections',
+		image: '/locals/top-categories/topcat-5.png',
 		description: 'Eid Collections',
 		priority: 0,
 		status: 'active',
@@ -138,6 +143,7 @@ export const categoriesData = [
 	{
 		_id: '13',
 		name: 'Festivals Collections',
+		image: '/locals/top-categories/topcat-6.png',
 		description: 'Festivals Collections',
 		priority: 0,
 		status: 'active',
@@ -147,6 +153,7 @@ export const categoriesData = [
 	{
 		_id: '14',
 		name: 'Sports Wear',
+		image: '/locals/top-categories/topcat-7.png',
 		description: 'Sports Wear',
 		priority: 0,
 		status: 'active',
@@ -156,6 +163,7 @@ export const categoriesData = [
 	{
 		_id: '15',
 		name: 'Lingerie',
+		image: '/locals/top-categories/topcat-8.png',
 		description: 'Lingerie',
 		priority: 0,
 		status: 'active',

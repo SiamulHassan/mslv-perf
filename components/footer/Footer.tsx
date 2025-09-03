@@ -28,7 +28,7 @@ const Footer = (props: Props) => {
 						<h3 className='font-semibold text-white'>AVAILABLE ON:</h3>
 						<Flex className=' gap-2 my-4'>
 							{footerApps.map((app, i) => (
-								<Link key={i} href={app.href}>
+								<Link key={i} target='_blank' href={app.href}>
 									<img src={app.img} alt={app.label} />
 								</Link>
 							))}
@@ -36,7 +36,7 @@ const Footer = (props: Props) => {
 						<p className='text-white font-semibold'>Join our newsletter!</p>
 						<p className='text-xs text-gray-400'>
 							Will be used in accordance with our{' '}
-							<Link href='/privacy-policy' className='text-yellow-500'>
+							<Link href='/privacy-policy' target='_blank' className='text-yellow-500'>
 								Privacy Policy
 							</Link>
 						</p>

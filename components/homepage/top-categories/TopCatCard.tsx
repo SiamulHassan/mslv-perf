@@ -2,13 +2,13 @@ import Image from 'next/image';
 
 const TopCatCard = ({ category }: any) => {
 	return (
-		<div className='rounded-md overflow-hidden shadow-sm bg-white cursor-pointer transition-transform hover:scale-105'>
+		<div className='rounded-md overflow-hidden shadow-sm bg-white transition-transform hover:scale-105'>
 			<Image
 				src={category.image}
 				alt={category.name}
 				width={128}
 				height={128}
-				className='w-full h-full object-cover'
+				className='w-full h-[100px] object-cover'
 			/>
 		</div>
 	);

@@ -22,7 +22,7 @@ const Navigation = ({ scrolled }: any) => {
 	return (
 		<nav className='flex items-center space-x-6'>
 			{navItems.map((item: any) => (
-				<Link key={item.label} href={item.href}>
+				<Link key={item.label} href={item.href} target='_blank'>
 					 <PrimaryText
             className={`font-light lg:text-sm xl:text-base transition-colors duration-200 ${
               activeNav(item.href) && scrolled

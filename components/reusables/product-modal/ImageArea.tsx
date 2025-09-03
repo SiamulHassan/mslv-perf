@@ -30,7 +30,7 @@ const ImageArea: React.FC = () => {
 	return (
 		<div className='p-2 border border-[#00000088] h-fit w-full'>
 			{/* Main Image Slider */}
-			<div className='mb-4 w-full lg:w-[400px] h-[300px] md:h-[400px] lg:h-[400px] overflow-hidden'>
+			<div className='mb-4 w-full lg:w-fit h-[300px] md:h-[400px] lg:h-[400px] overflow-hidden'>
 				<Slider
 					dots={false}
 					infinite={false}
