@@ -1,15 +1,26 @@
-import React from 'react'
+'use client'
+import React, { useEffect } from 'react'
 import { Container, Flex } from '@/components/reusables'
 import { TbRepeat } from "react-icons/tb";
 import { returnPolicyHead } from '@/app/api/fakeApi/returnPolicy';
+import Aos from 'aos';
 
 type Props = {}
 
 const ReturnPolicyTopSec = (props: Props) => {
+  
+    useEffect(() => {
+      Aos.init({
+        duration: 700,
+        once: true,
+      })
+      Aos.refresh() 
+    }, [])
+
   return (
-    <Flex className='bg-[#ffffff] py-8 font-primaryFont'>
+    <Flex  className='bg-[#ffffff] py-8 font-primaryFont'>
       <Container className='flex justify-between items-start gap-2'>
-        <div className='mt-10'>
+        <div data-aos="fade-right" className='mt-10'>
           <Flex className='text-returnPolicyHeadColor items-center gap-3'>
             <TbRepeat className='text-3xl p-1 border-2 rounded-sm' />
             <h2 className='font-primary text-3xl font-normal '>
@@ -20,7 +31,7 @@ const ReturnPolicyTopSec = (props: Props) => {
             {returnPolicyHead.info}
           </p>
         </div>
-        <img loading='lazy' src="/locals/return-policy.webp" alt="refund image" className='lg:w-[600px]' />
+        <img data-aos="fade-left" loading='lazy' src="/locals/return-policy.webp" alt="refund image" className='lg:w-[600px]' />
       </Container>
     </Flex>
   )

@@ -1,6 +1,7 @@
 "use client"
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Flex, Forminput } from '@/components/reusables'
+import Aos from 'aos'
 
 type Props = {}
 
@@ -17,9 +18,16 @@ const ContactUsFrom = (props: Props) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  useEffect(() => {
+    Aos.init({
+      duration: 700,
+      once: true,
+    })
+    Aos.refresh() 
+  }, [])
 
   return (
-    <form className='w-full md:w-[600px] px-6 py-8 rounded-2xl shadow-[4px_4px_10px_#d765f388] bg-[#fff]'>
+    <form data-aos="fade-left" className='w-full md:w-[600px] px-6 py-8 rounded-2xl shadow-[4px_4px_10px_#d765f388] bg-[#fff]'>
       <Forminput
         type='text'
         name='name'

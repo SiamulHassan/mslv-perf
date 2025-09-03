@@ -8,6 +8,7 @@ type Props = {
 	missionColor: string;
 	bandStyle: string;
 	extraStyle?: string;
+	dataAosAnimation?: string
 };
 
 const AboutUsMission = ({
@@ -16,11 +17,13 @@ const AboutUsMission = ({
 	missionColor,
 	bandStyle,
 	extraStyle,
+	dataAosAnimation
 }: Props) => {
 	return (
-		<Flex
-			className={`flex-col lg:flex-row justify-around gap-10 p-8 items-center ${extraStyle}`}
-		>
+		<Flex 
+		data-aos={dataAosAnimation} data-aos-delay="300"
+		className={`flex-col lg:flex-row justify-around gap-10 p-8 items-center ${extraStyle}`}>
+
 			<img loading='lazy' src={missionImg} alt='#' className='lg:h-[300px]' />
 			<div className='mt-6 rounded-md py-8  px-12 text-center relative  bg-[#fff] shadow-[2px_2px_10px_#00000044]'>
 				<ImQuotesLeft

@@ -33,7 +33,7 @@ export default function Home() {
 
 					{/* upcoming stock */}
 					<CategoryBadges
-						className='bg-[#6a5acd]'
+						className='bg-[#a59af0]'
 						iconColor='text-[#6a5acd]'
 						label={'Coming Soon'}
 						icon={<CgNotes />}
