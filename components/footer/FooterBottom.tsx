@@ -30,13 +30,13 @@ const FooterBottom = (props: Props) => {
 				<Flex className='gap-3 items-stretch lg:ml-4'>
 					{
 						footerShippings.map((src) => (
-							<a key={src.id} href={src.link}>
+							<a key={src.id} href={src.link} className='bg-[#fff]'>
 								<img
 									loading='lazy'
 									referrerPolicy='no-referrer'
 									src={src.img}
 									alt='shipping'
-									className='w-[50px] h-[40px]  px-1'
+									className='w-[60px] h-[40px]  px-1 object-contain'
 								/>
 							</a>
 						))

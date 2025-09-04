@@ -52,11 +52,11 @@ const ActionButtons = ({ scrolled }: any) => {
 						className='absolute top-full right-0 w-32 bg-white border border-gray-200 shadow-lg rounded-sm z-50'
 					>
 						<div className='py-1'>
-							<button className='w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2'>
+							<button className='w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 cursor-pointer'>
 								{/* <span className='w-4 h-3 bg-green-400 rounded-sm'></span> */}
 								<PrimaryText>BDT ৳</PrimaryText>
 							</button>
-							<button className='w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2'>
+							<button className='w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center gap-2 cursor-pointer'>
 								{/* <span className='w-4 h-3 bg-blue-600 rounded-sm'></span> */}
 								<PrimaryText>USD $</PrimaryText>
 							</button>
@@ -90,10 +90,10 @@ const ActionButtons = ({ scrolled }: any) => {
 						className='absolute top-full right-0 w-28 bg-white border border-gray-200 shadow-lg rounded-sm z-50'
 					>
 						<div className='py-1'>
-							<button className='w-full text-left px-3 py-2'>
+							<button className='w-full text-left px-3 py-2 cursor-pointer hover:bg-gray-50'>
 								<PrimaryText>English</PrimaryText>
 							</button>
-							<button className='w-full text-left px-3 py-2'>
+							<button className='w-full text-left px-3 py-2 cursor-pointer hover:bg-gray-50'>
 								<PrimaryText>বাংলা</PrimaryText>
 							</button>
 						</div>

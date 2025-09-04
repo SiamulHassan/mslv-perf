@@ -15,16 +15,14 @@ const CategoryBadges = ({
 	iconColor,
 }: categoryBadgeProps) => {
 	return (
-		<div>
+		<>
 			<div className={`relative w-fit overflow-hidden ${className}`}>
-				{/* Animated rotating gradient border */}
-				<div className="absolute inset-0 flex items-center justify-center">
-					<div className="w-[40px] h-[300px] bg-[#524242] animate-rotate-slow" />
+
+				{/* border animated */}
+				<div className="absolute inset-0 p-[2px] bg-[length:200%_200%] animate-gradient">
+					<div className={`w-full h-full ${className}`} />
 				</div>
 
-				 <div className={`absolute inset-[3px] ${className}`} />
-
-				{/* Content */}
 				<Flex className="relative z-10 items-stretch gap-6 px-4 py-2 font-primary font-semibold text-[28px] text-white">
 					<span>{label}</span>
 					<span className={`p-2 bg-white ${iconColor}`}>{icon}</span>
@@ -32,8 +30,7 @@ const CategoryBadges = ({
 			</div>
 
 			<p className={`mt-1 mb-4 w-full h-[2px] ${className}`}></p>
-		</div>
-
+		</>
 	);
 };
 

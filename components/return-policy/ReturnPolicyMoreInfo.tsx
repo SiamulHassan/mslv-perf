@@ -1,12 +1,21 @@
-import React from 'react'
+'use client'
+import React, { useEffect } from 'react'
 import { Container, Flex, ReturnPolicyBottomCards } from '@/components/reusables'
 import { returnPolicyDetails } from '@/app/api/fakeApi/returnPolicy'
+import Aos from 'aos'
 
 type Props = {}
 
 const ReturnPolicyMoreInfo = (props: Props) => {
+  useEffect(() => {
+    Aos.init({
+      duration: 700,
+      once: true,
+    })
+    Aos.refresh() // ensures it re-checks DOM
+  }, [])
   return (
-    <section className='py-20'>
+    <section data-aos="fade-up" className='py-20'>
       <Container className="gap-20">
         {/* Top Cards Row */}
         <Flex className="gap-20">
