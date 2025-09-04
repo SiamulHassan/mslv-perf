@@ -23,7 +23,7 @@ export const footerSections: FooterSection[] = [
 	{
 		title: 'OUR POLICY',
 		links: [
-			// { label: 'How To Order', href: '/' },
+			{ label: 'How To Order', href: '/how-to-order' },
 			// { label: 'Buying Policy', href: '/' },
 			// { label: 'Security Policy', href: '/' },
 			{ label: 'Privacy Policy', href: '/privacy-policy' },
