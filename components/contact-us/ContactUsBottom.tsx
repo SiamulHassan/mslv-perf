@@ -1,11 +1,22 @@
-import React from 'react';
+'use client'
+import React, { useEffect } from 'react';
 import { Flex } from '@/components/reusables';
+import Aos from 'aos';
 
 type Props = {};
 
 const ContactUsBottom = (props: Props) => {
+
+		useEffect(() => {
+			Aos.init({
+				duration: 700,
+				once: true,
+			})
+			Aos.refresh() 
+		}, [])
+	
 	return (
-		<Flex className='justify-between flex-col-reverse md:flex-row items-center pt-15 mb-section font-primaryFont'>
+		<Flex data-aos="fade-up" className='justify-between flex-col-reverse md:flex-row items-center pt-15 mb-section font-primaryFont'>
 			<div className='md:w-[600px] p-10 rounded-2xl shadow-[4px_4px_10px_#d765f388] bg-[#fff]'>
 				<h3 className='font-semibold text-lg text-infoHead'>Contact Us</h3>
 				<p className='font-normal text-lg text-infos'>

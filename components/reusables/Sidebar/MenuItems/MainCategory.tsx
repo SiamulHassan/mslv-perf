@@ -30,9 +30,9 @@ const MainCategory = ({
 				return (
 					<li key={index} className='relative'>
 						<div
-							className={`border-b border-subHeader ${
+							className={`border-b border-subHeader  ${
 								isMobile ? 'py-3' : 'py-4 px-3'
-							} flex justify-between items-center cursor-pointer hover:text-secondaryColor ${
+							} flex justify-between items-center cursor-pointer hover:text-secondaryColor  ${
 								hasSub ? 'font-medium' : ''
 							} ${isExpanded ? 'text-mainHeader' : 'text-categroyMenu'}`}
 							onMouseEnter={() =>
@@ -57,7 +57,7 @@ const MainCategory = ({
 								</div>
 							) : (
 								<div
-									className={`font-primary flex gap-3 items-center ${
+									className={`font-primary flex gap-3 items-center  ${
 										isExpanded ? 'text-mainHeader' : 'text-categroyMenu'
 									} hover:text-secondaryColor`}
 								>
@@ -70,7 +70,7 @@ const MainCategory = ({
 										/>
 									)}
 
-									<PrimaryText className='lg:text-sm xl:text-base font-light'>
+									<PrimaryText className='lg:text-sm xl:text-base font-light hover:text-mainHeader'>
 										{parent?.name}
 									</PrimaryText>
 								</div>
