@@ -1,12 +1,21 @@
-import React from 'react'
+'use client'
+import React, { useEffect } from 'react'
 import { Container, Flex } from '@/components/reusables'
 import { businessWithUsApi } from '@/app/api/fakeApi/businessWithUs'
+import Aos from 'aos'
 
 type Props = {}
 
 const BusinessWithUsBottom = (props: Props) => {
+  useEffect(() => {
+			Aos.init({
+				duration: 700,
+				once: true,
+			})
+			Aos.refresh() // ensures it re-checks DOM
+		}, [])
   return (
-    <section className='py-20 font-primaryFont'>
+    <section data-aos="fade-up" className='py-20 font-primaryFont'>
       <Container>
         <Flex className='flex-col-reverse lg:flex-row items-center justify-center gap-15 text-businessWithUsSubSize'>
 

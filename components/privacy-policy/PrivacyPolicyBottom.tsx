@@ -1,12 +1,22 @@
-import React from 'react'
+'use client'
+import React, { useEffect } from 'react'
 import { Container } from '@/components/reusables'
 import { privacyPolicies } from '@/app/api/fakeApi/privacyPolicy'
+import Aos from 'aos'
 
 type Props = {}
 
 const PrivacyPolicyBottom = (props: Props) => {
+
+  useEffect(() => {
+    Aos.init({
+      duration: 700,
+      once: true,
+    })
+    Aos.refresh() // ensures it re-checks DOM
+  }, [])
   return (
-    <section className='bg-[#fff] py-20  mt-15 lg:mt-0 font-primaryFont text-privacyPolicyMainColor'>
+    <section data-aos="fade-up" className='bg-[#fff] py-20  mt-15 lg:mt-0 font-primaryFont text-privacyPolicyMainColor'>
       <Container>
         <ul>
           <li>{privacyPolicies?.privacy_policy_section.point_4}</li>

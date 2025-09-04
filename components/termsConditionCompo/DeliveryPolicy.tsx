@@ -1,13 +1,22 @@
-import React from 'react'
-import { Container, Flex } from '@/components/reusables'
+'use client'
+import React, { useEffect } from 'react'
+import { Flex } from '@/components/reusables'
 import { termsAndConditions } from '@/app/api/fakeApi/termsCondition'
+import Aos from 'aos'
 
 type Props = {}
 
 const DeliveryPolicy = (props: Props) => {
+  useEffect(() => {
+    Aos.init({
+      duration: 700,
+      once: true,
+    })
+    Aos.refresh() // ensures it re-checks DOM
+  }, [])
   return (
     <section className='py-6 font-primaryFont text-termsConditionsSubColor'>
-      <Flex className=' flex-col md:flex-row items-center gap-10 justify-between'>
+      <Flex data-aos="fade-up" className=' flex-col md:flex-row items-center gap-10 justify-between'>
         <ul className='font-primary font-normal text-base px-10 md:px-20 py-8 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>
           <li>{termsAndConditions?.delivery_policy.title}</li>
           {

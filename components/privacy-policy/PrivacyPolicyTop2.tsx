@@ -1,12 +1,23 @@
-import React from 'react'
+'use client'
+import React, { useEffect } from 'react'
 import { Flex, PrivacyPolicyCard } from '@/components/reusables'
 import { privacyPolicies } from '@/app/api/fakeApi/privacyPolicy'
+import Aos from 'aos'
 
 type Props = {}
 
 const PrivacyPolicyTop2 = (props: Props) => {
+
+  useEffect(() => {
+			Aos.init({
+				duration: 700,
+				once: true,
+			})
+			Aos.refresh() // ensures it re-checks DOM
+		}, [])
+
   return (
-    <Flex className='flex-col-reverse lg:flex-row items-center font-primaryFont text-privacyPolicyMainColor'>
+    <Flex data-aos="fade-up" className='flex-col-reverse lg:flex-row items-center font-primaryFont text-privacyPolicyMainColor'>
       <PrivacyPolicyCard privacyPolicyContent={privacyPolicies.quoted_section} iconColor='text-[#0078d3]' className='shadow-[5px_5px_10px_#0078d366]' />
       <img src="/locals/privacy-policy2.webp" alt="images" className='md:h-[500px]'/>
     </Flex>

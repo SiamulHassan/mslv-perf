@@ -1,12 +1,21 @@
-import React from 'react'
+'use client'
+import React, { useEffect } from 'react'
 import { Container } from '@/components/reusables'
 import { termsAndConditions } from '@/app/api/fakeApi/termsCondition'
+import Aos from 'aos'
 
 type Props = {}
 
 const TermsConditionBottom = (props: Props) => {
+  useEffect(() => {
+			Aos.init({
+				duration: 700,
+				once: true,
+			})
+			Aos.refresh() // ensures it re-checks DOM
+		}, [])
   return (
-    <section className='py-10 font-primary font-primaryFont text-termsConditionsSubColor'>
+    <section data-aos="fade-up" className='py-10 font-primary font-primaryFont text-termsConditionsSubColor'>
       <Container>
 
         <ul>

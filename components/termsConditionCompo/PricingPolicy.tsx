@@ -1,15 +1,26 @@
-import React from 'react'
+'use client'
+import React, { useEffect } from 'react'
 import { Container, Flex } from '@/components/reusables'
 import { termsAndConditions } from '@/app/api/fakeApi/termsCondition'
+import Aos from 'aos'
 
 
 type Props = {}
 
 const PricingPolicy = (props: Props) => {
+
+  useEffect(() => {
+    Aos.init({
+      duration: 700,
+      once: true,
+    })
+    Aos.refresh() // ensures it re-checks DOM
+  }, [])
+
   return (
     <section className='bg-[#ffffff] py-6 font-primaryFont text-termsConditionsSubColor'>
       <Container>
-        <Flex className='flex-col-reverse md:flex-row items-center justify-between gap-10'>
+        <Flex data-aos="fade-up" className='flex-col-reverse md:flex-row items-center justify-between gap-10'>
           <div>
             <img loading='lazy' src="/locals/pricing-policy.webp" alt="terms and conditions" className='' />
           </div>

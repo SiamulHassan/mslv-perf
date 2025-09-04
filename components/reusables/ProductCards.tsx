@@ -71,7 +71,7 @@ const ProductCards = ({
 					</div>
 
 					{/* Product Info */}
-					<div className='px-4 pt-4 font-primary'>
+					<div className='px-4 pt-4 font-primary' title={title}>
 						<SecondaryHeading className='text-center line-clamp-2 h-[54px] font-medium'>
 							{title}
 						</SecondaryHeading>
