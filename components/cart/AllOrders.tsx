@@ -10,7 +10,7 @@ type Props = {};
 const AllWishList = (props: Props) => {
 	return (
 		<Flex className='flex-col lg:flex-row gap-y-10 justify-between w-full mt-6 '>
-			{/* Left Side - Wishlist Items */}
+			{/* Left Side: Wishlist Items */}
 			<Flex className='flex-col gap-6 w-full lg:w-[65%]'>
 				{/* Select All and Delete */}
 				<Flex className='items-center justify-between bg-[#fff] rounded-full py-2 mb-4 px-5 ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
