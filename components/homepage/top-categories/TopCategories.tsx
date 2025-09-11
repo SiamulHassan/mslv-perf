@@ -1,5 +1,4 @@
 'use client';
-import { topCategoriesData } from '@/app/api/fakeApi/topCategoryData';
 import TopCatCard from './TopCatCard';
 import Slider from 'react-slick';
 

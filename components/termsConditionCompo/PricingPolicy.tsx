@@ -1,13 +1,14 @@
 'use client'
 import React, { useEffect } from 'react'
 import { Container, Flex } from '@/components/reusables'
-import { termsAndConditions } from '@/app/api/fakeApi/termsCondition'
 import Aos from 'aos'
+import parse from 'html-react-parser'
 
+type Props = {
+  pricingPolicyData: any;
+}
 
-type Props = {}
-
-const PricingPolicy = (props: Props) => {
+const PricingPolicy = ({ pricingPolicyData }: Props) => {
 
   useEffect(() => {
     Aos.init({
@@ -26,10 +27,13 @@ const PricingPolicy = (props: Props) => {
           </div>
 
           <ul className='w-fit font-primary font-normal text-base p-10 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>
-            <li>{termsAndConditions?.pricing_policy.title}</li>
+            <li>Pricing Policy:</li>
             {
-              termsAndConditions?.pricing_policy.points.map((item) => (
-                <li key={item.number} className='flex gap-2 mt-4 ml-4'><span>{item.number}.</span> {item.text}</li>
+              pricingPolicyData?.map((item: any, i: number) => (
+                <li key={i} className='flex gap-2 mt-4 ml-4'>
+                  <span>{i + 1 + '.'}</span>
+                  {parse(item)}
+                </li>
               ))
             }
           </ul>

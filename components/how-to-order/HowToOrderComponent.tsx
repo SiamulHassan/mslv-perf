@@ -1,13 +1,15 @@
 import React from 'react'
 import { HowToOrderTop, HowToOrderBottom } from '@/components/how-to-order'
+import getAll from '@/lib/ssr/getAll'
 
-type Props = {}
+const HowToOrderComponent = async () => {
 
-const HowToOrderComponent = (props: Props) => {
+  const howToOrderData = await getAll({ path: 'how-to-order' });
+
   return (
     <>
-      <HowToOrderTop />
-      <HowToOrderBottom />
+      <HowToOrderTop howToOrderVideo={howToOrderData[0]?.iframeUrl}/>
+      <HowToOrderBottom howToOrderInfo={howToOrderData[0]?.content}/>
     </>
   )
 }

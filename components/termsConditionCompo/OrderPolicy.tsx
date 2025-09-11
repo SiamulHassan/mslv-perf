@@ -1,29 +1,32 @@
 'use client'
 import React, { useEffect } from 'react';
 import { Flex } from '@/components/reusables';
-import { termsAndConditions } from '@/app/api/fakeApi/termsCondition';
 import Aos from 'aos';
+import parse from 'html-react-parser';
 
-type Props = {};
+type Props = {
+	orderPolicyData: any
+};
 
-const OrderPolicy = (props: Props) => {
+const OrderPolicy = ({ orderPolicyData }: Props) => {
 
 	useEffect(() => {
-			Aos.init({
-				duration: 700,
-				once: true,
-			})
-			Aos.refresh() // ensures it re-checks DOM
-		}, [])
+		Aos.init({
+			duration: 700,
+			once: true,
+		})
+		Aos.refresh() // ensures it re-checks DOM
+	}, [])
 
 	return (
 		<section className='py-6 font-primaryFont text-termsConditionsSubColor'>
 			<Flex data-aos="fade-up" className='flex-col md:flex-row items-center gap-10 justify-between'>
 				<ul className='font-primary font-normal text-base px-10 md:px-20 py-8 bg-[#fff] rounded-4xl shadow-xl border border-[#ededed]'>
-					<li>{termsAndConditions?.order_policy.title}</li>
-					{termsAndConditions?.order_policy.points.map(item => (
-						<li key={item.number} className='flex gap-2 mt-4 ml-4'>
-							<span>{item.number}.</span> {item.text}
+					<li>Order Policy:</li>
+					{orderPolicyData?.map((item: any, i: number) => (
+						<li key={i} className='flex gap-2 mt-4 ml-4'>
+							<span>{i + 1 + '.'}</span>							
+							{parse(item)}
 						</li>
 					))}
 				</ul>

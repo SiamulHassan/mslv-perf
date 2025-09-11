@@ -1,13 +1,18 @@
 import React from 'react'
+import parse from 'html-react-parser'
 
-type Props = {}
+type Props = {
+  howToOrderInfo : any;
+}
 
-const HowToOrderBottom = (props: Props) => {
+const HowToOrderBottom = ({howToOrderInfo}: Props) => {
   return (
     <section className='pb-20'>
-      <p className='lg:w-[600px] m-auto'>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nemo, blanditiis? Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum quaerat totam omnis earum nobis quo facere! Velit est eaque quam, cum ducimus iure tempore dolor error ipsum dignissimos ab rem?</p>
+      <div className='lg:w-[600px] m-auto'>
+        {parse(howToOrderInfo)}
+      </div>
     </section>
   )
 }
 
-export default HowToOrderBottom
+export default HowToOrderBottom;
