@@ -1,10 +1,12 @@
 import React from 'react';
 import { Container, SecondaryHead } from '@/components/reusables';
 import { ContactUsBottom, ContactUsTop } from './index';
+import getAll from '@/lib/ssr/getAll';
 
-type Props = {};
+const ContactUsPage = async () => {
 
-const ContactUsPage = (props: Props) => {
+	const contactUsData = await getAll({ path: 'contact-contents' });
+
 	return (
 		<>
 			<section className='bg-[#ffffff] pb-18'>
@@ -19,7 +21,7 @@ const ContactUsPage = (props: Props) => {
 			</section>
 
 			<Container>
-				<ContactUsBottom />
+				<ContactUsBottom contactUsData={contactUsData.data[0]} />
 			</Container>
 		</>
 	);

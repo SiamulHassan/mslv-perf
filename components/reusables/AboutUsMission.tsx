@@ -1,6 +1,7 @@
 import React from 'react';
 import { Flex } from '@/components/reusables';
 import { ImQuotesLeft } from 'react-icons/im';
+import parse from 'html-react-parser';
 
 type Props = {
 	missionImg: string;
@@ -30,9 +31,9 @@ const AboutUsMission = ({
 					className='text-4xl'
 					style={{ color: `${missionColor}` }}
 				/>
-				<p className='font-primary font-normal text-aboutUsInfo text-lg mt-6'>
-					{missionInfo}
-				</p>
+				<div className='font-primary font-normal text-aboutUsInfo text-lg mt-6'>
+					{parse(missionInfo)}
+				</div>
 				<span
 					className={`absolute top-[50%] translate-y-[-50%] w-full h-[50px] opacity-70 ${bandStyle}`}
 					style={{ backgroundColor: `${missionColor}` }}

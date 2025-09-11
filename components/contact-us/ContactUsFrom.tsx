@@ -3,9 +3,7 @@ import React, { useEffect } from 'react'
 import { Flex, Forminput } from '@/components/reusables'
 import Aos from 'aos'
 
-type Props = {}
-
-const ContactUsFrom = (props: Props) => {
+const ContactUsFrom = () => {
 
   const [formData, setFormData] = React.useState({
     name: '',
