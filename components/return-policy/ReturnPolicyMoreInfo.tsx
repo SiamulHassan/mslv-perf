@@ -3,10 +3,13 @@ import React, { useEffect } from 'react'
 import { Container, Flex, ReturnPolicyBottomCards } from '@/components/reusables'
 import { returnPolicyDetails } from '@/app/api/fakeApi/returnPolicy'
 import Aos from 'aos'
+import parse from 'html-react-parser'
 
-type Props = {}
+type Props = {
+  refundPolicyMoreInfo: any
+}
 
-const ReturnPolicyMoreInfo = (props: Props) => {
+const ReturnPolicyMoreInfo = ({ refundPolicyMoreInfo }: Props) => {
   useEffect(() => {
     Aos.init({
       duration: 700,
@@ -14,18 +17,20 @@ const ReturnPolicyMoreInfo = (props: Props) => {
     })
     Aos.refresh() // ensures it re-checks DOM
   }, [])
+
+  console.log('refundPolicyMoreInfo', refundPolicyMoreInfo)
   return (
     <section data-aos="fade-up" className='py-20'>
       <Container className="gap-20">
         {/* Top Cards Row */}
-        <Flex className="gap-20">
+        <Flex className="gap-20 justify-between">
           <ReturnPolicyBottomCards
-            returnPolicyTitle={returnPolicyDetails.refundPolicy.title}
-            returnPolicyDetails={returnPolicyDetails.refundPolicy.items}
+            returnPolicyTitle={"Refund Policy:"}
+            returnPolicyDetails={refundPolicyMoreInfo?.refundPolicy}
           />
           <ReturnPolicyBottomCards
-            returnPolicyTitle={returnPolicyDetails.exchangePolicy.title}
-            returnPolicyDetails={returnPolicyDetails.exchangePolicy.items}
+            returnPolicyTitle={"How to Exchange:"}
+            returnPolicyDetails={refundPolicyMoreInfo?.howToExchange}
           />
         </Flex>
 
@@ -35,13 +40,13 @@ const ReturnPolicyMoreInfo = (props: Props) => {
             {/* Notes Section */}
             <div>
               <h2 className="text-xl font-bold">
-                {returnPolicyDetails.notes.title}
+                Note:
               </h2>
               <ul className='ml-14'>
                 {
-                  returnPolicyDetails?.notes.items.map((item, index) => (
+                  refundPolicyMoreInfo.note?.map((item: any, index: number) => (
                     <li key={index} className="list-disc">
-                      {item.text}
+                      {parse(item)}
                     </li>
                   ))
                 }
@@ -51,13 +56,13 @@ const ReturnPolicyMoreInfo = (props: Props) => {
             {/* Not Eligible Section */}
             <div className='mt-14'>
               <h2 className="text-xl font-bold">
-                {returnPolicyDetails.notEligible.title}
+                Not Eligible for Return/Refund:
               </h2>
               <ul className='ml-14'>
                 {
-                  returnPolicyDetails.notEligible.items.map((item, index) => (
+                  refundPolicyMoreInfo.notEligible?.map((item: any, index: number) => (
                     <li key={index} className="list-disc">
-                      {item.text}
+                      {parse(item)}
                     </li>
                   ))
                 }

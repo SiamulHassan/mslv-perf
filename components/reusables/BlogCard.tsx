@@ -19,7 +19,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ image, title, date }) => {
 					{title}
 				</h3>
 				<p className='text-sm text-blogSecond'>{date}</p>
-				<button className='mt-2 inline-block border border-gray-300 rounded-full px-4 py-1 text-sm text-gray-700 hover:bg-gray-100 transition-all'>
+				<button className='mt-2 px-4 py-1 text-sm opacity-50 hover:opacity-100 font-medium border rounded-full hover:bg-black hover:text-white transition-colors duration-300 cursor-pointer'>
 					Read more
 				</button>
 			</div>

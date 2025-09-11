@@ -1,13 +1,14 @@
 'use client'
 import React, { useEffect } from 'react';
 import { Flex, AboutCart, Container } from '@/components/reusables';
-import { aboutUsCartData } from '@/app/api/fakeApi/aboutUsData';
 import Aos from 'aos'
 import 'aos/dist/aos.css';
 
-type Props = {};
+type Props = {
+	aboutUsCartData: Array<{ id: number; cartIcon: string; iconColor: string; cartInfo: string }>
+}
 
-const AboutUsCartSec = (props: Props) => {
+const AboutUsCartSec = ({aboutUsCartData} : Props) => {
 
 		useEffect(() => {
 			Aos.init({

@@ -1,9 +1,9 @@
 import React from 'react'
-import { Flex } from '@/components/reusables'
+import parse from 'html-react-parser'
 
 type Props = {
   returnPolicyTitle: string
-  returnPolicyDetails: Array<{ text: string }>
+  returnPolicyDetails: Array<any>
 }
 
 const ReturnPolicyBottomCards = ({ returnPolicyTitle, returnPolicyDetails }: Props) => {
@@ -14,9 +14,9 @@ const ReturnPolicyBottomCards = ({ returnPolicyTitle, returnPolicyDetails }: Pro
       </h2>
       <ul>
         {
-          returnPolicyDetails.map((item, index) => (
-            <li key={index} className="list-disc ml-10">
-              {item.text}
+          returnPolicyDetails?.map((item: any, i: number) => (
+            <li key={i} className="list-disc ml-10">
+              {parse(item)}
             </li>
           ))
         }

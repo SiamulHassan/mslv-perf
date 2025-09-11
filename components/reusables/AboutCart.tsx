@@ -1,10 +1,11 @@
 import React from 'react';
 import { Flex } from '@/components/reusables';
+import parse from 'html-react-parser'
 
 type Props = {
-	cartIcon: string;
-	cartIconBg: string;
-	cartDescription: string;
+  cartIcon: string;
+  cartIconBg: string;
+  cartDescription: string;
 };
 
 const AboutCart = ({ cartIcon, cartIconBg, cartDescription }: Props) => {
@@ -16,7 +17,9 @@ const AboutCart = ({ cartIcon, cartIconBg, cartDescription }: Props) => {
       <div className='rounded-full' style={{ backgroundColor: cartIconBg }}>
         <img src={cartIcon} alt="#" className='w-[50px] h-[50px] rounded-full opacity-50' />
       </div>
-      <p className='text-aboutUsInfo'>{cartDescription}</p>
+      <div className='text-aboutUsInfo'>
+        {parse(cartDescription)}
+      </div>
     </Flex>
   )
 }

@@ -4,11 +4,13 @@ import { Container, Flex } from '@/components/reusables'
 import { aboutUsHeadData } from '@/app/api/fakeApi/aboutUsData'
 import Aos from 'aos'
 import 'aos/dist/aos.css';
+import parse from 'html-react-parser'
 
-type Props = {}
+type Props = {
+  aboutUsInfo: any;
+}
 
-
-const AboutUsTopSec = (props: Props) => {
+const AboutUsTopSec = ({aboutUsInfo}: Props) => {
   useEffect(() => {
     Aos.init({
       duration: 700,
@@ -22,8 +24,13 @@ const AboutUsTopSec = (props: Props) => {
       <Container>
         <Flex data-aos="fade-down" className='flex-col lg:flex-row justify-between items-center gap-5'>
           <Flex className='flex-col items-start lg:w-[600px]'>
-            <h1 className='text-4xl font-bold text-aboutUsHead'>{aboutUsHeadData.head}</h1>
-            <p className='mt-8 text-aboutUsInfo whitespace-pre-line '>{aboutUsHeadData.info}</p>
+            <h1 className='text-4xl font-bold text-aboutUsHead'>About Us</h1>
+              <div className='mt-8 text-aboutUsInfo whitespace-pre-line '>
+                {
+                  parse(aboutUsInfo)
+                }
+              </div>
+
           </Flex>
           <div>
             <img data-aos="fade-up" src='/locals/about-us1.webp' alt='About Us' className='w-[600px]' />

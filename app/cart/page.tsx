@@ -3,9 +3,9 @@ import CartComponent from '@/components/cart'
 import Layout from '@/components/layout/Layout'
 import React from 'react'
 
-type Props = {}
 
-const page = (props: Props) => {
+
+const page = () => {
   return (
     <Layout>
       <Container>
