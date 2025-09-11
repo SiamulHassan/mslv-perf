@@ -1,13 +1,17 @@
-import React from 'react'
+import React from 'react';
 
-type Props = {}
+type Props = {};
 
 const HowToOrderBottom = (props: Props) => {
-  return (
-    <section className='pb-20'>
-      <p className='lg:w-[600px] m-auto'>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nemo, blanditiis? Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum quaerat totam omnis earum nobis quo facere! Velit est eaque quam, cum ducimus iure tempore dolor error ipsum dignissimos ab rem?</p>
-    </section>
-  )
-}
+	return (
+		<section className='pb-20'>
+			<p className='lg:w-[600px] m-auto'>
+				Above video shows details about how to order our porduct. Follow the
+				steps to create a successfull order. If you have queries the visit the
+				Fqq page or contact us.
+			</p>
+		</section>
+	);
+};
 
-export default HowToOrderBottom
+export default HowToOrderBottom;
