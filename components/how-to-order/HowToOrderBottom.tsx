@@ -15,4 +15,4 @@ const HowToOrderBottom = ({howToOrderInfo}: Props) => {
   )
 }
 
-export default HowToOrderBottom
+export default HowToOrderBottom;
