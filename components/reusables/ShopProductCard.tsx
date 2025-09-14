@@ -9,28 +9,28 @@ import Link from 'next/link';
 import { Modal, ProductModal, SecondaryHeading, SecondaryText } from './index';
 
 type ProductCardProps = {
-	title: string;
+	name: string;
 	image: string;
 	discount?: number;
-	rating: number;
-	price: number;
-	oldPrice?: number;
+	rating?: any;
+	regularPrice: number;
+	sellPrice: number;
 	gridColDesign?: string;
 	gridColExtraDesign?: string;
-	gridColBtnDesign?: string;
+	gridColBtnDesign?: any;
 };
 
 const ShopProductCard = ({
-	title,
+	name,
 	image,
 	discount,
 	rating,
-	price,
-	oldPrice,
+	regularPrice,
+	sellPrice,
 	gridColDesign,
 	gridColExtraDesign,
 	gridColBtnDesign,
-}: any) => {
+}: ProductCardProps) => {
 
 	const [isOpen, setIsOpen] = useState(false);
 
@@ -59,7 +59,7 @@ const ShopProductCard = ({
 						</Flex>
 						<img
 							src={image}
-							alt={title}
+							alt={name}
 							className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 						/>
 					</div>
@@ -68,7 +68,7 @@ const ShopProductCard = ({
 					<div className='font-primaryFont '>
 						<div className='p-4'>
 							<SecondaryHeading className={`${gridColExtraDesign} line-clamp-2 h-[54px] font-medium`}>
-								{title}
+								{name}
 							</SecondaryHeading>
 
 							{/* Rating */}
@@ -78,22 +78,22 @@ const ShopProductCard = ({
 										key={i}
 										size={16}
 										className={
-											i < Math.floor(rating) ? 'fill-yellow-500' : 'text-gray-300'
+											i < Math.floor(3.5) ? 'fill-yellow-500' : 'text-gray-300'
 										}
 									/>
 								))}
-								<span className='text-textGray ml-2'>({rating.toFixed(1)})</span>
+								<span className='text-textGray ml-2'>({3.5?.toFixed(1)})</span>
 							</Flex>
 
 							{/* Price */}
 							<Flex className={`${gridColExtraDesign} items-center gap-2`}>
-								{oldPrice && (
+								{sellPrice && (
 									<SecondaryText className='font-medium line-through text-textGray'>
-										৳ {oldPrice.toFixed(2)}
+										৳ {sellPrice.toFixed(2)}
 									</SecondaryText>
 								)}
 								<SecondaryHeading className='text-primaryText font-semibold'>
-									৳ {price.toFixed(2)}
+									৳ {regularPrice?.toFixed(2)}
 								</SecondaryHeading>
 							</Flex>
 						</div>
