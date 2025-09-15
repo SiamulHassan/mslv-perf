@@ -33,12 +33,12 @@ const page = () => {
 								{data?.map(item => (
 									<ShopProductCard
 										key={item.id}
-										title={item.title}
+										name={item.title}
 										image={item.image}
 										discount={item.discount}
 										rating={item.rating}
-										price={item.price}
-										oldPrice={item.oldPrice}
+										regularPrice={item.price}
+										sellPrice={item.oldPrice}
 										gridColDesign={'flex-col'}
 										gridColExtraDesign={'justify-center text-center'}
 									/>

@@ -1,24 +1,30 @@
-'use client';
 import React from 'react';
 import { Flex, Forminput } from '@/components/reusables';
 
-type Props = {};
-
-const BillingDetails = (props: Props) => {
-	const [formData, setFormData] = React.useState({
-		fullName: '',
-		mobile: '',
-		email: '',
-		district: '',
-		thana: '',
-		area: '',
-		address: '',
-		notes: '',
-	});
-
-	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		setFormData({ ...formData, [e.target.name]: e.target.value });
+type BillingDetailsProps = {
+	setFormData?: (data: {
+		fullName: string;
+		mobile: string;
+		email: string;
+		district: string;
+		thana: string;
+		area: string;
+		address: string;
+		notes: string;
+	}) => void;
+	formData: {
+		fullName: string;
+		mobile: string;
+		email: string;
+		district: string;
+		thana: string;
+		area: string;
+		address: string;
+		notes: string;
 	};
+};
+
+const BillingDetails = ({ setFormData, formData }: BillingDetailsProps) => {
 
 	return (
 		<section className='w-full lg:w-fit'>
@@ -30,7 +36,7 @@ const BillingDetails = (props: Props) => {
 						type='text'
 						name='fullName'
 						value={formData.fullName}
-						onChange={handleChange}
+						onChange={e => setFormData?.({ ...formData, fullName: e.target.value })}
 						required
 						placeholder='Enter Your Full Name'
 					/>
@@ -40,7 +46,7 @@ const BillingDetails = (props: Props) => {
 						type='text'
 						name='mobile'
 						value={formData.mobile}
-						onChange={handleChange}
+						onChange={e => setFormData?.({ ...formData, mobile: e.target.value })}
 						required
 						placeholder='01 222 333 444'
 					/>
@@ -52,7 +58,7 @@ const BillingDetails = (props: Props) => {
 					type='email'
 					name='email'
 					value={formData.email}
-					onChange={handleChange}
+					onChange={e => setFormData?.({ ...formData, email: e.target.value })}
 					placeholder='yourmail@gmail.com'
 				/>
 
@@ -63,7 +69,7 @@ const BillingDetails = (props: Props) => {
 						type='text'
 						name='district'
 						value={formData.district}
-						onChange={handleChange}
+						onChange={e => setFormData?.({ ...formData, district: e.target.value })}
 						required
 						placeholder='Select Your District'
 					/>
@@ -73,7 +79,7 @@ const BillingDetails = (props: Props) => {
 						type='text'
 						name='thana'
 						value={formData.thana}
-						onChange={handleChange}
+						onChange={e => setFormData?.({ ...formData, thana: e.target.value })}
 						required
 						placeholder='Select Your Thana'
 					/>
@@ -85,7 +91,7 @@ const BillingDetails = (props: Props) => {
 					type='text'
 					name='area'
 					value={formData.area}
-					onChange={handleChange}
+					onChange={e => setFormData?.({ ...formData, area: e.target.value })}
 					required
 					placeholder='Enter Your Place Name'
 				/>
@@ -96,6 +102,8 @@ const BillingDetails = (props: Props) => {
 					</label>
 					<textarea
 						id='address'
+						value={formData.address}
+						onChange={e => setFormData?.({ ...formData, address: e.target.value })}
 						placeholder='Enter your full address or sector/block/road/house no'
 						className='w-full h-[130px] px-4 py-2 border font-primary font-normal text-lg text-[#000] outline-none border-gray-300 rounded-2xl placeholder-gray-300'
 					/>
@@ -110,6 +118,8 @@ const BillingDetails = (props: Props) => {
 					</label>
 					<textarea
 						id='additionalNotes'
+						value={formData.notes}
+						onChange={e => setFormData?.({ ...formData, notes: e.target.value })}
 						className='w-full h-[100px] px-4 py-2 border font-primary font-normal text-lg text-[#000] outline-none border-gray-300 rounded-2xl placeholder-gray-300'
 					/>
 				</div>

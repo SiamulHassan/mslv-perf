@@ -16,20 +16,22 @@ import {
 import { ProductCartInfos, ProductCartTop } from '../single-product';
 
 type ProductCardProps = {
-	title: string;
-	image: string;
+	name: string;
+	id: string;
+	images: string;
 	discount?: number;
 	rating: number;
-	price: number;
-	oldPrice?: number;
+	regularPrice: number;
+	sellPrice?: number;
 };
 const ProductCards = ({
-	title,
-	image,
+	id,
+	name,
+	images,
 	discount,
 	rating,
-	price,
-	oldPrice,
+	regularPrice,
+	sellPrice,
 }: ProductCardProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
@@ -38,6 +40,7 @@ const ProductCards = ({
 		e.stopPropagation(); // Stop event bubbling
 		setIsOpen(!isOpen);
 	};
+	
 
 	return (
 		<>
@@ -64,16 +67,16 @@ const ProductCards = ({
 							</button>
 						</Flex>
 						<img
-							src={image}
-							alt={title}
+							src={images}
+							alt={name}
 							className='w-full h-[300px] bg-gray-200 object-cover'
 						/>
 					</div>
 
 					{/* Product Info */}
-					<div className='px-4 pt-4 font-primary' title={title}>
+					<div className='px-4 pt-4 font-primary' title={name}>
 						<SecondaryHeading className='text-center line-clamp-2 h-[54px] font-medium'>
-							{title}
+							{name}
 						</SecondaryHeading>
 
 						{/* Rating */}
@@ -85,18 +88,18 @@ const ProductCards = ({
 									className={i < Math.floor(rating) ? 'fill-yellow-500' : 'text-textGray'}
 								/>
 							))}
-							<span className='text-textGray ml-2'>({rating.toFixed(1)})</span>
+							<span className='text-textGray ml-2'>({rating?.toFixed(1)})</span>
 						</Flex>
 
 						{/* Price */}
 						<Flex className='justify-center items-center gap-2 mb-4'>
-							{oldPrice && (
+							{regularPrice && (
 								<SecondaryText className='font-semibold line-through text-textGray'>
-									৳ {oldPrice.toFixed(2)}
+									৳ {regularPrice?.toFixed(2)}
 								</SecondaryText>
 							)}
 							<SecondaryHeading className='text-primaryText font-bold'>
-								৳ {price.toFixed(2)}
+								৳ {sellPrice?.toFixed(2)}
 							</SecondaryHeading>
 						</Flex>
 
@@ -120,7 +123,15 @@ const ProductCards = ({
 			{/* Render Modal Outside Link */}
 			{isOpen && (
 				<Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-					<ProductModal />
+					<ProductModal
+						id={id}
+						name={name}
+						image={images}
+						discount={discount}
+						regularPrice={regularPrice}
+						sellPrice={sellPrice}
+						rating={rating}
+					/>
 				</Modal>
 			)}
 		</>

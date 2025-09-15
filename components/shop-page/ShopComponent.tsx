@@ -2,10 +2,8 @@
 import { Flex, ShopProductCard } from '@/components';
 import React from 'react';
 import { FilterMobile, ShopPageSidebar } from '@/components/shop-page';
-const data = [...cartData['New Arrivals'], ...cartData['Upcoming Stock']];
 import { RiLayoutGrid2Fill } from 'react-icons/ri';
 import { FaThList } from 'react-icons/fa';
-import cartData from '@/app/api/fakeApi/cartData';
 
 type Props = {
 	allProductsData?: any;
@@ -77,41 +75,31 @@ const ShopComponent = ({ allProductsData }: Props) => {
 					</Flex>
 				</Flex>
 
-				<div className='product-card mb-section'>
-					<div
-						className={
-							viewMode === 'grid'
-								? 'grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10'
-								: 'flex flex-col gap-6'
-						}
-					>
-						{allProductsData?.map((item: any) => (
-							<ShopProductCard
-								key={item.id}
-								name={item.name}
-								image={item.images[0]}
-								discount={item.discount}
-								rating={item.rating}
-								regularPrice={item.regularPrice}
-								sellPrice={item.sellPrice}
-								gridColDesign={
-									viewMode === 'grid'
-										? 'flex-col'
-										: 'flex-col sm:flex-row gap-4 lg:gap-10'
-								}
-								gridColExtraDesign={
-									viewMode === 'grid'
-										? 'justify-center text-center'
-										: 'text-center sm:text-start justify-start'
-								}
-								gridColBtnDesign={viewMode !== 'grid' && 'sm:w-fit'}
-							/>
-						))}
-					</div>
-				</div>
-			</div>
-		</div>
-	);
-};
+        <div className='product-card mb-section'>
+          <div className={viewMode === 'grid'
+            ? 'grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10'
+            : 'flex flex-col gap-6'}>
+
+            {allProductsData?.map((item: any) => (
+              <ShopProductCard
+                key={item.id}
+                id={item.id}
+                name={item.name}
+                image={item.images}
+                discount={item.discount}
+                rating={item.rating}
+                regularPrice={item.regularPrice}
+                sellPrice={item.sellPrice}
+                gridColDesign={viewMode === 'grid' ? 'flex-col' : 'flex-col sm:flex-row gap-4 lg:gap-10'}
+                gridColExtraDesign={viewMode === 'grid' ? 'justify-center text-center' : 'text-center sm:text-start justify-start'}
+                gridColBtnDesign={viewMode !== 'grid' && 'sm:w-fit'}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default ShopComponent;

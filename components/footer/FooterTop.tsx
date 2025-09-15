@@ -2,9 +2,8 @@ import { FaShippingFast } from 'react-icons/fa';
 import React from 'react';
 import { HandCoins } from 'lucide-react';
 import { MdOutlineSupportAgent } from 'react-icons/md';
-type Props = {};
 
-const FooterTop = (props: Props) => {
+const FooterTop = () => {
 	return (
 		<div className='flex flex-col lg:items-center lg:flex-row lg:justify-between gap-6 py-6 text-center md:text-left'>
 			<ul className='flex items-center gap-4'>

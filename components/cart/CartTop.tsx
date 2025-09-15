@@ -2,7 +2,6 @@ import React from 'react';
 import { Flex, SecondaryHead } from '@/components/reusables';
 import Link from 'next/link';
 
-type Props = {};
 const shoppingCart = [
 	{
 		id: 1,
@@ -23,7 +22,7 @@ const shoppingCart = [
 	},
 ];
 
-const CartTop = (props: Props) => {
+const CartTop = () => {
 	return (
 		<section className='py-10 text-cartMainColor'>
 			<SecondaryHead border={false} secondaryHead='Your Shopping Cart' />

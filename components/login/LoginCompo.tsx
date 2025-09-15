@@ -3,9 +3,7 @@ import React, { useState } from 'react';
 import { Forminput, Flex } from '@/components/reusables';
 import Link from 'next/link';
 
-type Props = {}
-
-const LoginCompo = (props: Props) => {
+const LoginCompo = () => {
 
   // ======== Form hook
   const [formData, setFormData] = useState({

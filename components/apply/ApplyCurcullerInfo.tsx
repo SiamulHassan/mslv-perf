@@ -3,9 +3,7 @@ import React from 'react'
 import { Flex } from '@/components/reusables'
 import { ApplyRequirements } from '@/components/apply'
 
-type Props = {}
-
-const ApplyCurcullerInfo = (props: Props) => {
+const ApplyCurcullerInfo = () => {
   return (
     <section className='p-10 rounded-2xl shadow-2xl bg-[#fff] font-primaryFont lg:w-[600px] xl:w-[1000px]'>
       <h1 className='text-3xl font-semibold text-applyMain'>Asst.Manager? Deputy Manager</h1>

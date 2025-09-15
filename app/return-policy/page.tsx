@@ -2,9 +2,7 @@ import ReturnPolicy from '@/components/return-policy'
 import React from 'react'
 import Layout from '@/components/layout/Layout'
 
-type Props = {}
-
-const page = (props: Props) => {
+const page = () => {
   return (
     <Layout>
       <ReturnPolicy />

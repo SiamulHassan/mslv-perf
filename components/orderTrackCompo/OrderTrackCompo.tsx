@@ -1,9 +1,7 @@
 import React from 'react';
 import { OrderTrackBottom, OrderTrackTop } from '@/components/orderTrackCompo';
 
-type Props = {}
-
-const OrderTrackCompo = (props: Props) => {
+const OrderTrackCompo = () => {
   return (
     <>
       <OrderTrackTop />

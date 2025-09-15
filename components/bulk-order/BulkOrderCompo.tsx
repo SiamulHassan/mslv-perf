@@ -2,9 +2,7 @@ import React from 'react';
 import { BulkOrderForm } from '@/components/bulk-order';
 import { Container, SecondaryHead } from '@/components/reusables';
 
-type Props = {};
-
-const BulkOrderCompo = (props: Props) => {
+const BulkOrderCompo = () => {
 	return (
 		<section className='py-20 font-primaryFont'>
 			<Container>

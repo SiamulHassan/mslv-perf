@@ -9,18 +9,20 @@ import Link from 'next/link';
 import { Modal, ProductModal, SecondaryHeading, SecondaryText } from './index';
 
 type ProductCardProps = {
+	id?: string;
 	name: string;
-	image: string;
+	image: any;
 	discount?: number;
 	rating?: any;
-	regularPrice: number;
-	sellPrice: number;
+	regularPrice?: number;
+	sellPrice?: number;
 	gridColDesign?: string;
 	gridColExtraDesign?: string;
 	gridColBtnDesign?: any;
 };
 
 const ShopProductCard = ({
+	id,
 	name,
 	image,
 	discount,
@@ -42,7 +44,7 @@ const ShopProductCard = ({
 
 	return (
 		<>
-			<Link href={`/products/ksi23230hg`}>
+			<Link href={`/products/${id}`}>
 				<Flex className={`${gridColDesign} bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200`}>
 					{/* Image & Discount */}
 					<div className='relative'>
@@ -58,7 +60,7 @@ const ShopProductCard = ({
 							</button>
 						</Flex>
 						<img
-							src={image}
+							src={image[0]}
 							alt={name}
 							className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 						/>
@@ -114,7 +116,7 @@ const ShopProductCard = ({
 			{/* Render Modal Outside Link */}
 			{isOpen && (
 				<Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-					<ProductModal />
+					<ProductModal id={id} name={name} image={image} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} />
 				</Modal>
 			)}
 		</>

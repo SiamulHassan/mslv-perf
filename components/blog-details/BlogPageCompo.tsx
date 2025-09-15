@@ -5,10 +5,7 @@ import { Flex, Container, SocialLinks } from '@/components/reusables';
 import BlogPageImage from './BlogPageImage'
 import { blogDetailsData, socialLinks } from '@/app/api/fakeApi/blogDetails';
 
-type Props = {}
-
-
-const BlogPageCompo = (props: Props) => {
+const BlogPageCompo = () => {
   return (
       <Container className='p-5 font-primaryFont font-normal text-blogDetailsMainColor lg:w-[900px] m-auto'>
         <BlogPageHeader />

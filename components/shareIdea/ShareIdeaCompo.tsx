@@ -2,9 +2,7 @@ import React from 'react';
 import { Container, SecondaryHead } from '@/components/reusables';
 import ShareIdeaForm from '@/components/shareIdea/ShareIdeaFrom';
 
-type Props = {};
-
-const ShareIdeaCompo = (props: Props) => {
+const ShareIdeaCompo = () => {
 	return (
 		<section className='py-20'>
 			<Container>

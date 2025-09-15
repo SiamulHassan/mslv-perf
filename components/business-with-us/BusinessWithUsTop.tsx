@@ -3,10 +3,9 @@ import React, { useEffect } from 'react'
 import { Container, Flex } from '@/components/reusables'
 import { businessWithUsApi } from '@/app/api/fakeApi/businessWithUs'
 import Aos from 'aos'
+import Image from 'next/image'
 
-type Props = {}
-
-const BusinessWithUsTop = (props: Props) => {
+const BusinessWithUsTop = () => {
   useEffect(() => {
     Aos.init({
       duration: 700,
@@ -18,7 +17,7 @@ const BusinessWithUsTop = (props: Props) => {
     <Container data-aos="fade-up" className='py-20 font-primaryFont'>
       <Flex className='flex-col-reverse lg:flex-row items-center justify-center gap-15'>
         <div>
-          <img loading='lazy' src="/locals/business-with-us-1.webp" alt="images" className='lg:h-[600px]' />
+          <Image loading='lazy' src="/locals/business-with-us-1.webp" alt="images" className='lg:h-[600px]' />
         </div>
 
         <ul className='lg:w-[600px] p-10 bg-[#fff] rounded-2xl shadow-2xl'>

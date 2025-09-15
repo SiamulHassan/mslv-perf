@@ -8,9 +8,8 @@ import { Flex } from '@/components/reusables';
 import { AiOutlineInstagram } from 'react-icons/ai';
 import { FaLinkedin, FaTiktok, FaYoutube } from 'react-icons/fa';
 import { RiFacebookCircleFill } from 'react-icons/ri';
-type Props = {};
 
-const FooterBottom = (props: Props) => {
+const FooterBottom = () => {
 	const socialSection = footerSections.find(
 		section => section.title === 'SOCIAL LINKS'
 	);

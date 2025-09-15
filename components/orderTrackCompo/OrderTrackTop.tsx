@@ -4,9 +4,7 @@ import React from 'react';
 import { RiArrowLeftSLine } from "react-icons/ri";
 import { Forminput } from '@/components/reusables';
 
-type Props = {}
-
-const OrderTrackTop = (props: Props) => {
+const OrderTrackTop = () => {
   return (
     <section className='pt-10 lg:w-[850px] m-auto font-primaryFont'>
       <Link href="#" className='font-semibold text-3xl flex items-center gap-0 text-orderTrackMainColor'>

@@ -9,10 +9,21 @@ import {
 	ProductInfo,
 	SizeSelection,
 } from './index';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '@/store/slices/CartSlice';
 
-type Props = {};
+type Props = {
+	id?: string;
+	name: string;
+	discount?: number;
+	regularPrice?: number;
+	sellPrice?: number;
+	rating?: number;
+	image: any;
+}
 
-const ProductDetails = (props: Props) => {
+const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, image }: Props) => {
+	const dispatch = useDispatch();
 	const [selectedSize, setSelectedSize] = useState<string>('M');
 	const [selectedColor, setSelectedColor] = useState<string>('black');
 	const [quantity, setQuantity] = useState<number>(2);
@@ -22,6 +33,22 @@ const ProductDetails = (props: Props) => {
 		if (newQuantity >= 1) {
 			setQuantity(newQuantity);
 		}
+	};
+
+	const handleAddToCart = (e: any) => {
+		e.preventDefault();
+
+		dispatch(
+			addToCart({
+				id: id ?? "",
+				name,
+				size: selectedSize,
+				color: selectedColor,
+				quantity,
+				price: sellPrice ?? regularPrice ?? 0,
+				img: image
+			})
+		);
 	};
 
 	const handleSizeSelect = (size: string): void => {
@@ -35,9 +62,8 @@ const ProductDetails = (props: Props) => {
 		return Array.from({ length: 5 }, (_, index) => (
 			<svg
 				key={index}
-				className={`w-4 h-4 ${
-					index < rating ? 'text-orange-600' : 'text-gray-400'
-				}`}
+				className={`w-4 h-4 ${index < rating ? 'text-orange-600' : 'text-gray-400'
+					}`}
 				fill='currentColor'
 				viewBox='0 0 20 20'
 			>
@@ -48,10 +74,10 @@ const ProductDetails = (props: Props) => {
 
 	return (
 		<section className='font-primary w-full'>
-			<h1 className='text-2xl'>Organic Ringspun Combed Compact Cotton</h1>
+			<h1 className='text-2xl'>{name}</h1>
 
 			{/* Price and Rating Section */}
-			<PriceRating renderStars={renderStars} />
+			<PriceRating renderStars={renderStars} regularPrice={regularPrice} sellPrice={sellPrice} discount={discount} rating={rating} />
 
 			{/* Size Selection */}
 			<SizeSelection
@@ -70,6 +96,7 @@ const ProductDetails = (props: Props) => {
 			{/* Quantity and Action Buttons */}
 			<Buttons
 				handleQuantityChange={handleQuantityChange}
+				handleAddToCart={handleAddToCart}
 				quantity={quantity}
 			/>
 

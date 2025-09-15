@@ -1,7 +1,6 @@
 'use client';
 import React from 'react';
 import { ColorSidebar } from '../color-sidebar';
-import { brandsData, colorsData, sizesData } from '@/app/api/fakeApi/menuData';
 
 const ShopPageSidebar = () => {
 	return (

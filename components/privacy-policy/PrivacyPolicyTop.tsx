@@ -4,9 +4,7 @@ import React, { useEffect } from 'react'
 import { Flex } from '@/components/reusables'
 import Aos from 'aos'
 
-type Props = {}
-
-const PrivacyPolicyTop = (props: Props) => {
+const PrivacyPolicyTop = () => {
 
     useEffect(() => {
       Aos.init({
