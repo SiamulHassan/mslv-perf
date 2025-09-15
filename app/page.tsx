@@ -9,12 +9,14 @@ import Layout from '@/components/layout/Layout';
 import cartData from '@/app/api/fakeApi/cartData';
 import { CgNotes } from 'react-icons/cg';
 import TopCategories from '@/components/homepage/top-categories/TopCategories';
+import getAll from '@/lib/ssr/getAll';
 
-export default function Home() {
+export default async function Home() {
+	const categoryData = await getAll({ path: 'categories' });
 	return (
 		<>
 			<Layout>
-				<BannerMenu />
+				<BannerMenu categoryData={categoryData?.doc} />
 				<Container>
 					<TopCategories />
 				</Container>
