@@ -1,7 +1,6 @@
 import React from 'react'
 import { TermsConditionHead, OrderPolicy, PricingPolicy, DeliveryPolicy, ShippingPolicy, TermsConditionBottom } from '@/components/termsConditionCompo'
 import getAll from '@/lib/ssr/getAll'
-import { desc } from 'framer-motion/m'
 
 const TermsConditionCompo = async () => {
 

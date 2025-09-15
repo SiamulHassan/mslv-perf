@@ -1,45 +1,45 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import { Flex, Forminput } from '@/components/reusables';
-import { checkoutData } from '@/app/api/fakeApi/productCartDetails';
 import { OrderSingleCart } from './index';
+import { useSelector } from 'react-redux';
 
-const YourOrder = () => {
+type YourOrderProps = {
+	setcouponData?: (data: { coupon: string; }) => void;
+	cuponData: { coupon: string; };
+	setIsAgreed?: (value: boolean) => void;
+	isAgreed?: boolean;
+	setSelectedMethod?: (method: string) => void;
+	selectedMethod?: string;
+	handleConfirm?: () => void;
+}
 
-	const [selectedMethod, setSelectedMethod] = React.useState('');
-	const [isAgreed, setIsAgreed] = React.useState(true);
+const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) => {
 
-	const [formData, setFormData] = React.useState({
-		coupon: '',
-	});
-
-	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		setFormData({ ...formData, [e.target.name]: e.target.value });
-	};
+	const allCartData = useSelector((state: any) => state.cart);
+	const [selectedMethod, setSelectedMethod] = useState('');
+	const [isAgreed, setIsAgreed] = useState(true);
 
 	return (
 		<section >
 			<h4 className='font-normal text-2xl text-[#000000e3]'>Your Order</h4>
 			<form className='w-full mt-2 bg-white rounded-4xl shadow-xl p-8 ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
-				{checkoutData.map(items => (
+				{allCartData.items?.map((items: any) => (
 					<OrderSingleCart
 						key={items.id}
 						id={items?.id.toString()}
-						title={items?.title}
-						image={items?.image}
+						name={items?.name}
+						img={items?.img}
 						size={items?.size}
 						color={items?.color}
 						price={items?.price}
-						quantity={1}
-						onIncrease={id => { }}
-						onDecrease={id => { }}
-						onRemove={id => { }}
+						quantity={items?.quantity}
 					/>
 				))}
 
 				<Flex className='justify-between pb-3 mt-8 border-b-2 border-[#ededed]'>
 					<h3>Subtotal</h3>
-					<p>$1246</p>
+					<p>${allCartData?.subTotal}</p>
 				</Flex>
 
 				{/* Coupon */}
@@ -47,15 +47,15 @@ const YourOrder = () => {
 					labelText='Coupon'
 					type='text'
 					name='coupon'
-					value={formData.coupon}
-					onChange={handleChange}
+					value={cuponData.coupon}
+					onChange={e => setcouponData?.({ ...cuponData, coupon: e.target.value })}
 					placeholder=''
 					className='mt-10'
 				/>
 
 				<Flex className='justify-between pb-3 border-b-2 border-[#ededed] mt-10'>
 					<h3>Total</h3>
-					<p>$1246</p>
+					<p>${allCartData?.total}</p>
 				</Flex>
 
 				<div className="mt-10">
@@ -162,8 +162,9 @@ const YourOrder = () => {
 
 					{/* Confirm Button */}
 					<button
+						onClick={handleConfirm}
 						className={`w-full py-3 rounded-full lg:text-2xl font-normal text-white transition-colors ${isAgreed && selectedMethod
-							? 'bg-black hover:bg-gray-800'
+							? 'bg-black hover:bg-gray-800 cursor-pointer'
 							: 'bg-gray-400 cursor-not-allowed'
 							}`}
 						disabled={!isAgreed || !selectedMethod}

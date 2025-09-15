@@ -34,6 +34,7 @@ const tags = [
 	'categories',
 	'products',
 	'collections',
+	'User'
 ];
 
 export const mainApi = createApi({

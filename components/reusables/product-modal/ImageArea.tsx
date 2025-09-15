@@ -13,9 +13,12 @@ type Props = {
 };
 
 const ImageArea: React.FC<Props> = ({ image }) => {
+	console.log('ImageArea image prop:', image);
 	const [selectedImage, setSelectedImage] = useState<string>(
-		productCartPageImg[0]?.image
+		image[0]
 	);
+
+	console.log('ImageArea selectedImage:', selectedImage);
 	const [isZoomed, setIsZoomed] = useState<boolean>(false);
 
 	// Handle main image click for zoom modal
@@ -46,7 +49,7 @@ const ImageArea: React.FC<Props> = ({ image }) => {
 				>
 					<img
 						loading='lazy'
-						src={image[0]}
+						src={selectedImage}
 						alt='images'
 						onClick={handleMainImageClick}
 					/>
@@ -70,7 +73,7 @@ const ImageArea: React.FC<Props> = ({ image }) => {
 						<img
 							loading='lazy'
 							src={image}
-							alt={image.alt}
+							alt={image}
 							className='w-20 h-16 lg:w-24 lg:h-20 object-cover rounded'
 						/>
 					</button>

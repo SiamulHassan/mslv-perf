@@ -26,28 +26,20 @@ const AllWishList = () => {
 				</Flex>
 
 				{/* Wishlist Items */}
-				{
-					allCartData ? (
-						<div className='p-4 bg-[#fff] rounded-md ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0] space-y-4'>
-							{allCartData.items?.map((items: any) => (
-								<OrderSingleCart
-									key={items.id}
-									id={items?.id.toString()}
-									name={items?.name}
-									img={items?.img}
-									size={items?.size}
-									color={items?.color}
-									price={items?.price}
-									quantity={items?.quantity}
-									onIncrease={id => { }}
-									onDecrease={id => { }}
-								/>
-							))}
-						</div>
-					) : (
-						<p className='text-black text-2xl text-center'>No items in the cart.</p>
-					)
-				}
+				<div className='p-4 bg-[#fff] rounded-md ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0] space-y-4'>
+					{allCartData.items?.map((items: any) => (
+						<OrderSingleCart
+							key={items.id}
+							id={items?.id.toString()}
+							name={items?.name}
+							img={items?.img}
+							size={items?.size}
+							color={items?.color}
+							price={items?.price}
+							quantity={items?.quantity}
+						/>
+					))}
+				</div>
 			</Flex>
 
 			{/* Right Side - Order Summary */}
@@ -69,28 +61,28 @@ const AllWishList = () => {
 				{/* Price Breakdown */}
 				<ul className='mb-6 text-cartMainColor'>
 					<li className='mt-3 flex justify-between'>
-						<span className='text-gray-600'>Subtotal</span>
-						<span className='font-medium'>$</span>
+						<span className='text-gray-600'>Price:</span>
+						<span className='font-medium'>${allCartData?.subTotal}</span>
 					</li>
-					<li className='mt-3 flex justify-between'>
+					{/* <li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Discount (-10%)</span>
 						<span className='font-medium text-red-600'>-$</span>
-					</li>
-					<li className='mt-3 flex justify-between'>
+					</li> */}
+					{/* <li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Delivery Fee</span>
 						<span className='font-medium'>$</span>
-					</li>
+					</li> */}
 					<hr className='border-gray-200' />
 					<li className='mt-3 flex justify-between'>
 						<span className='font-semibold'>Total</span>
-						<span className='font-semibold'>$</span>
+						<span className='font-semibold'>${allCartData?.subTotal}</span>
 					</li>
 				</ul>
 
 				{/* Checkout Button */}
 				<Link
 					href='/checkout'
-					className='w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2'
+					className={`${!allCartData && 'opacity-50 pointer-events-none cursor-not-allowed'} w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2`}
 				>
 					Go to Checkout →
 				</Link>

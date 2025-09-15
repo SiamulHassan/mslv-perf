@@ -4,6 +4,7 @@ import { Flex, Forminput } from "@/components/reusables"
 import { FaFacebook } from 'react-icons/fa'
 import { TfiEmail } from "react-icons/tfi";
 import Link from 'next/link'
+import getAll from '@/lib/ssr/getAll';
 
 const RegisterCompo = () => {
 
@@ -22,9 +23,11 @@ const RegisterCompo = () => {
   };
 
   // ======== Form submit 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Login submitted:', formData);
+    
+    const res = await getAll({ path: 'auth/register' , });
+    console.log(res);
   };
 
   return (

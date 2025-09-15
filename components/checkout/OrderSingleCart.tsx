@@ -3,7 +3,7 @@ import React from 'react';
 import { BiSolidTrash } from 'react-icons/bi';
 import { Flex } from '@/components/reusables';
 import { useDispatch } from 'react-redux';
-import { removeFromCart } from '@/store/slices/CartSlice';
+import { removeFromCart, updateCartItemQuantity } from '@/store/slices/CartSlice';
 
 type CartItemProps = {
 	id: string;
@@ -13,8 +13,6 @@ type CartItemProps = {
 	color: string;
 	price: number;
 	quantity: number;
-	onIncrease: (id: string) => void;
-	onDecrease: (id: string) => void;
 };
 
 const OrderSingleCart = ({
@@ -24,9 +22,7 @@ const OrderSingleCart = ({
 	size,
 	color,
 	price,
-	quantity,
-	onIncrease,
-	onDecrease,
+	quantity
 }: CartItemProps) => {
 
 	const dispatch = useDispatch()
@@ -34,6 +30,10 @@ const OrderSingleCart = ({
 	const handleRemove = () => {
 		dispatch(removeFromCart({ id }))
 	}
+
+	const handleQuantityChange = (newQuantity: number) => {
+		dispatch(updateCartItemQuantity({ id, quantity: newQuantity }));
+	};
 
 	return (
 		<div className='w-full p-4 bg-white rounded-2xl shadow-sm ring ring-[#ededed] flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center'>
@@ -68,17 +68,17 @@ const OrderSingleCart = ({
 				</button>
 
 				{/* Quantity Controls */}
-				<Flex className='w-[110px] md:w-[120px] items-center justify-between gap-2 bg-[#f0f0f0] rounded-full px-3 py-1 mt-1 cursor-pointer'>
+				<Flex className='w-[110px] md:w-[120px] items-center justify-between gap-2 bg-[#f0f0f0] rounded-full px-3  mt-1'>
 					<button
-						onClick={() => onDecrease(id)}
-						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors'
+						onClick={() => handleQuantityChange(quantity - 1)}
+						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors cursor-pointer p-1'
 					>
 						-
 					</button>
 					<span className='text-gray-800 font-medium'>{quantity}</span>
 					<button
-						onClick={() => onIncrease(id)}
-						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors cursor-pointer'
+						onClick={() => handleQuantityChange(quantity + 1)}
+						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors cursor-pointer p-2'
 					>
 						+
 					</button>
