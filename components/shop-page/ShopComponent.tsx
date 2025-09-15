@@ -68,8 +68,9 @@ const ShopComponent = ({ allProductsData }: Props) => {
             {allProductsData?.map((item: any) => (
               <ShopProductCard
                 key={item.id}
+                id={item.id}
                 name={item.name}
-                image={item.images[0]}
+                image={item.images}
                 discount={item.discount}
                 rating={item.rating}
                 regularPrice={item.regularPrice}

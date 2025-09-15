@@ -1,12 +1,16 @@
 import React from 'react';
 import Flex from '../Flex';
 
-const PriceRating = ({renderStars}:any) => {
+const PriceRating = ({ renderStars, regularPrice, sellPrice, discount, rating }: any) => {
 	return (
 		<Flex className='flex-col sm:flex-row sm:items-center my-4 '>
 			<Flex className='items-center gap-2 sm:border-r sm:pr-5 border-[#00000044]'>
-				<span className='text-base text-[#00000066] line-through'>৳750</span>
-				<span className='text-xl font-bold text-gray-900'>৳500</span>
+				{
+					regularPrice && (
+						<span className='text-base text-[#00000066] line-through'>৳{regularPrice}</span>
+					)
+				}
+				<span className='text-xl font-bold text-gray-900'>৳{sellPrice}</span>
 			</Flex>
 			<Flex className='items-center gap-4 text-sm text-black sm:border-r sm:px-5 border-[#00000044]'>
 				<Flex className='items-center gap-1'>

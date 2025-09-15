@@ -2,10 +2,14 @@
 import React from 'react';
 import { Flex } from '@/components/reusables';
 import { OrderSingleCart } from '../checkout';
-import { checkoutData } from '@/app/api/fakeApi/productCartDetails';
 import Link from 'next/link';
+import { useSelector } from 'react-redux';
 
 const AllWishList = () => {
+
+	const allCartData = useSelector((state: any) => state.cart);
+	console.log('All Cart Data:', allCartData);
+
 	return (
 		<Flex className='flex-col lg:flex-row gap-y-10 justify-between w-full mt-6 '>
 			{/* Left Side: Wishlist Items */}
@@ -22,23 +26,28 @@ const AllWishList = () => {
 				</Flex>
 
 				{/* Wishlist Items */}
-				<div className='p-4 bg-[#fff] rounded-md ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0] space-y-4'>
-					{checkoutData.map(items => (
-						<OrderSingleCart
-							key={items.id}
-							id={items?.id.toString()}
-							title={items?.title}
-							image={items?.image}
-							size={items?.size}
-							color={items?.color}
-							price={items?.price}
-							quantity={1}
-							onIncrease={id => {}}
-							onDecrease={id => {}}
-							onRemove={id => {}}
-						/>
-					))}
-				</div>
+				{
+					allCartData ? (
+						<div className='p-4 bg-[#fff] rounded-md ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0] space-y-4'>
+							{allCartData.items?.map((items: any) => (
+								<OrderSingleCart
+									key={items.id}
+									id={items?.id.toString()}
+									name={items?.name}
+									img={items?.img}
+									size={items?.size}
+									color={items?.color}
+									price={items?.price}
+									quantity={items?.quantity}
+									onIncrease={id => { }}
+									onDecrease={id => { }}
+								/>
+							))}
+						</div>
+					) : (
+						<p className='text-black text-2xl text-center'>No items in the cart.</p>
+					)
+				}
 			</Flex>
 
 			{/* Right Side - Order Summary */}

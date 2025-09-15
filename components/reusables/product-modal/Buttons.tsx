@@ -4,7 +4,7 @@ import { IoCartOutline } from 'react-icons/io5';
 import { TbShoppingBagPlus } from 'react-icons/tb';
 import { BuyNow, SecondaryAddToCartBtn } from '../buttons';
 
-const Buttons = ({ handleQuantityChange, quantity }: any) => {
+const Buttons = ({ handleQuantityChange, quantity, handleAddToCart }: any) => {
 	return (
 		<Flex className='flex-col sm:flex-row items-start sm:items-center gap-4 mb-6'>
 			{/* Quantity Selector */}
@@ -12,7 +12,7 @@ const Buttons = ({ handleQuantityChange, quantity }: any) => {
 				<span className='text-red-600 absolute text-2xl top-[-20px]'>*</span>
 				<button
 					onClick={() => handleQuantityChange(-1)}
-					className='px-3 text-primaryText hover:bg-gray-100 transition-colors'
+					className='px-3 text-primaryText hover:bg-gray-100 transition-colors cursor-pointer'
 					disabled={quantity <= 1}
 				>
 					−
@@ -22,7 +22,7 @@ const Buttons = ({ handleQuantityChange, quantity }: any) => {
 				</span>
 				<button
 					onClick={() => handleQuantityChange(1)}
-					className='px-3 text-primaryText hover:bg-gray-100 transition-colors'
+					className='px-3 text-primaryText hover:bg-gray-100 transition-colors cursor-pointer'
 				>
 					+
 				</button>
@@ -35,7 +35,7 @@ const Buttons = ({ handleQuantityChange, quantity }: any) => {
 			</BuyNow>
 
 			{/* Add to Cart Button */}
-			<SecondaryAddToCartBtn>
+			<SecondaryAddToCartBtn onClick={handleAddToCart}>
 				<TbShoppingBagPlus className='text-xl' />
 				Add to cart
 			</SecondaryAddToCartBtn>

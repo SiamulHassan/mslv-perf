@@ -8,7 +8,11 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import Flex from '../Flex';
 
-const ImageArea: React.FC = () => {
+type Props = {
+	image?: any;
+};
+
+const ImageArea: React.FC<Props> = ({ image }) => {
 	const [selectedImage, setSelectedImage] = useState<string>(
 		productCartPageImg[0]?.image
 	);
@@ -42,7 +46,7 @@ const ImageArea: React.FC = () => {
 				>
 					<img
 						loading='lazy'
-						src={selectedImage}
+						src={image[0]}
 						alt='images'
 						onClick={handleMainImageClick}
 					/>
@@ -51,21 +55,21 @@ const ImageArea: React.FC = () => {
 
 			{/* Thumbnail Gallery */}
 			<Flex className='gap-2 justify-center p-2'>
-				{productCartPageImg?.map(image => (
+				{image?.map((image: any, i: number) => (
 					<button
-						key={`thumb-${image.id}`}
+						key={`thumb-${i}`}
 						onClick={() => {
-							setSelectedImage(image.image);
+							setSelectedImage(image);
 						}}
 						className={`relative overflow-hidden transition-all duration-300 transform cursor-pointer border-2 rounded ${
-							selectedImage === image.image
+							selectedImage === image
 								? 'border-blue-500 scale-105 shadow-lg'
 								: 'border-transparent hover:border-gray-300'
 						}`}
 					>
 						<img
 							loading='lazy'
-							src={image.image}
+							src={image}
 							alt={image.alt}
 							className='w-20 h-16 lg:w-24 lg:h-20 object-cover rounded'
 						/>
