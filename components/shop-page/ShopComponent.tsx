@@ -2,10 +2,8 @@
 import { Flex, ShopProductCard } from '@/components';
 import React from 'react';
 import { FilterMobile, ShopPageSidebar } from '@/components/shop-page';
-const data = [...cartData['New Arrivals'], ...cartData['Upcoming Stock']];
 import { RiLayoutGrid2Fill } from "react-icons/ri";
 import { FaThList } from "react-icons/fa";
-import cartData from '@/app/api/fakeApi/cartData';
 
 type Props = {
   allProductsData?: any;

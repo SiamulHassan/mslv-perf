@@ -16,7 +16,7 @@ const ProductModal = ({ id, name, image, discount, regularPrice, sellPrice, rati
 	return (
 		<Flex className='flex-col lg:flex-row gap-10 pb-4 w-full'>
 			<ImageArea image={image} />
-			<ProductDetails id={id} name={name} image={image[0]} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} />
+			<ProductDetails id={id} name={name} image={image} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} />
 		</Flex>
 	);
 };

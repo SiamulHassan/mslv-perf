@@ -1,7 +1,6 @@
 'use client';
 import React, { useState } from 'react';
 import Slider from 'react-slick';
-import { productCartPageImg } from '@/app/api/fakeApi/productCartPageData';
 
 // Import slick styles
 import 'slick-carousel/slick/slick.css';

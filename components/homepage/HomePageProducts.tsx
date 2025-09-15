@@ -6,30 +6,24 @@ import Link from 'next/link';
 
 type dataProps = {
 	link?: string;
-	data?: Array<{
-		id: number;
-		title: string;
-		image: string;
-		discount?: number;
-		rating: number;
-		price: number;
-		oldPrice?: number;
-	}>;
+	data?: any[];
 };
 
 const HomePageProducts = ({ data, link }: dataProps) => {
+	console.log('HomePageProducts data:', data);
 	return (
 		<>
 			<div className='grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6'>
 				{data?.map(item => (
 					<ProductCards
 						key={item.id}
-						title={item.title}
-						image={item.image}
+						id={item.id}
+						name={item.name}
+						images={item.images}
 						discount={item?.discount}
 						rating={item.rating}
-						price={item.price}
-						oldPrice={item.oldPrice}
+						regularPrice={item.regularPrice}
+						sellPrice={item.sellPrice}
 					/>
 				))}
 			</div>
