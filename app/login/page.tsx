@@ -3,9 +3,7 @@ import Layout from '@/components/layout/Layout';
 import LoginCompo from '@/components/login';
 import React from 'react';
 
-type Props = {};
-
-const page = (props: Props) => {
+const page = () => {
 	return (
 		<Layout>
 			<Container>

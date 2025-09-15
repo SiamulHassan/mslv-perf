@@ -13,8 +13,8 @@ type ProductCardProps = {
 	image: string;
 	discount?: number;
 	rating?: any;
-	regularPrice: number;
-	sellPrice: number;
+	regularPrice?: number;
+	sellPrice?: number;
 	gridColDesign?: string;
 	gridColExtraDesign?: string;
 	gridColBtnDesign?: any;

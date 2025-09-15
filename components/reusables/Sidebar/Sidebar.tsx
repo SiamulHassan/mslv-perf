@@ -2,12 +2,6 @@
 import React, { createContext, useContext, useState } from 'react';
 import MenuItems from './MenuItems/MenuItems';
 
-type MenuItemProps = {
-	data: any[];
-	isMobile?: boolean | null;
-	pagetype: string;
-};
-
 const SidebarContext = createContext<{
 	isOpen: boolean;
 	hoverable?: boolean;

@@ -2,9 +2,7 @@
 import React from 'react'
 import { Flex, Forminput } from '@/components/reusables';
 
-type Props = {}
-
-const ShareIdeaForm = (props: Props) => {
+const ShareIdeaForm = () => {
 
   const [formData, setFormData] = React.useState({
     fullName: '',

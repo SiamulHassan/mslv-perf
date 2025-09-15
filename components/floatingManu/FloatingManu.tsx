@@ -8,9 +8,7 @@ import {
 } from 'react-icons/fa';
 import { LuPlus } from 'react-icons/lu';
 
-type Props = {};
-
-const FloatingManu = (props: Props) => {
+const FloatingManu = () => {
 	const [open, setOpen] = useState(false);
 
 	return (

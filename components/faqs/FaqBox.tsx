@@ -3,9 +3,7 @@ import { Flex } from '@/components/reusables';
 import { FaqQuestionsRow } from './index';
 import { faqQuestions } from '@/app/api/fakeApi/faqQuestions';
 
-type Props = {};
-
-const FaqBox = (props: Props) => {
+const FaqBox = () => {
 	return (
 		<div className='bg-white px-5 lg:px-20 pb-14 shadow-lg rounded-3xl lg:w-[1000px] m-auto my-20 text-faqMainColor'>
 			<img loading='lazy' src='/locals/faq.webp' alt='FAQ Image' />

@@ -10,9 +10,7 @@ import {
 	SizeSelection,
 } from './index';
 
-type Props = {};
-
-const ProductDetails = (props: Props) => {
+const ProductDetails = () => {
 	const [selectedSize, setSelectedSize] = useState<string>('M');
 	const [selectedColor, setSelectedColor] = useState<string>('black');
 	const [quantity, setQuantity] = useState<number>(2);

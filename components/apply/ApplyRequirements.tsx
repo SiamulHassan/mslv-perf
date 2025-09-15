@@ -1,9 +1,7 @@
 import { applyCurculler } from '@/app/api/fakeApi/applyCurculler'
 import React from 'react'
 
-type Props = {}
-
-const ApplyRequirements = (props: Props) => {
+const ApplyRequirements = () => {
   return (
     <div className='mt-10 p-5 border-2 border-[#00000033] rounded-2xl text-applyMain'>
       <ul className='border-b-2 border-[#00000033] p-4'>

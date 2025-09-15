@@ -2,9 +2,7 @@
 import React from 'react';
 import { Flex, Forminput } from '@/components/reusables';
 
-type Props = {};
-
-const BillingDetails = (props: Props) => {
+const BillingDetails = () => {
 	const [formData, setFormData] = React.useState({
 		fullName: '',
 		mobile: '',

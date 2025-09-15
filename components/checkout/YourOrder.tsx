@@ -4,9 +4,7 @@ import { Flex, Forminput } from '@/components/reusables';
 import { checkoutData } from '@/app/api/fakeApi/productCartDetails';
 import { OrderSingleCart } from './index';
 
-type Props = {};
-
-const YourOrder = (props: Props) => {
+const YourOrder = () => {
 
 	const [selectedMethod, setSelectedMethod] = React.useState('');
 	const [isAgreed, setIsAgreed] = React.useState(true);

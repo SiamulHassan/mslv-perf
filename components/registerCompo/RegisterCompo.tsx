@@ -5,9 +5,7 @@ import { FaFacebook } from 'react-icons/fa'
 import { TfiEmail } from "react-icons/tfi";
 import Link from 'next/link'
 
-type Props = {}
-
-const RegisterCompo = (props: Props) => {
+const RegisterCompo = () => {
 
   // ======== Form hook
   const [formData, setFormData] = useState({

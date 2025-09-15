@@ -2,9 +2,7 @@ import React from 'react'
 import { Flex } from '@/components/reusables'
 import { careerHead } from '@/app/api/fakeApi/careerData'
 
-type Props = {}
-
-const CareerTop = (props: Props) => {
+const CareerTop = () => {
   return (
     <section className='px-10 lg:px-30 py-10 mt-10 bg-[#ffffff] font-primaryFont'>
       <Flex className='flex-col sm:flex-row  items-center justify-between gap-10'>

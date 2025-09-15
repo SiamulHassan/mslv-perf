@@ -3,9 +3,7 @@ import BulkOrderCompo from '@/components/bulk-order';
 import Layout from '@/components/layout/Layout';
 import React from 'react';
 
-type Props = {};
-
-const page = (props: Props) => {
+const page = () => {
 	return (
 		<Layout>
 			<Container>

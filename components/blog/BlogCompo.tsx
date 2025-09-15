@@ -2,9 +2,7 @@ import React from 'react'
 import { Container } from '@/components/reusables'
 import { BlogGrid, BlogUp } from '@/components/blog'
 
-type Props = {}
-
-const BlogCompo = (props: Props) => {
+const BlogCompo = () => {
   return (
     <Container>
       <BlogUp />

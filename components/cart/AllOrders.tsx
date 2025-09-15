@@ -5,9 +5,7 @@ import { OrderSingleCart } from '../checkout';
 import { checkoutData } from '@/app/api/fakeApi/productCartDetails';
 import Link from 'next/link';
 
-type Props = {};
-
-const AllWishList = (props: Props) => {
+const AllWishList = () => {
 	return (
 		<Flex className='flex-col lg:flex-row gap-y-10 justify-between w-full mt-6 '>
 			{/* Left Side: Wishlist Items */}
