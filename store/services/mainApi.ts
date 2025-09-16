@@ -34,13 +34,14 @@ const tags = [
 	'categories',
 	'products',
 	'collections',
-	'User'
+	'User',
+	'orders'
 ];
 
 export const mainApi = createApi({
 	reducerPath: 'mainApi',
 	baseQuery: fetchBaseQuery({
-		baseUrl: `${URL}/api`,
+		baseUrl: `${URL}`,
 		prepareHeaders: (headers, { getState }) => {
 			const token: string = (getState() as any).auth?.token;
 			if (token) {

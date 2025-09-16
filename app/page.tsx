@@ -13,11 +13,13 @@ import getAll from '@/lib/ssr/getAll';
 export default async function Home() {
 	const categoryData = await getAll({ path: 'categories' });
 	const res = await getAll({ path: 'collections' });
+	const categories = await getAll({ path: 'categories' });
+	const homeBannerData = await getAll({ path: 'home-banners' });
 
 	return (
 		<>
 			<Layout>
-				<BannerMenu categoryData={categoryData?.doc} />
+				<BannerMenu catData={categories?.doc} homeBannerData={homeBannerData}/>
 				<Container>
 					<TopCategories />
 				</Container>

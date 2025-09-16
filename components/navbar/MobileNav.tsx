@@ -10,12 +10,13 @@ import { FiHeart } from 'react-icons/fi';
 import { categoriesData } from '@/app/api/fakeApi/menuData';
 type MobileNavProps = {
 	scrolled?: boolean;
+	catData?: any[];
 };
-const MobileNav = ({ scrolled }: MobileNavProps) => {
+const MobileNav = ({ scrolled, catData }: MobileNavProps) => {
 	const [showMobileMenu, setShowMobileMenu] = useState(false);
 	const [showMobileSearch, setShowMobileSearch] = useState(false);
 	const [searchVal, setSearchVal] = useState('');
-	const handleSearch = () => {};
+	const handleSearch = () => { };
 	return (
 		<div className='lg:hidden relative'>
 			{/* Menu overlay */}
@@ -45,7 +46,7 @@ const MobileNav = ({ scrolled }: MobileNavProps) => {
 						<Container>
 							<Sidebar hoverable={false}>
 								<Sidebar.MenuItems
-									data={categoriesData}
+									data={catData ?? []}
 									pagetype='category'
 									isMobile={true}
 								/>
@@ -92,7 +93,7 @@ const MobileNav = ({ scrolled }: MobileNavProps) => {
 								</div>
 								<Flex
 									className='cursor-pointer gap-2 relative'
-									// onClick={() => setShowCart(!showCart)}
+								// onClick={() => setShowCart(!showCart)}
 								>
 									<FiHeart className='w-[22px] h-[22px] text-black' />
 									<Badge>
@@ -115,9 +116,8 @@ const MobileNav = ({ scrolled }: MobileNavProps) => {
 								placeholder='Search'
 								value={searchVal}
 								onChange={handleSearch}
-								className={`lg:hidden ring-0 focus:ring-0 border-1 ${
-									scrolled ? 'border-primaryText' : ''
-								}`}
+								className={`lg:hidden ring-0 focus:ring-0 border-1 ${scrolled ? 'border-primaryText' : ''
+									}`}
 							/>
 						</div>
 					)}

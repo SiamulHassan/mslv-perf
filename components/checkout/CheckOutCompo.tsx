@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckOutArea } from '@/components/checkout';
-import { Container, SecondaryHead } from '@/components/reusables';
+import { SecondaryHead } from '@/components/reusables';
 
 const CheckOutPage = () => {
 	return (

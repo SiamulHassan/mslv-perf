@@ -6,7 +6,7 @@ type CartItem = {
   name: string;
   size: string;
   color: string;
-  quantity: number;
+  qty: number;
   price: number;
   img: any;
 };
@@ -49,22 +49,22 @@ const cartSlice = createSlice({
       );
 
       if (existingItem) {
-        existingItem.quantity += action.payload.quantity;
+        existingItem.qty += action.payload.qty;
       } else {
         state.items.push(action.payload);
       }
 
       // update totals
-      state.totalItems = state.items.reduce((sum, item) => sum + item.quantity, 0);
-      state.subTotal = state.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      state.totalItems = state.items.reduce((sum, item) => sum + item.qty, 0);
+      state.subTotal = state.items.reduce((sum, item) => sum + item.price * item.qty, 0);
       state.total = state.subTotal + state.vat + state.shipping - state.discount;
     },
     removeFromCart: (state, action: PayloadAction<{ id: string }>) => {
       state.items = state.items.filter((item) => !(item.id === action.payload.id));
 
       // update totals
-      state.totalItems = state.items.reduce((sum, item) => sum + item.quantity, 0);
-      state.subTotal = state.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      state.totalItems = state.items.reduce((sum, item) => sum + item.qty, 0);
+      state.subTotal = state.items.reduce((sum, item) => sum + item.price * item.qty, 0);
       state.total = state.subTotal + state.vat + state.shipping - state.discount;
     },
     clearCart: (state) => {
@@ -74,27 +74,27 @@ const cartSlice = createSlice({
       state.totalItems = 0;
     },
 
-    updateCartItemQuantity: (
+    updateCartItemqty: (
       state,
-      action: PayloadAction<{ id: string; quantity: number }>
+      action: PayloadAction<{ id: string; qty: number }>
     ) => {
       const item = state.items.find((i) => i.id === action.payload.id);
       if (item) {
-        item.quantity = action.payload.quantity;
+        item.qty = action.payload.qty;
 
-        // optional: remove if quantity becomes 0
-        if (item.quantity <= 0) {
+        // optional: remove if qty becomes 0
+        if (item.qty <= 0) {
           state.items = state.items.filter((i) => i.id !== item.id);
         }
       }
 
       // update totals
-      state.totalItems = state.items.reduce((sum, i) => sum + i.quantity, 0);
-      state.subTotal = state.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+      state.totalItems = state.items.reduce((sum, i) => sum + i.qty, 0);
+      state.subTotal = state.items.reduce((sum, i) => sum + i.price * i.qty, 0);
       state.total = state.subTotal + state.vat + state.shipping - state.discount;
     },
   },
 });
 
-export const { addToCart, clearCart, removeFromCart, updateCartItemQuantity } = cartSlice.actions;
+export const { addToCart, clearCart, removeFromCart, updateCartItemqty } = cartSlice.actions;
 export default cartSlice.reducer;

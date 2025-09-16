@@ -44,7 +44,7 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 				name,
 				size: selectedSize,
 				color: selectedColor,
-				quantity,
+				qty: quantity,
 				price: sellPrice ?? regularPrice ?? 0,
 				img: image
 			})

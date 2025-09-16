@@ -8,7 +8,6 @@ import { useSelector } from 'react-redux';
 const AllWishList = () => {
 
 	const allCartData = useSelector((state: any) => state.cart);
-	console.log('All Cart Data:', allCartData);
 
 	return (
 		<Flex className='flex-col lg:flex-row gap-y-10 justify-between w-full mt-6 '>
@@ -36,7 +35,7 @@ const AllWishList = () => {
 							size={items?.size}
 							color={items?.color}
 							price={items?.price}
-							quantity={items?.quantity}
+							qty={items?.qty}
 						/>
 					))}
 				</div>

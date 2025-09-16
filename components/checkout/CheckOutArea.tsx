@@ -2,19 +2,25 @@
 import React, { useState } from 'react';
 import { Flex } from '@/components/reusables';
 import { BillingDetails, YourOrder } from '@/components/checkout';
+import { useAddOrderPlacementMutation } from '@/store/services/commonApi';
+import { useSelector } from 'react-redux';
 
 const CheckOutArea = () => {
+	const [addOrderPlacement] = useAddOrderPlacementMutation();
 
-	const [formData, setFormData] = useState({
-		fullName: '',
-		mobile: '',
+	const [address, setAddress] = useState({
+		name: '',
+		phone: '',
 		email: '',
 		district: '',
 		thana: '',
 		area: '',
 		address: '',
-		notes: ''
+		notes: '',
 	});
+
+	const allCartData = useSelector((state: any) => state.cart);
+	console.log('allCartData', allCartData);
 
 	const [cuponData, setCouponData] = useState({
 		coupon: '',
@@ -23,22 +29,38 @@ const CheckOutArea = () => {
 	const [selectedMethod, setSelectedMethod] = useState('');
 	const [isAgreed, setIsAgreed] = useState(true);
 
-	const handleConfirm = () => {
-		console.log('Data:', formData);
-		console.log('Coupon:', cuponData);
-	}
+	const handleConfirm = async (e: any) => {
+		e.preventDefault();
+		try {
+			const processedData = {
+				address,
+				items: [...allCartData.items],
+				subTotal: allCartData.subTotal,
+				total: allCartData.total,
+				// cuponData,
+				// selectedMethod,
+				// isAgreed
+			};
+
+			const res = await addOrderPlacement(processedData).unwrap()
+			// console.log('res', processedData);
+			console.log('res', res);
+		} catch (error) {}
+	};
 
 	return (
 		<Flex className='flex-col md:flex-row gap-10 items-start mt-10 font-primaryFont'>
-			<BillingDetails setFormData={setFormData} formData={formData} />
+			<BillingDetails setAddress={setAddress} address={address} />
 			<YourOrder
+				allCartData={allCartData}
 				setcouponData={setCouponData}
 				cuponData={cuponData}
-				handleConfirm={handleConfirm} 
+				handleConfirm={handleConfirm}
 				setIsAgreed={setIsAgreed}
 				isAgreed={isAgreed}
 				setSelectedMethod={setSelectedMethod}
-				selectedMethod={selectedMethod}/>
+				selectedMethod={selectedMethod}
+			/>
 		</Flex>
 	);
 };
