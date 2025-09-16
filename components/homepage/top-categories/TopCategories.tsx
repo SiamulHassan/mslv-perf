@@ -9,7 +9,8 @@ import Link from 'next/link';
 import { categoriesData } from '@/app/api/fakeApi/menuData';
 import { slugify } from '@/lib/slugify';
 
-const TopCategories = () => {
+const TopCategories = ({catData}:any) => {
+	const mapped = [...catData, ...catData, ...catData];
 	const settings = {
 		dots: false,
 		infinite: true,
@@ -36,7 +37,7 @@ const TopCategories = () => {
 			},
 		],
 	};
-	const parents = categoriesData?.filter((cat: any) => !cat.parentCategory);
+	// const parents = categoriesData?.filter((cat: any) => !cat.parentCategory);
 	return (
 		<section className='py-12'>
 			{/* Title */}
@@ -44,7 +45,7 @@ const TopCategories = () => {
 			<hr className='border-subHeader mb-6' />
 
 			<Slider {...settings}>
-				{parents?.slice(0, 7).map((cat: any) => (
+				{mapped?.map((cat: any) => (
 					<Link
 						href={`/category/${slugify(cat?.name)}`}
 						key={cat?._id}
@@ -53,6 +54,15 @@ const TopCategories = () => {
 						<TopCatCard category={cat} />
 					</Link>
 				))}
+				{/* {parents?.slice(0, 7).map((cat: any) => (
+					<Link
+						href={`/category/${slugify(cat?.name)}`}
+						key={cat?._id}
+						className='px-2 cursor-pointer'
+					>
+						<TopCatCard category={cat} />
+					</Link>
+				))} */}
 			</Slider>
 		</section>
 	);

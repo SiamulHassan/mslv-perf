@@ -15,13 +15,13 @@ export default async function Home() {
 	const res = await getAll({ path: 'collections' });
 	const categories = await getAll({ path: 'categories' });
 	const homeBannerData = await getAll({ path: 'home-banners' });
-
+	console.log('categories', categories);
 	return (
 		<>
 			<Layout>
-				<BannerMenu catData={categories?.doc} homeBannerData={homeBannerData}/>
+				<BannerMenu catData={categories?.doc} homeBannerData={homeBannerData} />
 				<Container>
-					<TopCategories />
+					<TopCategories catData={categories?.doc}/>
 				</Container>
 				<Container className='px-[16px] lg:px-12'>
 					{res?.map((item: any) => (

@@ -18,7 +18,7 @@ import { ProductCartInfos, ProductCartTop } from '../single-product';
 type ProductCardProps = {
 	name: string;
 	id: string;
-	images: string;
+	images: any;
 	discount?: number;
 	rating: number;
 	regularPrice: number;
@@ -67,7 +67,7 @@ const ProductCards = ({
 							</button>
 						</Flex>
 						<img
-							src={images}
+							src={images[0]}
 							alt={name}
 							className='w-full h-[300px] bg-gray-200 object-cover'
 						/>
