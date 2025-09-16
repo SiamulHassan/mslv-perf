@@ -1,21 +1,16 @@
 'use server';
 type GetAllProps = {
-	limit?: number;
-	sort?: string;
-	status?: string;
-	path: string;
-	page?: number;
+  limit?: number;
+  sort?: string;
+  status?: string;
+  path: string;
+  page?: number;
+  params?: any;
 };
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND;
 
-async function getAll({
-	limit = 9999,
-	sort = '-createdAt',
-	status = 'published',
-	path,
-	page = 1,
-}: GetAllProps) {
-	const token = process.env.NEXT_PUBLIC_TOKEN;
+async function getAll({ limit = 9999, sort = '-createdAt', status = 'published', path, page = 1}: GetAllProps) {
+  const token = process.env.NEXT_PUBLIC_TOKEN;
 
 	const headers: Record<string, string> = {
 		'Content-Type': 'application/json',
@@ -25,18 +20,18 @@ async function getAll({
 		headers['authorization'] = `Bearer ${token}`; // Bearer prefix (adjust if not needed)
 	}
 
-	// Build query parameters
-	const params = new URLSearchParams({
-		limit: limit.toString(),
-		sort,
-		page: page.toString(),
-	});
+  // Build query parameters
+  const queryParams = new URLSearchParams({
+    limit: limit.toString(),
+    sort,
+    page: page.toString(),
+  });
 
-	// Always add the published status (assuming this is for published properties)
-	// params.append('status', 'published');
+  // Always add the published status (assuming this is for published properties)
+  queryParams.append('status', 'published');
 
-	const api = `${BASE_URL}/${path}?${params.toString()}`;
-	// console.log('api::', api); // Debug log to see the URL
+  const api = `${BASE_URL}/${path}?${queryParams.toString()}`;
+  // console.log('api::', api); // Debug log to see the URL
 
 	const res = await fetch(api, {
 		method: 'GET',
