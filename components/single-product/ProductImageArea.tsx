@@ -1,16 +1,21 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Slider from 'react-slick';
 import { Flex } from '../reusables';
-import { productCartPageImg } from '@/app/api/fakeApi/productCartPageData';
 
 // Import slick styles
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-const ProductImageArea: React.FC = () => {
-	const [selectedImage, setSelectedImage] = useState<string>(productCartPageImg[0]?.image);
-	const [isZoomed, setIsZoomed] = useState<boolean>(false);
+const ProductImageArea = ({ data }: any) => {
+	console.log('ProductImageArea data:', data);
+	const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
+	useEffect(() => {
+		if (data?.images?.length > 0) {
+			setSelectedImage(data.images[0]);
+		}
+	}, [data]);
+	const [isZoomed, setIsZoomed] = useState(false);
 
 	// Handle main image click for zoom modal
 	const handleMainImageClick = (): void => {
@@ -47,10 +52,10 @@ const ProductImageArea: React.FC = () => {
 			{/* Thumbnail Gallery */}
 			<Flex className="gap-2 justify-center p-2">
 				{
-					productCartPageImg?.map((image) => (
+					data?.images?.map((image: any, i: any) => (
 						<button
-							key={`thumb-${image.id}`}
-							onClick={() => { setSelectedImage(image.image) }}
+							key={`thumb-${i}`}
+							onClick={() => { setSelectedImage(image) }}
 							className={`relative overflow-hidden transition-all duration-300 transform cursor-pointer border-2 rounded ${selectedImage === image.image
 								? 'border-blue-500 scale-105 shadow-lg'
 								: 'border-transparent hover:border-gray-300'
@@ -58,8 +63,8 @@ const ProductImageArea: React.FC = () => {
 						>
 							<img
 								loading='lazy'
-								src={image.image}
-								alt={image.alt}
+								src={image}
+								alt={image}
 								className='w-20 h-16 lg:w-24 lg:h-20 object-cover rounded'
 							/>
 						</button>

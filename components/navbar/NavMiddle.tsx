@@ -8,11 +8,14 @@ import { FiHeart } from 'react-icons/fi';
 import { BsHandbag } from 'react-icons/bs';
 import { LuCircleUserRound } from 'react-icons/lu';
 import { Badge } from './index';
+import { useSelector } from 'react-redux';
 // import { CircleUserRound, Handbag } from 'lucide-react';
 const NavMiddle = () => {
+	const CartSliceData = useSelector((state: any) => state.cart);
+	console.log('CartSliceData', CartSliceData);
 	const [showCart, setShowCart] = useState(false);
 	const [searchVal, setSearchVal] = useState('');
-	const handleSearch = () => {};
+	const handleSearch = () => { };
 	const router = useRouter();
 	return (
 		<div className='w-full grid grid-cols-[max-content_1fr_max-content] items-center gap-x-4'>
@@ -41,10 +44,10 @@ const NavMiddle = () => {
 						href='/cart'
 						target='_blank'
 						className='relative cursor-pointer inline-block'
-						// onClick={() => setShowCart(!showCart)}
+					// onClick={() => setShowCart(!showCart)}
 					>
 						<Badge>
-							<span>0</span>
+							{CartSliceData?.totalItems}
 						</Badge>
 						<BsHandbag className='w-[28px] h-[28px] text-white' />
 						{/* {showCart && (

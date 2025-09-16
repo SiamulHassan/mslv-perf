@@ -336,6 +336,12 @@ export const commonApi = mainApi.injectEndpoints({
 				invalidatesTags: ['orders'],
 			}),
 
+			// single product page
+			getSingleProduct: builder.query<any, string>({
+				query: (id: string) => `/products/${id}`,
+				providesTags: ['singleProduct'],
+			}),
+
 			getFilters: builder.query<any, string>({
 				query: (path: string) => `${path}/get/filters`,
 				providesTags: ['filters'],
@@ -591,6 +597,7 @@ export const commonApi = mainApi.injectEndpoints({
 	});
 
 	export const {
+		useGetSingleProductQuery,
 		useAddOrderPlacementMutation,
 		useGetCategoryQuery,
 		useAddCategoryMutation,

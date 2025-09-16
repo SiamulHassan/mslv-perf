@@ -1,15 +1,14 @@
 import { Container } from '@/components';
 import Layout from '@/components/layout/Layout';
-import { ProductCartInfos, ProductCartTop, ProductPageRelated } from '@/components/single-product';
+import SingleProduct from '@/components/single-product/SingleProduct';
 import React from 'react';
 
-const SingleProductPage = () => {
+const SingleProductPage = async ({ params }: any) => {
+	const slug = await params.slug;
 	return (
 		<Layout>
-			<Container className='pt-10 mb-section'>
-				<ProductCartTop />
-				<ProductCartInfos />
-				<ProductPageRelated />
+			<Container className="pt-10 mb-section">
+				<SingleProduct id={slug} />
 			</Container>
 		</Layout>
 	);

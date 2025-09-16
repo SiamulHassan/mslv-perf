@@ -5,6 +5,8 @@ import Header from '../navbar/secondaryNav/HeaderNav';
 import FloatingManu from '../floatingManu';
 import { ReduxProvider } from '@/providers/ReduxProviders';
 import getAll from '@/lib/ssr/getAll';
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 
 type LayoutProps = {
 	children: React.ReactNode;
@@ -17,11 +19,12 @@ const Layout = async ({ children, slug }: LayoutProps) => {
 
 	return (
 		<ReduxProvider>
+			<ToastContainer />
 			<div className='flex flex-col h-screen'>
-				<Navbar catData={categories?.doc}/>
+				<Navbar catData={categories?.doc} />
 				<nav className='bg-subHeader hidden lg:block'>
 					<Container>
-						<Header catData={categories?.doc}/>
+						<Header catData={categories?.doc} />
 					</Container>
 				</nav>
 				<div className='grow'>{children}</div>

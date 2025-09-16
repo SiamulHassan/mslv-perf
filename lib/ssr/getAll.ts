@@ -6,10 +6,11 @@ type GetAllProps = {
   status?: string;
   path: string;
   page?: number;
+  params?: any;
 };
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND;
 
-async function getAll({ limit = 9999, sort = '-createdAt', status = 'published', path, page = 1, }: GetAllProps) {
+async function getAll({ limit = 9999, sort = '-createdAt', status = 'published', path, page = 1}: GetAllProps) {
   const token = process.env.NEXT_PUBLIC_TOKEN;
 
   const headers: Record<string, string> = {
@@ -21,16 +22,16 @@ async function getAll({ limit = 9999, sort = '-createdAt', status = 'published',
   }
 
   // Build query parameters
-  const params = new URLSearchParams({
+  const queryParams = new URLSearchParams({
     limit: limit.toString(),
     sort,
     page: page.toString(),
   });
 
   // Always add the published status (assuming this is for published properties)
-  params.append('status', 'published');
+  queryParams.append('status', 'published');
 
-  const api = `${BASE_URL}/${path}?${params.toString()}`;
+  const api = `${BASE_URL}/${path}?${queryParams.toString()}`;
   // console.log('api::', api); // Debug log to see the URL
 
   const res = await fetch(api, {
