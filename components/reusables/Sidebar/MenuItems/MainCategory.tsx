@@ -5,6 +5,7 @@ import { PrimaryText, SecondaryText } from '../../Fonts';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useNavContext } from '../Sidebar';
 import { slugify } from '@/lib/slugify';
+import { img } from 'framer-motion/m';
 
 const MainCategory = ({
 	isMobile,
@@ -14,6 +15,7 @@ const MainCategory = ({
 	toggleExpand,
 	pagetype,
 }: any) => {
+	// console.log('parent:', parents);
 	return (
 		<ul
 			className={`w-full ${
@@ -22,10 +24,10 @@ const MainCategory = ({
 		>
 			{parents?.map((parent: any, index: number) => {
 				const childSubs = subcategories?.filter(
-					(sub: any) => sub.parentCategory?._id === parent._id
+					(sub: any) => sub?.parentId === parent.id
 				);
 				const hasSub = childSubs?.length > 0;
-				const isExpanded = expanded === parent?._id;
+				const isExpanded = expanded === parent?.id;
 				// for now keep isExpanded color black cause no other color was mentioned.
 				return (
 					<li key={index} className='relative'>
@@ -36,7 +38,7 @@ const MainCategory = ({
 								hasSub ? 'font-medium' : ''
 							} ${isExpanded ? 'text-mainHeader' : 'text-categroyMenu'}`}
 							onMouseEnter={() =>
-								hasSub ? toggleExpand(parent._id) : toggleExpand(null)
+								hasSub ? toggleExpand(parent.id) : toggleExpand(null)
 							}
 						>
 							{isMobile ? (
@@ -61,13 +63,14 @@ const MainCategory = ({
 										isExpanded ? 'text-mainHeader' : 'text-categroyMenu'
 									} hover:text-secondaryColor`}
 								>
-									{parent?.icon && (
-										<parent.icon
-											size={18}
-											className={`${
-												isExpanded ? 'text-mainHeader' : 'text-primaryText'
-											}`}
-										/>
+									{parent?.imageIcon && (
+										<img src={parent?.imageIcon} className='h-[28px]' />
+										// <parent.icon
+										// 	size={18}
+										// 	className={`${
+										// 		isExpanded ? 'text-mainHeader' : 'text-primaryText'
+										// 	}`}
+										// />
 									)}
 
 									<PrimaryText className='lg:text-sm xl:text-base font-light hover:text-mainHeader'>
@@ -87,7 +90,7 @@ const MainCategory = ({
 							<ul className='divide-y divide-secondaryBorder lg:hidden'>
 								{childSubs?.map((sub: any) => (
 									<li
-										key={sub?._id}
+										key={sub?.id}
 										className={`${
 											isMobile
 												? 'pl-6 p-2 border-0'

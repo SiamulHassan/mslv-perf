@@ -1,9 +1,7 @@
 import React from 'react';
 import { CartBottom, CartTop } from '@/components/cart';
 
-type Props = {};
-
-const CartComponent = (props: Props) => {
+const CartComponent = () => {
 	return (
 		<div className='flex flex-col  '>
 			<CartTop />

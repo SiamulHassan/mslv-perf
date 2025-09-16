@@ -2,9 +2,7 @@ import { orderTrackData } from '@/app/api/fakeApi/orderTracking'
 import React from 'react'
 import { Flex } from '../reusables'
 
-type Props = {}
-
-const OrderTrackSmDevice = (props: Props) => {
+const OrderTrackSmDevice = () => {
   return (
     <Flex className="relative mt-6 gap-2 sm:hidden h-[400px] items-stretch">
       {/* Vertical progress line */}

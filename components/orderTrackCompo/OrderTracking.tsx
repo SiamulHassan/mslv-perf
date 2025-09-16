@@ -3,9 +3,7 @@ import { Flex } from '@/components/reusables'
 import { orderTrackData } from '@/app/api/fakeApi/orderTracking'
 import OrderTrackSmDevice from './OrderTrackSmDevice'
 
-type Props = {}
-
-const OrderTracking = (props: Props) => {
+const OrderTracking = () => {
   return (
     <div className="p-10 border-b border-t border-[#00000022] font-primaryFont">
 

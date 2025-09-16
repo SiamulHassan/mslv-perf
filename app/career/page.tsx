@@ -3,9 +3,7 @@ import React from 'react'
 import { Container } from '@/components/reusables'
 import Layout from '@/components/layout/Layout'
 
-type Props = {}
-
-const page = (props: Props) => {
+const page = () => {
   return (
     <Layout>
       <Container>

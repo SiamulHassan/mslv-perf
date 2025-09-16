@@ -3,26 +3,32 @@ import { Navbar } from '../navbar';
 import { Container, Footer } from '../index';
 import Header from '../navbar/secondaryNav/HeaderNav';
 import FloatingManu from '../floatingManu';
+import { ReduxProvider } from '@/providers/ReduxProviders';
+import getAll from '@/lib/ssr/getAll';
 
 type LayoutProps = {
 	children: React.ReactNode;
 	slug?: string;
 };
 
-const Layout = ({ children, slug }: LayoutProps) => {
+const Layout = async ({ children, slug }: LayoutProps) => {
+
+	const categories = await getAll({ path: 'categories' });
 
 	return (
-		<div className='flex flex-col h-screen'>
-			<Navbar />
-			<nav className='bg-subHeader hidden lg:block'>
-				<Container>
-					<Header />
-				</Container>
-			</nav>
-			<div className='grow'>{children}</div>
-			<FloatingManu />
-			<Footer />
-		</div>
+		<ReduxProvider>
+			<div className='flex flex-col h-screen'>
+				<Navbar catData={categories?.doc}/>
+				<nav className='bg-subHeader hidden lg:block'>
+					<Container>
+						<Header catData={categories?.doc}/>
+					</Container>
+				</nav>
+				<div className='grow'>{children}</div>
+				<FloatingManu />
+				<Footer />
+			</div>
+		</ReduxProvider>
 	);
 };
 

@@ -8,8 +8,9 @@ import { useState } from 'react';
 // 1b6060
 type CategoryDropdownProps = {
 	scrolled?: boolean;
+	catData?: any[];
 };
-const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
+const CategoriesDropdown = ({ scrolled, catData }: CategoryDropdownProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
@@ -41,7 +42,7 @@ const CategoriesDropdown = ({ scrolled }: CategoryDropdownProps) => {
 			{isOpen && (
 				<div className='absolute top-full left-0 w-64 bg-white border border-gray-200 shadow-lg rounded-sm z-50'>
 					<Sidebar>
-						<MenuItems data={categoriesData} pagetype='category' />
+						<MenuItems data={catData ?? []} pagetype='category' />
 					</Sidebar>
 				</div>
 			)}

@@ -1,9 +1,7 @@
 import React from 'react';
 import { WishListBottom, WishListTop } from '@/components/wish-list';
 
-type Props = {};
-
-const WishListComponent = (props: Props) => {
+const WishListComponent = () => {
 	return (
 		<div className='flex flex-col'>
 			<WishListTop />

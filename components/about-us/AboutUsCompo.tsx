@@ -4,6 +4,7 @@ import getAll from '@/lib/ssr/getAll';
 
 const AboutUsCompo = async () => {
   const aboutData = await getAll({ path: 'about-contents' });
+  console.log('aboutData::', aboutData);
 
   const aboutUsCarts = [
     {

@@ -2,12 +2,15 @@ import BlogPageCompo from '@/components/blog-details';
 import React from 'react';
 import Layout from '@/components/layout/Layout';
 
-type Props = {};
+type Props = {
+	params: any;
+}
 
-const page = (props: Props) => {
+const page = async ({ params }: Props) => {
+
 	return (
 		<Layout>
-			<BlogPageCompo />
+			<BlogPageCompo params={await params} />
 		</Layout>
 	);
 };

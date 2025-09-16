@@ -3,7 +3,7 @@ import Image from 'next/image';
 const TopCatCard = ({ category }: any) => {
 	return (
 		<div className='rounded-md overflow-hidden shadow-sm bg-white transition-transform hover:scale-105'>
-			<Image
+			<img
 				src={category.image}
 				alt={category.name}
 				width={128}

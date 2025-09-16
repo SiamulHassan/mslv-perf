@@ -2,9 +2,7 @@ import React from 'react'
 import { CareerBottomCards, Flex } from '@/components/reusables'
 import { careerBottom } from '@/app/api/fakeApi/careerData'
 
-type Props = {}
-
-const CareerBottom = (props: Props) => {
+const CareerBottom = () => {
   return (
     <section className='px-10 lg:px-30 lg:pt-10 pb-30 my-10 bg-[#ffffff] font-primaryFont'>
       <Flex className='flex-col lg:flex-row justify-between items-center gap-10'>

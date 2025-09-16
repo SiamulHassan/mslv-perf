@@ -2,9 +2,7 @@
 import React from 'react'
 import { Flex, Forminput } from '@/components/reusables'
 
-type Props = {}
-
-const ApplyFormPart = (props: Props) => {
+const ApplyFormPart = () => {
 
   const [formData, setFormData] = React.useState({
     name: '',

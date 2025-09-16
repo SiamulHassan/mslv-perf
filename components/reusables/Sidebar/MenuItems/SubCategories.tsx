@@ -16,7 +16,7 @@ const SubCategories = ({
 		<ul>
 			{childSubs?.map((sub: any, index: number) => (
 				<li
-					key={sub?._id}
+					key={sub?.id}
 					className={`px-4 py-3 transition-colors ${
 						index !== childSubs.length - 1
 							? 'border-b border-subHeader mx-2'

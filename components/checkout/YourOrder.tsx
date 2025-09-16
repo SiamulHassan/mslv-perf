@@ -1,47 +1,41 @@
-'use client';
 import React from 'react';
 import { Flex, Forminput } from '@/components/reusables';
-import { checkoutData } from '@/app/api/fakeApi/productCartDetails';
 import { OrderSingleCart } from './index';
+import { useSelector } from 'react-redux';
 
-type Props = {};
+type YourOrderProps = {
+	setcouponData?: (data: { coupon: string; }) => void;
+	cuponData: { coupon: string; };
+	setIsAgreed?: (value: boolean) => void;
+	isAgreed?: boolean;
+	setSelectedMethod?: (method: string) => void;
+	selectedMethod?: string;
+	handleConfirm?: any;
+	allCartData?: any;
+}
 
-const YourOrder = (props: Props) => {
-
-	const [selectedMethod, setSelectedMethod] = React.useState('');
-	const [isAgreed, setIsAgreed] = React.useState(true);
-
-	const [formData, setFormData] = React.useState({
-		coupon: '',
-	});
-
-	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		setFormData({ ...formData, [e.target.name]: e.target.value });
-	};
+const YourOrder = ({ allCartData, setcouponData, cuponData, handleConfirm, selectedMethod, setSelectedMethod, isAgreed, setIsAgreed }: YourOrderProps) => {
 
 	return (
 		<section >
 			<h4 className='font-normal text-2xl text-[#000000e3]'>Your Order</h4>
 			<form className='w-full mt-2 bg-white rounded-4xl shadow-xl p-8 ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
-				{checkoutData.map(items => (
+				{allCartData.items?.map((items: any) => (
 					<OrderSingleCart
 						key={items.id}
 						id={items?.id.toString()}
-						title={items?.title}
-						image={items?.image}
+						name={items?.name}
+						img={items?.img}
 						size={items?.size}
 						color={items?.color}
 						price={items?.price}
-						quantity={1}
-						onIncrease={id => { }}
-						onDecrease={id => { }}
-						onRemove={id => { }}
+						qty={items?.qty}
 					/>
 				))}
 
 				<Flex className='justify-between pb-3 mt-8 border-b-2 border-[#ededed]'>
 					<h3>Subtotal</h3>
-					<p>$1246</p>
+					<p>${allCartData?.subTotal}</p>
 				</Flex>
 
 				{/* Coupon */}
@@ -49,15 +43,15 @@ const YourOrder = (props: Props) => {
 					labelText='Coupon'
 					type='text'
 					name='coupon'
-					value={formData.coupon}
-					onChange={handleChange}
+					value={cuponData.coupon}
+					onChange={e => setcouponData?.({ ...cuponData, coupon: e.target.value })}
 					placeholder=''
 					className='mt-10'
 				/>
 
 				<Flex className='justify-between pb-3 border-b-2 border-[#ededed] mt-10'>
 					<h3>Total</h3>
-					<p>$1246</p>
+					<p>${allCartData?.total}</p>
 				</Flex>
 
 				<div className="mt-10">
@@ -71,7 +65,7 @@ const YourOrder = (props: Props) => {
 								name="payment"
 								value="cod"
 								checked={selectedMethod === 'cod'}
-								onChange={(e) => setSelectedMethod(e.target.value)}
+								onChange={(e) => setSelectedMethod?.(e.target.value)}
 								className="w-4 h-4 text-gray-600"
 							/>
 							<span className="text-gray-600 text-sm">Cash on Delivery</span>
@@ -84,7 +78,7 @@ const YourOrder = (props: Props) => {
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'bkash' ? 'border-pink-500 bg-pink-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('bkash')}
+							onClick={() => setSelectedMethod?.('bkash')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-pink-600 font-bold text-sm">bKash</span>
@@ -95,7 +89,7 @@ const YourOrder = (props: Props) => {
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'roket' ? 'border-orange-500 bg-orange-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('roket')}
+							onClick={() => setSelectedMethod?.('roket')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-orange-600 font-bold text-sm">রকেট</span>
@@ -106,7 +100,7 @@ const YourOrder = (props: Props) => {
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'nexus' ? 'border-purple-500 bg-purple-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('nexus')}
+							onClick={() => setSelectedMethod?.('nexus')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-purple-600 font-bold text-sm">nexus</span>
@@ -117,7 +111,7 @@ const YourOrder = (props: Props) => {
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'paypal' ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('paypal')}
+							onClick={() => setSelectedMethod?.('paypal')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-blue-600 font-bold text-sm">PayPal</span>
@@ -128,7 +122,7 @@ const YourOrder = (props: Props) => {
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'visa' ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('visa')}
+							onClick={() => setSelectedMethod?.('visa')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-blue-600 font-bold text-sm">VISA</span>
@@ -139,7 +133,7 @@ const YourOrder = (props: Props) => {
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'mastercard' ? 'border-red-500 bg-red-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('mastercard')}
+							onClick={() => setSelectedMethod?.('mastercard')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-red-600 font-bold text-sm">MasterCard</span>
@@ -153,7 +147,7 @@ const YourOrder = (props: Props) => {
 							<input
 								type="checkbox"
 								checked={isAgreed}
-								onChange={(e) => setIsAgreed(e.target.checked)}
+								onChange={(e) => setIsAgreed?.(e.target.checked)}
 								className="w-4 h-4 mt-0.5 text-green-500 bg-gray-100 border-gray-300 rounded focus:ring-green-500"
 							/>
 							<span className="text-xs text-gray-500 leading-relaxed">
@@ -164,8 +158,9 @@ const YourOrder = (props: Props) => {
 
 					{/* Confirm Button */}
 					<button
+						onClick={handleConfirm}
 						className={`w-full py-3 rounded-full lg:text-2xl font-normal text-white transition-colors ${isAgreed && selectedMethod
-							? 'bg-black hover:bg-gray-800'
+							? 'bg-black hover:bg-gray-800 cursor-pointer'
 							: 'bg-gray-400 cursor-not-allowed'
 							}`}
 						disabled={!isAgreed || !selectedMethod}

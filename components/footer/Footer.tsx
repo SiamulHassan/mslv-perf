@@ -6,9 +6,7 @@ import { footerApps, footerSections } from '@/app/api/fakeApi/footerData';
 import FooterColumn from './FooterColumn';
 import { Container, Flex } from '../reusables';
 
-type Props = {};
-
-const Footer = (props: Props) => {
+const Footer = () => {
 	return (
 		<footer className='bg-[#555555] text-[#ffffff] text-sm'>
 			<Container className='mx-auto px-4'>

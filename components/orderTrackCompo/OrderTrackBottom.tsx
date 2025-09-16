@@ -5,9 +5,7 @@ import { Flex } from '@/components/reusables'
 import { orderDetailsHead } from '@/app/api/fakeApi/orderDetails'
 import { OrderTracking, ReturnFromOrder } from '@/components/orderTrackCompo'
 
-type Props = {}
-
-const OrderTrackBottom = (props: Props) => {
+const OrderTrackBottom = () => {
   return (
     <section className='py-20 lg:w-[850px] m-auto font-primaryFont'>
       <Link href="#" className='font-semibold text-3xl flex items-center gap-0'> <RiArrowLeftSLine className='text-5xl text-[#00000088]' /> Order Details</Link>

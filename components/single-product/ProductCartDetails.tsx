@@ -6,9 +6,7 @@ import { TbShoppingBagPlus } from 'react-icons/tb';
 import { Flex } from '../reusables';
 import { colors, sizes } from '@/app/api/fakeApi/productCartDetails';
 
-type Props = {};
-
-const ProductCartDetails = (props: Props) => {
+const ProductCartDetails = () => {
 	const [selectedSize, setSelectedSize] = useState<string>('M');
 	const [selectedColor, setSelectedColor] = useState<string>('black');
 	const [quantity, setQuantity] = useState<number>(2);

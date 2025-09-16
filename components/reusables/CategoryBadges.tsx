@@ -17,13 +17,12 @@ const CategoryBadges = ({
 	return (
 		<>
 			<div className={`relative w-fit overflow-hidden ${className}`}>
-
 				{/* border animated */}
-				<div className="absolute inset-0 p-[2px] bg-[length:200%_200%] animate-gradient">
+				<div className='absolute inset-0 p-[2px] bg-[length:200%_200%] animate-gradient'>
 					<div className={`w-full h-full ${className}`} />
 				</div>
 
-				<Flex className="relative z-10 items-stretch gap-6 px-4 py-2 font-primary font-semibold text-[28px] text-white">
+				<Flex className='relative z-10 items-stretch gap-6 px-4 py-2 font-primary capitalize font-semibold text-[28px] text-white'>
 					<span>{label}</span>
 					<span className={`p-2 bg-white ${iconColor}`}>{icon}</span>
 				</Flex>

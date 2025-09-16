@@ -4,9 +4,7 @@ import { Flex, PrivacyPolicyCard } from '@/components/reusables'
 import { privacyPolicies } from '@/app/api/fakeApi/privacyPolicy'
 import Aos from 'aos'
 
-type Props = {}
-
-const PrivacyPolicyTop5 = (props: Props) => {
+const PrivacyPolicyTop5 = () => {
   useEffect(() => {
 			Aos.init({
 				duration: 700,

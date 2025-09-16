@@ -4,9 +4,7 @@ import { Container, Flex } from '@/components/reusables'
 import { businessWithUsApi } from '@/app/api/fakeApi/businessWithUs'
 import Aos from 'aos'
 
-type Props = {}
-
-const BusinessWithUsBottom = (props: Props) => {
+const BusinessWithUsBottom = () => {
   useEffect(() => {
 			Aos.init({
 				duration: 700,

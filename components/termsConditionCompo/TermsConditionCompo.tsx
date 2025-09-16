@@ -1,7 +1,6 @@
 import React from 'react'
 import { TermsConditionHead, OrderPolicy, PricingPolicy, DeliveryPolicy, ShippingPolicy, TermsConditionBottom } from '@/components/termsConditionCompo'
 import getAll from '@/lib/ssr/getAll'
-import { desc } from 'framer-motion/m'
 
 const TermsConditionCompo = async () => {
 
@@ -16,7 +15,7 @@ const TermsConditionCompo = async () => {
   return (
     <>
       <TermsConditionHead termsConditionData={termsConditionData[0]?.welcomeText} />
-      <OrderPolicy orderPolicyData={termsConditionData[0]?.orderPolicy} />
+      <OrderPolicy orderPolicyData={termsConditionData[0]?.ourPolicy} />
       <PricingPolicy pricingPolicyData={termsConditionData[0]?.pricingPolicy} />
       <DeliveryPolicy deliveryPolicyData={termsConditionData[0]?.deliveryPolicy} />
       <ShippingPolicy shippingPolicyData={termsConditionData[0]?.shippingPolicy} />

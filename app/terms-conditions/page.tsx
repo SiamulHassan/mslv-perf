@@ -3,9 +3,7 @@ import Layout from '@/components/layout/Layout';
 import TermsConditionCompo from '@/components/termsConditionCompo';
 import React from 'react';
 
-type Props = {};
-
-const page = (props: Props) => {
+const page = () => {
 	return (
 		<Layout>
 			<Container>

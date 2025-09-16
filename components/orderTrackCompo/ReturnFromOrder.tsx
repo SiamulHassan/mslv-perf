@@ -1,9 +1,7 @@
 import React from 'react'
 import { Flex } from '../reusables'
 
-type Props = {}
-
-const ReturnFromOrder = (props: Props) => {
+const ReturnFromOrder = () => {
   return (
     <div className='p-10 font-primaryFont'>
       <p className='font-semibold text-lg text-orderTrackMainColor'>Items from the order</p>

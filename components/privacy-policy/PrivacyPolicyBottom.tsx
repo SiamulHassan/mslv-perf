@@ -4,9 +4,7 @@ import { Container } from '@/components/reusables'
 import { privacyPolicies } from '@/app/api/fakeApi/privacyPolicy'
 import Aos from 'aos'
 
-type Props = {}
-
-const PrivacyPolicyBottom = (props: Props) => {
+const PrivacyPolicyBottom = () => {
 
   useEffect(() => {
     Aos.init({

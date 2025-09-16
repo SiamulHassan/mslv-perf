@@ -2,9 +2,7 @@ import React from 'react'
 import { Flex } from '@/components/reusables'
 import { careerPageCounter } from '@/app/api/fakeApi/careerData'
 
-type Props = {}
-
-const CareerBottomCounter = (props: Props) => {
+const CareerBottomCounter = () => {
   return (
     <Flex className='flex-wrap gap-10 justify-center lg:justify-around mx-10 mb-30 px-20 py-10 bg-career2ndColor rounded-xl font-primaryFont mt-[-100px]'>
       {

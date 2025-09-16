@@ -9,28 +9,30 @@ import Link from 'next/link';
 import { Modal, ProductModal, SecondaryHeading, SecondaryText } from './index';
 
 type ProductCardProps = {
-	title: string;
-	image: string;
+	id?: string;
+	name: string;
+	image: any;
 	discount?: number;
-	rating: number;
-	price: number;
-	oldPrice?: number;
+	rating?: any;
+	regularPrice?: number;
+	sellPrice?: number;
 	gridColDesign?: string;
 	gridColExtraDesign?: string;
-	gridColBtnDesign?: string;
+	gridColBtnDesign?: any;
 };
 
 const ShopProductCard = ({
-	title,
+	id,
+	name,
 	image,
 	discount,
 	rating,
-	price,
-	oldPrice,
+	regularPrice,
+	sellPrice,
 	gridColDesign,
 	gridColExtraDesign,
 	gridColBtnDesign,
-}: any) => {
+}: ProductCardProps) => {
 
 	const [isOpen, setIsOpen] = useState(false);
 
@@ -42,7 +44,7 @@ const ShopProductCard = ({
 
 	return (
 		<>
-			<Link href={`/products/ksi23230hg`}>
+			<Link href={`/products/${id}`}>
 				<Flex className={`${gridColDesign} bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-[#009f9f] duration-200`}>
 					{/* Image & Discount */}
 					<div className='relative'>
@@ -58,8 +60,8 @@ const ShopProductCard = ({
 							</button>
 						</Flex>
 						<img
-							src={image}
-							alt={title}
+							src={image[0]}
+							alt={name}
 							className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 						/>
 					</div>
@@ -68,7 +70,7 @@ const ShopProductCard = ({
 					<div className='font-primaryFont '>
 						<div className='p-4'>
 							<SecondaryHeading className={`${gridColExtraDesign} line-clamp-2 h-[54px] font-medium`}>
-								{title}
+								{name}
 							</SecondaryHeading>
 
 							{/* Rating */}
@@ -78,22 +80,22 @@ const ShopProductCard = ({
 										key={i}
 										size={16}
 										className={
-											i < Math.floor(rating) ? 'fill-yellow-500' : 'text-gray-300'
+											i < Math.floor(3.5) ? 'fill-yellow-500' : 'text-gray-300'
 										}
 									/>
 								))}
-								<span className='text-textGray ml-2'>({rating.toFixed(1)})</span>
+								<span className='text-textGray ml-2'>({3.5?.toFixed(1)})</span>
 							</Flex>
 
 							{/* Price */}
 							<Flex className={`${gridColExtraDesign} items-center gap-2`}>
-								{oldPrice && (
+								{sellPrice && (
 									<SecondaryText className='font-medium line-through text-textGray'>
-										৳ {oldPrice.toFixed(2)}
+										৳ {sellPrice.toFixed(2)}
 									</SecondaryText>
 								)}
 								<SecondaryHeading className='text-primaryText font-semibold'>
-									৳ {price.toFixed(2)}
+									৳ {regularPrice?.toFixed(2)}
 								</SecondaryHeading>
 							</Flex>
 						</div>
@@ -114,7 +116,7 @@ const ShopProductCard = ({
 			{/* Render Modal Outside Link */}
 			{isOpen && (
 				<Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-					<ProductModal />
+					<ProductModal id={id} name={name} image={image} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} />
 				</Modal>
 			)}
 		</>

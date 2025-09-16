@@ -4,9 +4,7 @@ import React, { useState } from 'react';
 import { Flex } from '../reusables';
 import { productCartDescription } from '@/app/api/fakeApi/productCartDetails';
 
-type Props = {};
-
-const ProductCartInfos = (props: Props) => {
+const ProductCartInfos = () => {
 	const [activeTab, setActiveTab] = useState(0);
 
 	return (

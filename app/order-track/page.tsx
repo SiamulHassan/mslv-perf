@@ -3,9 +3,7 @@ import Layout from '@/components/layout/Layout'
 import OrderTrackCompo from '@/components/orderTrackCompo/OrderTrackCompo'
 import React from 'react'
 
-type Props = {}
-
-const page = (props: Props) => {
+const page = () => {
   return (
     <Layout>
       <Container>
