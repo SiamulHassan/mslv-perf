@@ -52,7 +52,7 @@ async function getAll({
 	}
 
 	const data = await res.json();
-	console.log('server data categoryData:', data);
+	// console.log('server data categoryData:', data);
 	return data; // Expected format: { doc: [...] }
 }
 

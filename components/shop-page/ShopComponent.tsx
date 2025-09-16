@@ -1,57 +1,94 @@
 'use client';
 import { Flex, ShopProductCard } from '@/components';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { FilterMobile, ShopPageSidebar } from '@/components/shop-page';
 import { RiLayoutGrid2Fill } from 'react-icons/ri';
 import { FaThList } from 'react-icons/fa';
 
 type Props = {
-	allProductsData?: any;
+	allProductsData?: any[];
 };
 
-const ShopComponent = ({ allProductsData }: Props) => {
-	// console.log('allProductsData:', allProductsData);
-	const [viewMode, setViewMode] = React.useState<'grid' | 'list'>('grid');
+const ShopComponent = ({ allProductsData = [] }: Props) => {
+	const [selectedFilters, setSelectedFilters] = useState<{
+		[key: string]: string[];
+	}>({});
+	const [priceRange, setPriceRange] = useState({ min: '349', max: '5549' });
+	const [isLoading, setIsLoading] = useState(false);
+	const [products, setProducts] = useState<any[]>([]);
+	const [totalProducts, setTotalProducts] = useState(0);
+	const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+
+	useEffect(() => {
+		const filtered = allProductsData.filter((item: any) => {
+			// ✅ Price filter
+			const inPriceRange =
+				Number(item.sellPrice) >= Number(priceRange.min) &&
+				Number(item.sellPrice) <= Number(priceRange.max);
+
+			if (!inPriceRange) return false;
+
+			// ✅ Attribute filters (SIZE, COLOR, etc.)
+			return Object.entries(selectedFilters).every(([key, values]) => {
+				if (!values.length) return true;
+
+				if (key === 'SIZE') {
+					return values.includes(item.size);
+				}
+
+				if (key === 'COLOR') {
+					return values.includes(item.color);
+				}
+
+				return true;
+			});
+		});
+
+		setProducts(filtered);
+		setTotalProducts(filtered.length);
+	}, [selectedFilters, priceRange, allProductsData]);
+
+	// ✅ Always render filtered list if priceRange or filters applied
+	const isFilterApplied =
+		Object.keys(selectedFilters).length > 0 ||
+		priceRange.min !== '349' ||
+		priceRange.max !== '5549';
+
+	const displayProducts = isFilterApplied ? products : allProductsData;
 
 	return (
 		<div className='grid grid-cols-1 lg:grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8'>
 			<div className='w-full h-full hidden lg:block'>
-				<ShopPageSidebar />
+				<ShopPageSidebar
+					priceRange={priceRange}
+					setPriceRange={setPriceRange}
+					isLoading={isLoading}
+					setIsLoading={setIsLoading}
+					selectedFilters={selectedFilters}
+					setSelectedFilters={setSelectedFilters}
+					// ✅ products not needed here anymore
+					products={products}
+					setProducts={setProducts}
+					totalProducts={totalProducts}
+					setTotalProducts={setTotalProducts}
+				/>
 			</div>
+
 			{/* mobile version shop page sidebar */}
 			<FilterMobile />
 
 			<div>
+				{/* Toolbar */}
 				<Flex className='pt-2 pb-12 justify-between'>
-					<Flex className='flex-col sm:flex-row gap-4 sm:items-center text-[#00000077]'>
-						<p>Sort by : </p>
-						<select
-							name=''
-							id=''
-							className='border border-[#00000044] rounded-sm outline-none'
-						>
-							<option hidden value=''>
-								Default Sorting
-							</option>
-							<option value='-createdAt'>Latest</option>
-							<option value='-sellingPrice'>Price-Low</option>
-							<option value='sellingPrice'>Price-High</option>
-						</select>
-					</Flex>
-
 					<Flex className='flex-col sm:flex-row gap-2 items-end sm:items-center text-[#00000077]'>
 						<Flex className='gap-2 items-center'>
 							<p>Show : </p>
-							<select
-								name=''
-								id=''
-								className='border border-[#00000044] rounded-sm outline-none'
-							>
+							<select className='border border-[#00000044] rounded-sm outline-none'>
 								<option hidden value=''>
 									12
 								</option>
-								<option value='newArrival'>20</option>
-								<option value='bestSelling'>25</option>
+								<option value='20'>20</option>
+								<option value='25'>25</option>
 							</select>
 						</Flex>
 						<Flex className='gap-2'>
@@ -75,31 +112,49 @@ const ShopComponent = ({ allProductsData }: Props) => {
 					</Flex>
 				</Flex>
 
-        <div className='product-card mb-section'>
-          <div className={viewMode === 'grid'
-            ? 'grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10'
-            : 'flex flex-col gap-6'}>
-
-            {allProductsData?.map((item: any) => (
-              <ShopProductCard
-                key={item.id}
-                id={item.id}
-                name={item.name}
-                image={item.images}
-                discount={item.discount}
-                rating={item.rating}
-                regularPrice={item.regularPrice}
-                sellPrice={item.sellPrice}
-                gridColDesign={viewMode === 'grid' ? 'flex-col' : 'flex-col sm:flex-row gap-4 lg:gap-10'}
-                gridColExtraDesign={viewMode === 'grid' ? 'justify-center text-center' : 'text-center sm:text-start justify-start'}
-                gridColBtnDesign={viewMode !== 'grid' && 'sm:w-fit'}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+				{/* Product list */}
+				<div className='product-card mb-section'>
+					<div
+						className={
+							viewMode === 'grid'
+								? 'grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10'
+								: 'flex flex-col gap-6'
+						}
+					>
+						{displayProducts.length > 0 ? (
+							displayProducts.map((item: any) => (
+								<ShopProductCard
+									key={item.id}
+									id={item.id}
+									name={item.name}
+									image={item.images}
+									discount={item.discount}
+									rating={item.rating}
+									regularPrice={item.regularPrice}
+									sellPrice={item.sellPrice}
+									gridColDesign={
+										viewMode === 'grid'
+											? 'flex-col'
+											: 'flex-col sm:flex-row gap-4 lg:gap-10'
+									}
+									gridColExtraDesign={
+										viewMode === 'grid'
+											? 'justify-center text-center'
+											: 'text-center sm:text-start justify-start'
+									}
+									gridColBtnDesign={viewMode !== 'grid' && 'sm:w-fit'}
+								/>
+							))
+						) : (
+							<p className='text-gray-500 text-center col-span-full'>
+								No products found.
+							</p>
+						)}
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+};
 
 export default ShopComponent;

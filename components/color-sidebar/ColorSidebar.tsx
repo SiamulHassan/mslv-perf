@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Flex } from '../reusables';
 import { ChevronDown, Minus } from 'lucide-react';
+import { useGetAllQuery } from '@/store/services/commonApi';
 
 // Add interface for API response
 interface Product {
@@ -105,8 +106,8 @@ type SidebarContextType = {
 	isLoading: boolean;
 	products: Product[];
 	totalProducts: number;
-	currentPage: number;
-	totalPages: number;
+	currentPage?: number;
+	totalPages?: number;
 };
 
 const SidebarContext = createContext<SidebarContextType | null>(null);
@@ -121,28 +122,26 @@ const ColorSidebar = ({
 	children,
 	isMobile = false,
 	onProductsUpdate,
-}: {
-	children: React.ReactNode;
-	isMobile?: boolean;
-	onProductsUpdate?: (data: FilterResponse) => void;
-}) => {
-	const [selectedFilters, setSelectedFilters] = useState<{
-		[key: string]: string[];
-	}>({});
-	const [priceRange, setPriceRange] = useState({ min: '349', max: '5549' });
-	const [isLoading, setIsLoading] = useState(false);
-	const [products, setProducts] = useState<Product[]>([]);
-	const [totalProducts, setTotalProducts] = useState(0);
-	const [currentPage, setCurrentPage] = useState(1);
-	const [totalPages, setTotalPages] = useState(0);
-	console.log('filtered products:', products);
+	selectedFilters,
+	setSelectedFilters,
+	priceRange,
+	setPriceRange,
+	isLoading,
+	setIsLoading,
+	products,
+	setProducts,
+	totalProducts,
+	setTotalProducts,
+}: any) => {
+	// const [currentPage, setCurrentPage] = useState(1);
+	// const [totalPages, setTotalPages] = useState(0);
 	// API call function
 	const fetchFilteredProducts = async (page: number = 1) => {
 		setIsLoading(true);
 		try {
 			const params = new URLSearchParams();
 			params.append('page', page.toString());
-			params.append('limit', '12'); // Adjust as needed
+			params.append('limit', '50'); // Adjust as needed
 
 			// Add price filters
 			if (priceRange.min) params.append('minPrice', priceRange.min);
@@ -166,8 +165,8 @@ const ColorSidebar = ({
 			if (data.success) {
 				setProducts(data.doc);
 				setTotalProducts(data.totalDocs);
-				setCurrentPage(data.currentPage);
-				setTotalPages(data.totalPages);
+				// setCurrentPage(data.currentPage);
+				// setTotalPages(data.totalPages);
 
 				// Call callback if provided
 				if (onProductsUpdate) {
@@ -183,10 +182,10 @@ const ColorSidebar = ({
 
 	// Apply filters function
 	const applyFilters = () => {
-		console.log('Applying filters:', {
-			selectedFilters,
-			priceRange,
-		});
+		// console.log('Applying filters:', {
+		// 	selectedFilters,
+		// 	priceRange,
+		// });
 		fetchFilteredProducts(1); // Reset to page 1 when applying filters
 	};
 
@@ -205,19 +204,19 @@ const ColorSidebar = ({
 	}, []);
 
 	const toggleFilter = (category: string, value: string) => {
-		console.log('Toggle filter:', category, value);
-		setSelectedFilters(prev => {
+		// console.log('Toggle filter:', category, value);
+		setSelectedFilters((prev: any) => {
 			const current = prev[category] || [];
 			const exists = current.includes(value);
 			const updated = exists
-				? current.filter(v => v !== value)
+				? current.filter((v: any) => v !== value)
 				: [...current, value];
 			return { ...prev, [category]: updated };
 		});
 	};
 
 	const clearCategory = (category: string) => {
-		setSelectedFilters(prev => ({ ...prev, [category]: [] }));
+		setSelectedFilters((prev: any) => ({ ...prev, [category]: [] }));
 	};
 
 	const clearAll = () => {
@@ -242,8 +241,8 @@ const ColorSidebar = ({
 				isLoading,
 				products,
 				totalProducts,
-				currentPage,
-				totalPages,
+				// currentPage,
+				// totalPages,
 			}}
 		>
 			<div
@@ -402,18 +401,9 @@ const PriceRangeDisplay = () => {
 
 // Updated ColorFilter with better visual feedback
 const ColorFilter = () => {
+	const colorsData = useGetAllQuery({ path: 'products/product-colors' });
 	const [open, setOpen] = useState(true);
 	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
-
-	const colorOptions = [
-		{ name: 'Black', value: 'black', color: 'bg-black' },
-		{ name: 'Blue', value: 'blue', color: 'bg-blue-500' },
-		{ name: 'Green', value: 'green', color: 'bg-green-500' },
-		{ name: 'Yellow', value: 'yellow', color: 'bg-yellow-400' },
-		{ name: 'Indigo', value: 'indigo', color: 'bg-indigo-600' },
-		{ name: 'Light-Blue', value: 'light-blue', color: 'bg-blue-300' },
-		{ name: 'Red', value: 'red', color: 'bg-red-500' },
-	];
 
 	const selected = selectedFilters['COLOR'] || [];
 
@@ -433,11 +423,11 @@ const ColorFilter = () => {
 
 			{open && (
 				<div className='space-y-3'>
-					{colorOptions.map(color => {
-						const isChecked = selected.includes(color.value);
+					{colorsData?.data?.map((colors: any) => {
+						const isChecked = selected.includes(colors?.color);
 						return (
 							<label
-								key={color.value}
+								key={colors?.color}
 								className={`flex items-center gap-4 cursor-pointer transition-opacity ${
 									isLoading
 										? 'opacity-50 pointer-events-none'
@@ -448,13 +438,25 @@ const ColorFilter = () => {
 									<input
 										type='checkbox'
 										checked={isChecked}
-										onChange={() => toggleFilter('COLOR', color.value)}
+										onChange={() => toggleFilter('COLOR', colors?.color)}
 										disabled={isLoading}
 										className='sr-only'
 									/>
 									<div
+										className={`w-5 h-5 rounded-full outline-2 outline-offset-2 transition-all ${
+											isChecked
+												? 'outline outline-blue-500 scale-110'
+												: 'outline-[#8b8b8b]'
+										} flex items-center justify-center`}
+										style={{ backgroundColor: colors?.color || 'red' }}
+									>
+										{isChecked && (
+											<div className='w-2 h-2 bg-white rounded-full shadow-sm'></div>
+										)}
+									</div>
+									{/* <div
 										className={`w-5 h-5 rounded-full ${
-											color.color
+											colors?.color ? colors?.color : 'bg-red-400'
 										} outline-2 outline-offset-2 transition-all ${
 											isChecked
 												? 'outline outline-blue-500 scale-110'
@@ -464,14 +466,14 @@ const ColorFilter = () => {
 										{isChecked && (
 											<div className='w-2 h-2 bg-white rounded-full shadow-sm'></div>
 										)}
-									</div>
+									</div> */}
 								</div>
 								<span
 									className={`text-sm font-normal transition-colors ${
 										isChecked ? 'text-blue-600 font-medium' : 'text-primaryText'
 									}`}
 								>
-									{color.name}
+									{colors?.color?.toUpperCase()}
 								</span>
 							</label>
 						);
@@ -484,15 +486,17 @@ const ColorFilter = () => {
 
 // Keep existing SizeFilter component with similar updates...
 const SizeFilter = () => {
+	const sizesData: any = useGetAllQuery({ path: 'products/product-sizes' });
+	// console.log('sizes rsData:', sizesData);
 	const [open, setOpen] = useState(true);
 	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 
-	const sizeOptions = [
-		{ name: 'Extra Large (XL & XXL)', value: 'xl' },
-		{ name: 'Large (L)', value: 'L' },
-		{ name: 'Medium (M)', value: 'm' },
-		{ name: 'Small (S)', value: 's' },
-	];
+	// const sizeOptions = [
+	// 	{ name: 'Extra Large (XL & XXL)', value: 'xl' },
+	// 	{ name: 'Large (L)', value: 'L' },
+	// 	{ name: 'Medium (M)', value: 'm' },
+	// 	{ name: 'Small (S)', value: 's' },
+	// ];
 
 	const selected = selectedFilters['SIZE'] || [];
 
@@ -512,11 +516,11 @@ const SizeFilter = () => {
 
 			{open && (
 				<div className='space-y-3'>
-					{sizeOptions.map(size => {
-						const isChecked = selected.includes(size.value);
+					{sizesData?.data?.map((sizes: any) => {
+						const isChecked = selected.includes(sizes.size);
 						return (
 							<label
-								key={size.value}
+								key={sizes.size}
 								className={`flex items-center gap-3 cursor-pointer transition-opacity ${
 									isLoading
 										? 'opacity-50 pointer-events-none'
@@ -526,7 +530,7 @@ const SizeFilter = () => {
 								<input
 									type='checkbox'
 									checked={isChecked}
-									onChange={() => toggleFilter('SIZE', size.value)}
+									onChange={() => toggleFilter('SIZE', sizes.size)}
 									disabled={isLoading}
 									className='w-4 h-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500'
 								/>
@@ -535,7 +539,7 @@ const SizeFilter = () => {
 										isChecked ? 'text-blue-600 font-medium' : 'text-primaryText'
 									}`}
 								>
-									{size.name}
+									{sizes?.size?.toUpperCase()}
 								</span>
 							</label>
 						);

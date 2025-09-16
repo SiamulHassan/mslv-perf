@@ -10,7 +10,7 @@ type dataProps = {
 };
 
 const HomePageProducts = ({ data, link }: dataProps) => {
-	console.log('HomePageProducts data:', data);
+	// console.log('HomePageProducts data:', data);
 	return (
 		<>
 			<div className='grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6'>
