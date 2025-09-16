@@ -1,14 +1,18 @@
+'use client';
 import React from 'react';
-import { Container } from '../reusables';
 import ProductCartTop from './ProductCartTop';
 import ProductCartInfos from './ProductCartInfos';
-import Layout from '../layout/Layout';
+import ProductPageRelated from './ProductPageRelated';
+import { useGetSingleProductQuery } from '@/store/services/commonApi';
 
-const SingleProduct = () => {
+const SingleProduct = ({ id }: any) => {
+	const { data } = useGetSingleProductQuery(id);
+	
 	return (
 		<div>
-			<ProductCartTop />
-			<ProductCartInfos />
+			<ProductCartTop data={data} />
+			<ProductCartInfos data={data} />
+			<ProductPageRelated />
 		</div>
 	);
 };
