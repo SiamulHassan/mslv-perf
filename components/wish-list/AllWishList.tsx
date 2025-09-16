@@ -6,6 +6,7 @@ import { checkoutData } from '@/app/api/fakeApi/productCartDetails';
 import Link from 'next/link';
 
 const AllWishList = () => {
+	// build
 	return (
 		<Flex className='flex-col lg:flex-row gap-y-10 justify-between w-full mt-6 '>
 			{/* Select All and Delete */}
