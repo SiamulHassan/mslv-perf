@@ -21,8 +21,8 @@ const AllWishList = () => {
 				</Flex>
 
 				{/* Cart Items */}
-				<div className='p-4 space-y-4 bg-[#fff] rounded-md ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
-					{checkoutData.map(items => (
+				{/* <div className='p-4 space-y-4 bg-[#fff] rounded-md ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
+					{checkoutData.map((items:any) => (
 						<OrderSingleCart
 							key={items.id}
 							id={items?.id.toString()}
@@ -37,7 +37,7 @@ const AllWishList = () => {
 							onRemove={id => {}}
 						/>
 					))}
-				</div>
+				</div> */}
 			</Flex>
 
 			<div className='w-full lg:w-[32%] p-4 lg:p-5 rounded-md self-start overflow-y-auto bg-[#fff] ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0] flex flex-col gap-6'>
