@@ -14,6 +14,7 @@ const MainCategory = ({
 	toggleExpand,
 	pagetype,
 }: any) => {
+	console.log('parent:', parents);
 	return (
 		<ul
 			className={`w-full ${
@@ -22,10 +23,10 @@ const MainCategory = ({
 		>
 			{parents?.map((parent: any, index: number) => {
 				const childSubs = subcategories?.filter(
-					(sub: any) => sub.parentCategory?._id === parent._id
+					(sub: any) => sub?.parentId === parent.id
 				);
 				const hasSub = childSubs?.length > 0;
-				const isExpanded = expanded === parent?._id;
+				const isExpanded = expanded === parent?.id;
 				// for now keep isExpanded color black cause no other color was mentioned.
 				return (
 					<li key={index} className='relative'>
@@ -36,7 +37,7 @@ const MainCategory = ({
 								hasSub ? 'font-medium' : ''
 							} ${isExpanded ? 'text-mainHeader' : 'text-categroyMenu'}`}
 							onMouseEnter={() =>
-								hasSub ? toggleExpand(parent._id) : toggleExpand(null)
+								hasSub ? toggleExpand(parent.id) : toggleExpand(null)
 							}
 						>
 							{isMobile ? (
@@ -87,7 +88,7 @@ const MainCategory = ({
 							<ul className='divide-y divide-secondaryBorder lg:hidden'>
 								{childSubs?.map((sub: any) => (
 									<li
-										key={sub?._id}
+										key={sub?.id}
 										className={`${
 											isMobile
 												? 'pl-6 p-2 border-0'

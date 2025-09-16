@@ -3,7 +3,7 @@ import React from 'react';
 import { BiSolidTrash } from 'react-icons/bi';
 import { Flex } from '@/components/reusables';
 import { useDispatch } from 'react-redux';
-import { removeFromCart, updateCartItemQuantity } from '@/store/slices/CartSlice';
+import { removeFromCart, updateCartItemqty } from '@/store/slices/CartSlice';
 
 type CartItemProps = {
 	id: string;
@@ -12,7 +12,7 @@ type CartItemProps = {
 	size: string;
 	color: string;
 	price: number;
-	quantity: number;
+	qty: number;
 };
 
 const OrderSingleCart = ({
@@ -22,7 +22,7 @@ const OrderSingleCart = ({
 	size,
 	color,
 	price,
-	quantity
+	qty
 }: CartItemProps) => {
 
 	const dispatch = useDispatch()
@@ -32,7 +32,7 @@ const OrderSingleCart = ({
 	}
 
 	const handleQuantityChange = (newQuantity: number) => {
-		dispatch(updateCartItemQuantity({ id, quantity: newQuantity }));
+		dispatch(updateCartItemqty({ id, qty: newQuantity }));
 	};
 
 	return (
@@ -70,14 +70,14 @@ const OrderSingleCart = ({
 				{/* Quantity Controls */}
 				<Flex className='w-[110px] md:w-[120px] items-center justify-between gap-2 bg-[#f0f0f0] rounded-full px-3  mt-1'>
 					<button
-						onClick={() => handleQuantityChange(quantity - 1)}
+						onClick={() => handleQuantityChange(qty - 1)}
 						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors cursor-pointer p-1'
 					>
 						-
 					</button>
-					<span className='text-gray-800 font-medium'>{quantity}</span>
+					<span className='text-gray-800 font-medium'>{qty}</span>
 					<button
-						onClick={() => handleQuantityChange(quantity + 1)}
+						onClick={() => handleQuantityChange(qty + 1)}
 						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors cursor-pointer p-2'
 					>
 						+

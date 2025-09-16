@@ -15,8 +15,8 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 	const { isOpen, hoverable, setIsOpen } = useNavContext();
 
 	// Separate parent & subcategories
-	const parents = data?.filter((cat: any) => !cat.parentCategory);
-	const subcategories = data?.filter((cat: any) => cat.parentCategory);
+	const parents = data?.filter((cat: any) => !cat.parent);
+	const subcategories = data?.filter((cat: any) => cat.parent);
 	// Track which parent is expanded
 	const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -27,30 +27,28 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 	// Get subcategories for the expanded parent
 	const getSubcategoriesForParent = (parentId: string) => {
 		return subcategories?.filter(
-			(sub: any) => sub.parentCategory?._id === parentId
+			(sub: any) => sub.parent?.id === parentId
 		);
 	};
 
 	// styles isMobile
 
 	return (
-		<div className='relative w-full' onMouseLeave={() => setExpanded(null)}>
+		<div className='w-full' onMouseLeave={() => setExpanded(null)}>
 			<div
 				className={`w-full transition-all duration-300 overflow-hidden
-        ${
-					hoverable === true
+        ${hoverable === true
 						? 'absolute top-[44px] left-0 w-full z-[20] bg-white' // Always absolute for hoverable
 						: 'relative z-[1]'
-				}
-        ${
-					isOpen
+					}
+        ${isOpen
 						? 'opacity-100 visible pointer-events-auto translate-y-0 max-h-[1000px]'
 						: 'opacity-0 invisible pointer-events-none translate-y-[-10px] max-h-0'
-				}`}
+					}`}
 			>
 				<div className='flex w-full'>
 					{/* Main Categories */}
-					<div className='flex-shrink-0 w-full'>
+					<div className='flex-shrink-0 w-full relative'>
 						<MainCategory
 							isMobile={isMobile}
 							parents={parents}
@@ -65,11 +63,11 @@ const MenuItems = ({ data, isMobile, pagetype }: MenuItemProps) => {
 			{/* Subcategories Panel */}
 			{expanded &&
 				(() => {
-					const activeParent = parents?.find((p: any) => p._id === expanded);
+					const activeParent = parents?.find((p: any) => p.id === expanded);
 					const childSubs = getSubcategoriesForParent(expanded);
 
 					return childSubs && childSubs.length > 0 ? (
-						<div className='hidden lg:block absolute top-0 -right-[241px] z-[99] flex-grow w-[242px]'>
+						<div className='hidden h-[100%] lg:block absolute top-0 -right-[242px] z-[99] flex-grow w-[242px]'>
 							<div className='bg-white shadow-sm'>
 								<SubCategories
 									childSubs={childSubs}

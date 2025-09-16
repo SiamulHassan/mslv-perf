@@ -10,11 +10,11 @@ import { PiShoppingCartLight } from 'react-icons/pi';
 import { useRouter } from 'next/navigation';
 import Header from './secondaryNav/HeaderNav';
 
-const Navbar = () => {
+const Navbar = ({ catData }: any) => {
 	const [scrolled, setScrolled] = useState(false);
 	const [showCart, setShowCart] = useState(false);
 	const [searchVal, setSearchVal] = useState('');
-	const handleSearch = () => {};
+	const handleSearch = () => { };
 	const router = useRouter();
 	useEffect(() => {
 		const onScroll = () => setScrolled(window?.scrollY > 240);
@@ -36,9 +36,8 @@ const Navbar = () => {
 
 			{/* if scrolled : Desktop  */}
 			<div
-				className={`hidden lg:block fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-mainHeader shadow-lg ${
-					scrolled ? 'top-0' : 'top-[-180px]'
-				}`}
+				className={`hidden lg:block fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-mainHeader shadow-lg ${scrolled ? 'top-0' : 'top-[-180px]'
+					}`}
 			>
 				{/* version 1 -- not like them */}
 				{/* <div>
@@ -48,25 +47,24 @@ const Navbar = () => {
 				</div> */}
 				<nav className='bg-mainHeader'>
 					<Container>
-						<Header scrolled={scrolled} />
+						<Header scrolled={scrolled} catData={catData}/>
 					</Container>
 				</nav>
 			</div>
 
 			{/* mobile version */}
 			<Container>
-				<MobileNav />
+				<MobileNav catData={catData}/>
 			</Container>
 
 			{/* if scrolled: Mobile  */}
 			<div
-				className={`block lg:hidden fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-white shadow-lg ${
-					scrolled ? 'top-0' : 'top-[-180px]'
-				}`}
+				className={`block lg:hidden fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-white shadow-lg ${scrolled ? 'top-0' : 'top-[-180px]'
+					}`}
 			>
 				<div>
 					<Container>
-						<MobileNav scrolled={scrolled} />
+						<MobileNav scrolled={scrolled} catData={catData} />
 					</Container>
 				</div>
 			</div>

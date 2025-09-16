@@ -7,7 +7,7 @@ import { ShopComponent } from '@/components/shop-page';
 const ShopPage = async () => {
 
 	const allProductsData = await getAll({ path: 'products'});
-console.log('allProductsData:', allProductsData);
+
 	return (
 		<Layout>
 			<Container>

@@ -1,5 +1,4 @@
-'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import { Flex, Forminput } from '@/components/reusables';
 import { OrderSingleCart } from './index';
 import { useSelector } from 'react-redux';
@@ -11,14 +10,11 @@ type YourOrderProps = {
 	isAgreed?: boolean;
 	setSelectedMethod?: (method: string) => void;
 	selectedMethod?: string;
-	handleConfirm?: () => void;
+	handleConfirm?: any;
+	allCartData?: any;
 }
 
-const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) => {
-
-	const allCartData = useSelector((state: any) => state.cart);
-	const [selectedMethod, setSelectedMethod] = useState('');
-	const [isAgreed, setIsAgreed] = useState(true);
+const YourOrder = ({ allCartData, setcouponData, cuponData, handleConfirm, selectedMethod, setSelectedMethod, isAgreed, setIsAgreed }: YourOrderProps) => {
 
 	return (
 		<section >
@@ -33,7 +29,7 @@ const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) 
 						size={items?.size}
 						color={items?.color}
 						price={items?.price}
-						quantity={items?.quantity}
+						qty={items?.qty}
 					/>
 				))}
 
@@ -69,7 +65,7 @@ const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) 
 								name="payment"
 								value="cod"
 								checked={selectedMethod === 'cod'}
-								onChange={(e) => setSelectedMethod(e.target.value)}
+								onChange={(e) => setSelectedMethod?.(e.target.value)}
 								className="w-4 h-4 text-gray-600"
 							/>
 							<span className="text-gray-600 text-sm">Cash on Delivery</span>
@@ -82,7 +78,7 @@ const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) 
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'bkash' ? 'border-pink-500 bg-pink-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('bkash')}
+							onClick={() => setSelectedMethod?.('bkash')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-pink-600 font-bold text-sm">bKash</span>
@@ -93,7 +89,7 @@ const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) 
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'roket' ? 'border-orange-500 bg-orange-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('roket')}
+							onClick={() => setSelectedMethod?.('roket')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-orange-600 font-bold text-sm">রকেট</span>
@@ -104,7 +100,7 @@ const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) 
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'nexus' ? 'border-purple-500 bg-purple-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('nexus')}
+							onClick={() => setSelectedMethod?.('nexus')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-purple-600 font-bold text-sm">nexus</span>
@@ -115,7 +111,7 @@ const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) 
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'paypal' ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('paypal')}
+							onClick={() => setSelectedMethod?.('paypal')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-blue-600 font-bold text-sm">PayPal</span>
@@ -126,7 +122,7 @@ const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) 
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'visa' ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('visa')}
+							onClick={() => setSelectedMethod?.('visa')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-blue-600 font-bold text-sm">VISA</span>
@@ -137,7 +133,7 @@ const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) 
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${selectedMethod === 'mastercard' ? 'border-red-500 bg-red-50' : 'border-gray-300'
 								}`}
-							onClick={() => setSelectedMethod('mastercard')}
+							onClick={() => setSelectedMethod?.('mastercard')}
 						>
 							<div className="flex items-center justify-center h-8">
 								<span className="text-red-600 font-bold text-sm">MasterCard</span>
@@ -151,7 +147,7 @@ const YourOrder = ({ setcouponData, cuponData, handleConfirm }: YourOrderProps) 
 							<input
 								type="checkbox"
 								checked={isAgreed}
-								onChange={(e) => setIsAgreed(e.target.checked)}
+								onChange={(e) => setIsAgreed?.(e.target.checked)}
 								className="w-4 h-4 mt-0.5 text-green-500 bg-gray-100 border-gray-300 rounded focus:ring-green-500"
 							/>
 							<span className="text-xs text-gray-500 leading-relaxed">
