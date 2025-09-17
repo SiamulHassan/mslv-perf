@@ -1,4 +1,3 @@
-
 'use server';
 type GetAllProps = {
   limit?: number;
@@ -13,13 +12,13 @@ const BASE_URL = process.env.NEXT_PUBLIC_BACKEND;
 async function getAll({ limit = 9999, sort = '-createdAt', status = 'published', path, page = 1}: GetAllProps) {
   const token = process.env.NEXT_PUBLIC_TOKEN;
 
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-  };
+	const headers: Record<string, string> = {
+		'Content-Type': 'application/json',
+	};
 
-  if (token) {
-    headers['authorization'] = `Bearer ${token}`; // Bearer prefix (adjust if not needed)
-  }
+	if (token) {
+		headers['authorization'] = `Bearer ${token}`; // Bearer prefix (adjust if not needed)
+	}
 
   // Build query parameters
   const queryParams = new URLSearchParams({
@@ -34,22 +33,22 @@ async function getAll({ limit = 9999, sort = '-createdAt', status = 'published',
   const api = `${BASE_URL}/${path}?${queryParams.toString()}`;
   // console.log('api::', api); // Debug log to see the URL
 
-  const res = await fetch(api, {
-    method: 'GET',
-    next: { revalidate: 60 }, // ISR with 60-second revalidation
-    headers,
-  });
+	const res = await fetch(api, {
+		method: 'GET',
+		next: { revalidate: 60 }, // ISR with 60-second revalidation
+		headers,
+	});
 
-  if (!res.ok) {
-    console.error(`Failed to fetch contents, Status: ${res.status}`);
-    const errorText = await res.text();
-    console.error('Error response:', errorText);
-    return { doc: [] }; // Fallback to prevent crashes
-  }
+	if (!res.ok) {
+		console.error(`Failed to fetch contents, Status: ${res.status}`);
+		const errorText = await res.text();
+		console.error('Error response:', errorText);
+		return { doc: [] }; // Fallback to prevent crashes
+	}
 
-  const data = await res.json();
-  console.log('server data:', data);
-  return data; // Expected format: { doc: [...] }
+	const data = await res.json();
+	// console.log('server data categoryData:', data);
+	return data; // Expected format: { doc: [...] }
 }
 
 export default getAll;

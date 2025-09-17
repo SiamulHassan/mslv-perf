@@ -84,7 +84,7 @@ const ProductCards = ({
 							</button>
 						</Flex>
 						<img
-							src={images[0]}
+							src={images?.[0] ?? "/placeholder.png"}
 							alt={name}
 							className='w-full h-[300px] bg-gray-200 object-cover'
 						/>

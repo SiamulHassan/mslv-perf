@@ -6,8 +6,7 @@ import { useAddOrderPlacementMutation } from '@/store/services/commonApi';
 import { useSelector } from 'react-redux';
 
 const CheckOutArea = () => {
-
-	const [addOrderPlacement] = useAddOrderPlacementMutation()
+	const [addOrderPlacement] = useAddOrderPlacementMutation();
 
 	const [address, setAddress] = useState({
 		name: '',
@@ -17,7 +16,7 @@ const CheckOutArea = () => {
 		thana: '',
 		area: '',
 		address: '',
-		notes: ''
+		notes: '',
 	});
 
 	const allCartData = useSelector((state: any) => state.cart);
@@ -31,7 +30,7 @@ const CheckOutArea = () => {
 	const [isAgreed, setIsAgreed] = useState(true);
 
 	const handleConfirm = async (e: any) => {
-		e.preventDefault()
+		e.preventDefault();
 		try {
 			const processedData = {
 				address,
@@ -41,14 +40,13 @@ const CheckOutArea = () => {
 				// cuponData,
 				// selectedMethod,
 				// isAgreed
-			}
+			};
 
 			const res = await addOrderPlacement(processedData).unwrap()
+			// console.log('res', processedData);
 			console.log('res', res);
-		} catch (error) {
-
-		}
-	}
+		} catch (error) {}
+	};
 
 	return (
 		<Flex className='flex-col md:flex-row gap-10 items-start mt-10 font-primaryFont'>
@@ -61,7 +59,8 @@ const CheckOutArea = () => {
 				setIsAgreed={setIsAgreed}
 				isAgreed={isAgreed}
 				setSelectedMethod={setSelectedMethod}
-				selectedMethod={selectedMethod} />
+				selectedMethod={selectedMethod}
+			/>
 		</Flex>
 	);
 };

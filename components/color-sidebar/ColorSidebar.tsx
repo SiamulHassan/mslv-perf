@@ -1,7 +1,43 @@
+// Updated ColorSidebar component with API integration
 'use client';
-import React, { createContext, useContext, useState } from 'react';
-import { Flex, PrimaryText } from '../reusables';
-import { ChevronDown, ChevronUp, X, Minus } from 'lucide-react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { Flex } from '../reusables';
+import { ChevronDown, Minus } from 'lucide-react';
+import { useGetAllQuery } from '@/store/services/commonApi';
+
+// Add interface for API response
+interface Product {
+	id: string;
+	name: string;
+	price: number;
+	color?: string;
+	size?: string;
+	stock?: number;
+	description?: string;
+	parent?: {
+		id: string;
+		name: string;
+	};
+	subcategories?: Array<{
+		id: string;
+		name: string;
+	}>;
+	collections?: Array<{
+		id: string;
+		name: string;
+	}>;
+}
+
+interface FilterResponse {
+	success: boolean;
+	doc: Product[];
+	docsInPage: number;
+	totalDocs: number;
+	currentPage: number;
+	limit: number;
+	totalPages: number;
+	appliedFilters: any;
+}
 
 // Add CSS for dual range slider
 const rangeSliderStyles = `
@@ -66,6 +102,12 @@ type SidebarContextType = {
 	clearAll: () => void;
 	priceRange: { min: string; max: string };
 	updatePriceRange: (min: string, max: string) => void;
+	applyFilters: () => void;
+	isLoading: boolean;
+	products: Product[];
+	totalProducts: number;
+	currentPage?: number;
+	totalPages?: number;
 };
 
 const SidebarContext = createContext<SidebarContextType | null>(null);
@@ -79,29 +121,102 @@ export const useNavContext = () => {
 const ColorSidebar = ({
 	children,
 	isMobile = false,
-}: {
-	children: React.ReactNode;
-	isMobile?: boolean;
-}) => {
-	const [selectedFilters, setSelectedFilters] = useState<{
-		[key: string]: string[];
-	}>({});
-	const [priceRange, setPriceRange] = useState({ min: '349', max: '5549' });
+	onProductsUpdate,
+	selectedFilters,
+	setSelectedFilters,
+	priceRange,
+	setPriceRange,
+	isLoading,
+	setIsLoading,
+	products,
+	setProducts,
+	totalProducts,
+	setTotalProducts,
+}: any) => {
+	// const [currentPage, setCurrentPage] = useState(1);
+	// const [totalPages, setTotalPages] = useState(0);
+	// API call function
+	const fetchFilteredProducts = async (page: number = 1) => {
+		setIsLoading(true);
+		try {
+			const params = new URLSearchParams();
+			params.append('page', page.toString());
+			params.append('limit', '50'); // Adjust as needed
+
+			// Add price filters
+			if (priceRange.min) params.append('minPrice', priceRange.min);
+			if (priceRange.max) params.append('maxPrice', priceRange.max);
+
+			// Add color filters
+			if (selectedFilters.COLOR && selectedFilters.COLOR.length > 0) {
+				params.append('colors', selectedFilters.COLOR.join(','));
+			}
+
+			// Add size filters
+			if (selectedFilters.SIZE && selectedFilters.SIZE.length > 0) {
+				params.append('sizes', selectedFilters.SIZE.join(','));
+			}
+
+			const response = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND}/products?${params.toString()}`
+			);
+			const data: FilterResponse = await response.json();
+
+			if (data.success) {
+				setProducts(data.doc);
+				setTotalProducts(data.totalDocs);
+				// setCurrentPage(data.currentPage);
+				// setTotalPages(data.totalPages);
+
+				// Call callback if provided
+				if (onProductsUpdate) {
+					onProductsUpdate(data);
+				}
+			}
+		} catch (error) {
+			console.error('Error fetching products:', error);
+		} finally {
+			setIsLoading(false);
+		}
+	};
+
+	// Apply filters function
+	const applyFilters = () => {
+		// console.log('Applying filters:', {
+		// 	selectedFilters,
+		// 	priceRange,
+		// });
+		fetchFilteredProducts(1); // Reset to page 1 when applying filters
+	};
+
+	// Auto-apply filters when they change (optional - you might want manual apply)
+	useEffect(() => {
+		const timeoutId = setTimeout(() => {
+			applyFilters();
+		}, 500); // Debounce API calls
+
+		return () => clearTimeout(timeoutId);
+	}, [selectedFilters, priceRange]);
+
+	// Initial load
+	useEffect(() => {
+		fetchFilteredProducts();
+	}, []);
 
 	const toggleFilter = (category: string, value: string) => {
-		console.log('clicked', category, value);
-		setSelectedFilters(prev => {
+		// console.log('Toggle filter:', category, value);
+		setSelectedFilters((prev: any) => {
 			const current = prev[category] || [];
 			const exists = current.includes(value);
 			const updated = exists
-				? current.filter(v => v !== value)
+				? current.filter((v: any) => v !== value)
 				: [...current, value];
 			return { ...prev, [category]: updated };
 		});
 	};
 
 	const clearCategory = (category: string) => {
-		setSelectedFilters(prev => ({ ...prev, [category]: [] }));
+		setSelectedFilters((prev: any) => ({ ...prev, [category]: [] }));
 	};
 
 	const clearAll = () => {
@@ -122,13 +237,20 @@ const ColorSidebar = ({
 				clearAll,
 				priceRange,
 				updatePriceRange,
+				applyFilters,
+				isLoading,
+				products,
+				totalProducts,
+				// currentPage,
+				// totalPages,
 			}}
 		>
 			<div
-				className={`${isMobile
-					? 'p-6'
-					: 'border-r border-subHeader w-full lg:max-w-[300px] h-full'
-					}`}
+				className={`${
+					isMobile
+						? 'p-6'
+						: 'border-r border-subHeader w-full lg:max-w-[300px] h-full'
+				}`}
 			>
 				{children}
 			</div>
@@ -136,15 +258,22 @@ const ColorSidebar = ({
 	);
 };
 
-// Price Range Display Component
+// Updated PriceRangeDisplay with better integration
 const PriceRangeDisplay = () => {
-	const { priceRange, updatePriceRange, selectedFilters } = useNavContext();
+	const { priceRange, updatePriceRange, selectedFilters, clearAll, isLoading } =
+		useNavContext();
 	const [open, setOpen] = useState(true);
 	const [minValue, setMinValue] = useState(349);
 	const [maxValue, setMaxValue] = useState(5549);
 
 	const minLimit = 100;
 	const maxLimit = 10000;
+
+	// Sync local state with context
+	useEffect(() => {
+		setMinValue(parseInt(priceRange.min));
+		setMaxValue(parseInt(priceRange.max));
+	}, [priceRange]);
 
 	const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const value = Math.min(parseInt(e.target.value), maxValue - 1);
@@ -158,15 +287,12 @@ const PriceRangeDisplay = () => {
 		updatePriceRange(minValue.toString(), value.toString());
 	};
 
-	// ========== fillter all function ==========
-	const handleFilterAll = () => {
-		console.log('Apply all filters:', {
-			selectedFilters,
-			priceRange: { min: minValue, max: maxValue },
-		});
-	};
+	// Calculate active filter count
+	const activeFilterCount = Object.values(selectedFilters).reduce(
+		(acc, filters) => acc + filters.length,
+		0
+	);
 
-	// Calculate the position and width of the active range
 	const getTrackStyle = () => {
 		const minPercent = ((minValue - minLimit) / (maxLimit - minLimit)) * 100;
 		const maxPercent = ((maxValue - minLimit) / (maxLimit - minLimit)) * 100;
@@ -179,11 +305,31 @@ const PriceRangeDisplay = () => {
 	return (
 		<>
 			<div className='border-b border-subHeader w-[95%] font-primaryFont'>
-				<Flex className='items-center justify-between gap-2 pt-2 pb-4 font-primary text-xl font-semibold  text-categroyMenu tracking-wide'>
-					Filter
-					<button onClick={handleFilterAll} className='px-2 text-sm font-normal text-[#00000099] bg-[#00000033] cursor-pointer'>Reset</button>
+				<Flex className='items-center justify-between gap-2 pt-2 pb-4 font-primary text-xl font-semibold text-categroyMenu tracking-wide'>
+					<div className='flex items-center gap-2'>
+						Filter
+						{activeFilterCount > 0 && (
+							<span className='bg-blue-500 text-white text-xs px-2 py-1 rounded-full'>
+								{activeFilterCount}
+							</span>
+						)}
+						{isLoading && (
+							<div className='w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin'></div>
+						)}
+					</div>
+					<button
+						onClick={clearAll}
+						disabled={isLoading}
+						className={`px-2 text-sm font-normal text-[#00000099] bg-[#00000033] cursor-pointer hover:bg-[#00000055] transition-colors ${
+							isLoading ? 'opacity-50 cursor-not-allowed' : ''
+						}`}
+					>
+						Reset
+					</button>
 				</Flex>
 			</div>
+
+			{/* Price Range Section */}
 			<div className='border-b pt-6 border-subHeader w-[95%]'>
 				<div className='flex justify-between items-center'>
 					<h3 className='font-medium text-[18px]'>Price</h3>
@@ -194,12 +340,8 @@ const PriceRangeDisplay = () => {
 
 				{open && (
 					<div className=''>
-						{/* Dual Range Slider */}
 						<div className='dual-range-container my-[10px]'>
-							{/* Active track */}
 							<div className='dual-range-track' style={getTrackStyle()}></div>
-
-							{/* Min range input */}
 							<input
 								type='range'
 								min={minLimit}
@@ -207,9 +349,8 @@ const PriceRangeDisplay = () => {
 								value={minValue}
 								onChange={handleMinChange}
 								className='dual-range-input'
+								disabled={isLoading}
 							/>
-
-							{/* Max range input */}
 							<input
 								type='range'
 								min={minLimit}
@@ -217,23 +358,39 @@ const PriceRangeDisplay = () => {
 								value={maxValue}
 								onChange={handleMaxChange}
 								className='dual-range-input'
+								disabled={isLoading}
 							/>
 						</div>
 
-						{/* Price Display and Filter Button */}
 						<Flex className='items-center gap-2 pt-2 pb-4 font-primary text-[14px] lg:text-base text-categroyMenu font-normal tracking-wide'>
 							Price:
 							<input
 								value={minValue}
-								type="number"
-								onChange={(e) => setMinValue(Number(e.target.value))}
-								className='text-center w-[60px] border border-[#00000044] text-sm rounded-sm' />
+								type='number'
+								min={minLimit}
+								max={maxValue - 1}
+								onChange={e => {
+									const value = Math.min(Number(e.target.value), maxValue - 1);
+									setMinValue(value);
+									updatePriceRange(value.toString(), maxValue.toString());
+								}}
+								disabled={isLoading}
+								className='text-center w-[60px] border border-[#00000044] text-sm rounded-sm disabled:opacity-50'
+							/>
 							-
 							<input
 								value={maxValue}
-								type="number"
-								onChange={(e) => setMaxValue(Number(e.target.value))}
-								className='text-center w-[60px] border border-[#00000044] text-sm rounded-sm' />
+								type='number'
+								min={minValue + 1}
+								max={maxLimit}
+								onChange={e => {
+									const value = Math.max(Number(e.target.value), minValue + 1);
+									setMaxValue(value);
+									updatePriceRange(minValue.toString(), value.toString());
+								}}
+								disabled={isLoading}
+								className='text-center w-[60px] border border-[#00000044] text-sm rounded-sm disabled:opacity-50'
+							/>
 						</Flex>
 					</div>
 				)}
@@ -242,77 +399,23 @@ const PriceRangeDisplay = () => {
 	);
 };
 
-// Size Filter Component
-const SizeFilter = () => {
-	const [open, setOpen] = useState(true);
-	const { selectedFilters, toggleFilter } = useNavContext();
-
-	const sizeOptions = [
-		{ name: 'Extra Large (XL & XXL)', value: 'xl-xxl' },
-		{ name: 'Large (L)', value: 'large' },
-		{ name: 'Medium (M)', value: 'medium' },
-		{ name: 'Small (S)', value: 'small' },
-	];
-
-	const selected = selectedFilters['SIZE'] || [];
-
-	return (
-		<div className='py-4 border-b border-subHeader w-[95%]'>
-			<div className='flex justify-between items-center pb-4'>
-				<h3 className='font-medium text-base'>Sizes</h3>
-				<button onClick={() => setOpen(!open)}>
-					{open ? <Minus size={16} /> : <ChevronDown size={16} />}
-				</button>
-			</div>
-
-			{open && (
-				<div className='space-y-3'>
-					{sizeOptions.map(size => {
-						const isChecked = selected.includes(size.value);
-						return (
-							<label
-								key={size.value}
-								className='flex items-center gap-3 cursor-pointer'
-							>
-								<input
-									type='checkbox'
-									checked={isChecked}
-									onChange={() => toggleFilter('SIZE', size.value)}
-									className='w-4 h-4 rounded border-gray-300'
-								/>
-								<span className='text-sm text-primaryText font-primaryFont font-normal'>
-									{size.name}
-								</span>
-							</label>
-						);
-					})}
-				</div>
-			)}
-		</div>
-	);
-};
-
-// Color Filter Component
+// Updated ColorFilter with better visual feedback
 const ColorFilter = () => {
+	const colorsData = useGetAllQuery({ path: 'products/product-colors' });
 	const [open, setOpen] = useState(true);
-	const { selectedFilters, toggleFilter } = useNavContext();
-
-	const colorOptions = [
-		{ name: 'Black', value: 'black', color: 'bg-black' },
-		{ name: 'Blue', value: 'blue', color: 'bg-blue-500' },
-		{ name: 'Green', value: 'green', color: 'bg-green-500' },
-		{ name: 'Yellow', value: 'yellow', color: 'bg-yellow-400' },
-		{ name: 'Indigo', value: 'indigo', color: 'bg-indigo-600' },
-		{ name: 'Light-Blue', value: 'light-blue', color: 'bg-blue-300' },
-		{ name: 'Red', value: 'red', color: 'bg-red-500' },
-	];
+	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 
 	const selected = selectedFilters['COLOR'] || [];
 
 	return (
 		<div className='py-4 w-[95%]'>
 			<div className='flex justify-between items-center pb-4'>
-				<h3 className='font-medium text-base'>Color</h3>
+				<h3 className='font-medium text-base'>
+					Color{' '}
+					{selected.length > 0 && (
+						<span className='text-blue-500 text-sm'>({selected.length})</span>
+					)}
+				</h3>
 				<button onClick={() => setOpen(!open)}>
 					{open ? <Minus size={16} /> : <ChevronDown size={16} />}
 				</button>
@@ -320,34 +423,57 @@ const ColorFilter = () => {
 
 			{open && (
 				<div className='space-y-3'>
-					{colorOptions.map(color => {
-						const isChecked = selected.includes(color.value);
+					{colorsData?.data?.map((colors: any) => {
+						const isChecked = selected.includes(colors?.color);
 						return (
 							<label
-								key={color.value}
-								className='flex items-center gap-4 cursor-pointer'
+								key={colors?.color}
+								className={`flex items-center gap-4 cursor-pointer transition-opacity ${
+									isLoading
+										? 'opacity-50 pointer-events-none'
+										: 'hover:opacity-75'
+								}`}
 							>
 								<div className='relative'>
-									{/* Hidden checkbox */}
 									<input
 										type='checkbox'
 										checked={isChecked}
-										onChange={() => toggleFilter('COLOR', color.value)}
+										onChange={() => toggleFilter('COLOR', colors?.color)}
+										disabled={isLoading}
 										className='sr-only'
 									/>
-									{/* Custom rounded checkbox with color */}
 									<div
-										className={`w-5 h-5 rounded-full ${color.color
-											} outline-1 outline-offset-2 ${isChecked ? 'outline-black' : 'outline-[#8b8b8b]'
-											} flex items-center justify-center`}
+										className={`w-5 h-5 rounded-full outline-2 outline-offset-2 transition-all ${
+											isChecked
+												? 'outline outline-blue-500 scale-110'
+												: 'outline-[#8b8b8b]'
+										} flex items-center justify-center`}
+										style={{ backgroundColor: colors?.color || 'red' }}
 									>
-										{/* {isChecked && (
-											<div className='w-2 h-2 bg-white rounded-full'></div>
-										)} */}
+										{isChecked && (
+											<div className='w-2 h-2 bg-white rounded-full shadow-sm'></div>
+										)}
 									</div>
+									{/* <div
+										className={`w-5 h-5 rounded-full ${
+											colors?.color ? colors?.color : 'bg-red-400'
+										} outline-2 outline-offset-2 transition-all ${
+											isChecked
+												? 'outline outline-blue-500 scale-110'
+												: 'outline-[#8b8b8b]'
+										} flex items-center justify-center`}
+									>
+										{isChecked && (
+											<div className='w-2 h-2 bg-white rounded-full shadow-sm'></div>
+										)}
+									</div> */}
 								</div>
-								<span className='text-sm text-primaryText font-normal'>
-									{color.name}
+								<span
+									className={`text-sm font-normal transition-colors ${
+										isChecked ? 'text-blue-600 font-medium' : 'text-primaryText'
+									}`}
+								>
+									{colors?.color?.toUpperCase()}
 								</span>
 							</label>
 						);
@@ -358,169 +484,75 @@ const ColorFilter = () => {
 	);
 };
 
-// Updated MenuItems component (kept for backward compatibility)
-type MenuItemsProps = {
-	title: string;
-	data: { _id: string; name: string; quantity: number }[];
-	defaultOpen?: boolean;
-	showLimit?: number;
-	colorMode?: boolean;
-};
-
-const MenuItems = ({
-	title,
-	data,
-	defaultOpen = true,
-	showLimit = 8,
-	colorMode = false,
-}: MenuItemsProps) => {
-	const [open, setOpen] = useState(defaultOpen);
-	const [showMore, setShowMore] = useState(false);
-	const { selectedFilters, toggleFilter } = useNavContext();
-
-	const selected = selectedFilters[title] || [];
-	const visibleData = showMore ? data : data.slice(0, showLimit);
-
-	// Color mapping for color mode
-	const getColorClass = (colorName: string) => {
-		const colorMap: { [key: string]: string } = {
-			black: 'bg-black',
-			blue: 'bg-blue-500',
-			green: 'bg-green-500',
-			yellow: 'bg-yellow-400',
-			indigo: 'bg-indigo-600',
-			'light-blue': 'bg-blue-300',
-			red: 'bg-red-500',
-			seagreen: 'bg-emerald-600',
-			crimson: 'bg-red-600',
-			royalblue: 'bg-blue-700',
-			goldenrod: 'bg-yellow-600',
-			darkorchid: 'bg-purple-600',
-			coral: 'bg-orange-400',
-			forestgreen: 'bg-green-700',
-			steelblue: 'bg-blue-600',
-		};
-		return colorMap[colorName.toLowerCase()] || 'bg-gray-400';
-	};
-
-	return (
-		<div className='border-b border-gray-200'>
-			<div className='flex justify-between items-center'>
-				<h3 className='font-medium text-base'>{title}</h3>
-				<button onClick={() => setOpen(!open)}>
-					{open ? <Minus size={16} /> : <ChevronDown size={16} />}
-				</button>
-			</div>
-
-			{open && (
-				<div className='px-4 pb-3'>
-					<div className='space-y-3'>
-						{visibleData.map(item => {
-							const isChecked = selected.includes(item.name);
-							return (
-								<label
-									key={item._id}
-									className='flex items-center gap-3 cursor-pointer'
-								>
-									{colorMode ? (
-										<div className='relative'>
-											<div
-												className={`w-4 h-4 rounded-full ${getColorClass(
-													item.name
-												)} ${item.name.toLowerCase() === 'black'
-													? 'border border-gray-300'
-													: ''
-													}`}
-											></div>
-											{isChecked && (
-												<div className='absolute inset-0 flex items-center justify-center'>
-													<div className='w-2 h-2 bg-white rounded-full'></div>
-												</div>
-											)}
-										</div>
-									) : (
-										<input
-											type='checkbox'
-											checked={isChecked}
-											onChange={() => toggleFilter(title, item.name)}
-											className='w-4 h-4 rounded border-gray-300'
-										/>
-									)}
-									<span className='text-sm text-gray-700'>
-										{item.name} {item.quantity && `(${item.quantity})`}
-									</span>
-								</label>
-							);
-						})}
-					</div>
-
-					{data.length > showLimit && (
-						<button
-							onClick={() => setShowMore(!showMore)}
-							className='mt-3 text-sm text-gray-500 hover:text-gray-700'
-						>
-							{showMore ? 'Show Less' : 'Show More'}
-						</button>
-					)}
-				</div>
-			)}
-		</div>
-	);
-};
-
-// Updated PriceFilter (kept for backward compatibility)
-const PriceFilter = () => {
+// Keep existing SizeFilter component with similar updates...
+const SizeFilter = () => {
+	const sizesData: any = useGetAllQuery({ path: 'products/product-sizes' });
+	// console.log('sizes rsData:', sizesData);
 	const [open, setOpen] = useState(true);
-	const { priceRange, updatePriceRange } = useNavContext();
+	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 
-	const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		updatePriceRange(e.target.value, priceRange.max);
-	};
+	// const sizeOptions = [
+	// 	{ name: 'Extra Large (XL & XXL)', value: 'xl' },
+	// 	{ name: 'Large (L)', value: 'L' },
+	// 	{ name: 'Medium (M)', value: 'm' },
+	// 	{ name: 'Small (S)', value: 's' },
+	// ];
 
-	const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		updatePriceRange(priceRange.min, e.target.value);
-	};
+	const selected = selectedFilters['SIZE'] || [];
 
 	return (
-		<div className='border-b border-gray-200'>
-			<div className='flex justify-between items-center px-4 py-3'>
-				<h3 className='font-medium text-base'>Price</h3>
+		<div className='py-4 border-b border-subHeader w-[95%]'>
+			<div className='flex justify-between items-center pb-4'>
+				<h3 className='font-medium text-base'>
+					Sizes{' '}
+					{selected.length > 0 && (
+						<span className='text-blue-500 text-sm'>({selected.length})</span>
+					)}
+				</h3>
 				<button onClick={() => setOpen(!open)}>
 					{open ? <Minus size={16} /> : <ChevronDown size={16} />}
 				</button>
 			</div>
 
 			{open && (
-				<div className='px-4 pb-3'>
-					<div className='text-sm text-gray-600 mb-2'>
-						Price: ${priceRange.min} - ${priceRange.max}
-					</div>
-					<div className='flex gap-2'>
-						<input
-							type='number'
-							placeholder='Min'
-							value={priceRange.min}
-							onChange={handleMinChange}
-							className='flex-1 border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-500'
-						/>
-						<input
-							type='number'
-							placeholder='Max'
-							value={priceRange.max}
-							onChange={handleMaxChange}
-							className='flex-1 border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-500'
-						/>
-					</div>
+				<div className='space-y-3'>
+					{sizesData?.data?.map((sizes: any) => {
+						const isChecked = selected.includes(sizes.size);
+						return (
+							<label
+								key={sizes.size}
+								className={`flex items-center gap-3 cursor-pointer transition-opacity ${
+									isLoading
+										? 'opacity-50 pointer-events-none'
+										: 'hover:opacity-75'
+								}`}
+							>
+								<input
+									type='checkbox'
+									checked={isChecked}
+									onChange={() => toggleFilter('SIZE', sizes.size)}
+									disabled={isLoading}
+									className='w-4 h-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500'
+								/>
+								<span
+									className={`text-sm font-primaryFont font-normal transition-colors ${
+										isChecked ? 'text-blue-600 font-medium' : 'text-primaryText'
+									}`}
+								>
+									{sizes?.size?.toUpperCase()}
+								</span>
+							</label>
+						);
+					})}
 				</div>
 			)}
 		</div>
 	);
 };
 
-ColorSidebar.MenuItems = MenuItems;
-ColorSidebar.PriceFilter = PriceFilter;
-ColorSidebar.SizeFilter = SizeFilter;
-ColorSidebar.ColorFilter = ColorFilter;
+// Export everything
 ColorSidebar.PriceRangeDisplay = PriceRangeDisplay;
+ColorSidebar.ColorFilter = ColorFilter;
+ColorSidebar.SizeFilter = SizeFilter;
 
 export default ColorSidebar;

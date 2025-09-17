@@ -5,7 +5,7 @@ import BannerSlider from './BannerSlider';
 import { categoriesData } from '@/app/api/fakeApi/menuData';
 import FeaturesBar from './FeaturesBar';
 
-const BannerMenu = ({ catData }: any) => {
+const BannerMenu = ({ catData,homeBannerData }: any) => {
 	return (
 		<Container>
 			<div className='grid grid-cols-1 lg:grid-cols-[260px_minmax(375px,_1fr)] gap-6 mt-4'>
@@ -16,7 +16,7 @@ const BannerMenu = ({ catData }: any) => {
 					</Sidebar>
 				</div>
 				<div className=''>
-					<BannerSlider />
+					<BannerSlider homeBannerData={homeBannerData} />
 					<div className='mt-4'>
 						<FeaturesBar />
 					</div>

@@ -5,6 +5,7 @@ import { PrimaryText, SecondaryText } from '../../Fonts';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useNavContext } from '../Sidebar';
 import { slugify } from '@/lib/slugify';
+import { img } from 'framer-motion/m';
 
 const MainCategory = ({
 	isMobile,
@@ -14,7 +15,7 @@ const MainCategory = ({
 	toggleExpand,
 	pagetype,
 }: any) => {
-	console.log('parent:', parents);
+	// console.log('parent:', parents);
 	return (
 		<ul
 			className={`w-full ${
@@ -62,13 +63,14 @@ const MainCategory = ({
 										isExpanded ? 'text-mainHeader' : 'text-categroyMenu'
 									} hover:text-secondaryColor`}
 								>
-									{parent?.icon && (
-										<parent.icon
-											size={18}
-											className={`${
-												isExpanded ? 'text-mainHeader' : 'text-primaryText'
-											}`}
-										/>
+									{parent?.imageIcon && (
+										<img src={parent?.imageIcon} className='h-[28px]' />
+										// <parent.icon
+										// 	size={18}
+										// 	className={`${
+										// 		isExpanded ? 'text-mainHeader' : 'text-primaryText'
+										// 	}`}
+										// />
 									)}
 
 									<PrimaryText className='lg:text-sm xl:text-base font-light hover:text-mainHeader'>

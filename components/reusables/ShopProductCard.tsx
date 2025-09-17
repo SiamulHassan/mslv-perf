@@ -11,7 +11,7 @@ import { Modal, ProductModal, SecondaryHeading, SecondaryText } from './index';
 type ProductCardProps = {
 	id?: string;
 	name: string;
-	images: any;
+	images?: any;
 	discount?: number;
 	rating?: any;
 	regularPrice?: number;
@@ -60,7 +60,7 @@ const ShopProductCard = ({
 							</button>
 						</Flex>
 						<img
-							src={images[0] ?? ""}
+							src={images?.[0] ?? "/placeholder.png"}
 							alt={name}
 							className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 						/>

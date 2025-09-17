@@ -11,34 +11,32 @@ import TopCategories from '@/components/homepage/top-categories/TopCategories';
 import getAll from '@/lib/ssr/getAll';
 
 export default async function Home() {
-
 	const res = await getAll({ path: 'collections' });
 	const categories = await getAll({ path: 'categories' });
-
+	const homeBannerData = await getAll({ path: 'home-banners' });
+	console.log('categories', categories);
 	return (
 		<>
 			<Layout>
-				<BannerMenu catData={categories?.doc}/>
+				<BannerMenu catData={categories?.doc} homeBannerData={homeBannerData} />
 				<Container>
-					<TopCategories />
+					<TopCategories catData={categories?.doc}/>
 				</Container>
 				<Container className='px-[16px] lg:px-12'>
-					{
-						res?.map((item: any) => (
-							<section key={item.id}>
-								<CategoryBadges
-									className='bg-newArrivalBtn'
-									iconColor='text-newArrivalBtn'
-									label={item.name}
-									icon={<CgNotes />}
-								/>
-								<HomePageProducts
-									data={item?.products}
-									link='/category/new-arrivals'
-								/>
-							</section>
-						))
-					}
+					{res?.map((item: any) => (
+						<section key={item.id}>
+							<CategoryBadges
+								className='bg-newArrivalBtn'
+								iconColor='text-newArrivalBtn'
+								label={item.name}
+								icon={<CgNotes />}
+							/>
+							<HomePageProducts
+								data={item?.products}
+								link='/category/new-arrivals'
+							/>
+						</section>
+					))}
 
 					<div className='bg-white mb-section py-8'>
 						<Subscription />
