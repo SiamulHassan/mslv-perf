@@ -47,8 +47,8 @@ const TopCategories = ({catData}:any) => {
 			<Slider {...settings}>
 				{mapped?.map((cat: any) => (
 					<Link
-						href={`/category/${slugify(cat?.name)}`}
-						key={cat?._id}
+						href={`/category/${slugify(cat?.name)}_${cat?.id}`}
+						key={cat?.id}
 						className='px-2 cursor-pointer'
 					>
 						<TopCatCard category={cat} />
