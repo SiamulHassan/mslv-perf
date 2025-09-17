@@ -1,0 +1,142 @@
+"use client"
+import React, { useState } from 'react'
+import { Camera, Save, User, Mail } from "lucide-react";
+import { Flex } from '../reusables';
+import { useUserInfoQuery } from '@/store/services/commonApi';
+
+type Props = {
+  id: any
+}
+
+const ProfileInfo = ({ id }: Props) => {
+console.log(id)
+  const { data } = useUserInfoQuery(id)
+  console.log(data)
+
+  const [profile, setProfile] = useState({
+    name: "John Doe",
+    email: "john.doe@example.com",
+    profileImage: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
+  });
+
+  // Edit mode state
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({ ...profile });
+
+
+  const handleSave = () => {
+    setProfile({ ...editForm });
+    setIsEditing(false);
+  };
+
+  const handleCancel = () => {
+    setEditForm({ ...profile });
+    setIsEditing(false);
+  };
+
+  const handleImageChange = (event: any) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (e.target) {
+          setEditForm({ ...editForm, profileImage: e.target.result as string });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  return (
+    <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
+      <Flex className="flex items-center justify-between mb-6">
+        <h1 className="text-3xl font-bold text-gray-900">Profile</h1>
+        {!isEditing ? (
+          <button
+            onClick={() => setIsEditing(true)}
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+          >
+            Edit Profile
+          </button>
+        ) : (
+          <div className="flex space-x-3">
+            <button
+              onClick={handleSave}
+              className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-medium transition-colors flex items-center"
+            >
+              <Save className="w-4 h-4 mr-2" />
+              Save
+            </button>
+            <button
+              onClick={handleCancel}
+              className="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        )}
+      </Flex>
+
+      <Flex className="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-8">
+        {/* Profile Image */}
+        <div className="relative">
+          <img
+            src={isEditing ? editForm.profileImage : profile.profileImage}
+            alt="Profile"
+            className="w-32 h-32 rounded-full object-cover border-4 border-gray-200"
+          />
+          {isEditing && (
+            <label className="absolute bottom-0 right-0 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full cursor-pointer transition-colors">
+              <Camera className="w-4 h-4" />
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+                className="hidden"
+              />
+            </label>
+          )}
+        </div>
+
+        {/* Profile Info */}
+        <Flex className="flex-1 space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              <User className="w-4 h-4 inline mr-2" />
+              Full Name
+            </label>
+            {isEditing ? (
+              <input
+                type="text"
+                value={editForm.name}
+                onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            ) : (
+              <p className="text-lg font-semibold text-gray-900">{profile.name}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              <Mail className="w-4 h-4 inline mr-2" />
+              Email Address
+            </label>
+            {isEditing ? (
+              <input
+                type="email"
+                value={editForm.email}
+                onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            ) : (
+              <p className="text-lg text-gray-700">{profile.email}</p>
+            )}
+          </div>
+        </Flex>
+      </Flex>
+    </div>
+  )
+}
+
+export default ProfileInfo

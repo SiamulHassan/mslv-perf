@@ -7,8 +7,7 @@ const page = () => {
 	return (
 		<Layout>
 			<Container>
-				<p>whislist</p>
-				{/* <WishListComponent /> */}
+				<WishListComponent />
 			</Container>
 		</Layout>
 	);

@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { GoSearch } from 'react-icons/go';
 import { useRouter } from 'next/navigation';
@@ -12,11 +12,27 @@ import { useSelector } from 'react-redux';
 // import { CircleUserRound, Handbag } from 'lucide-react';
 const NavMiddle = () => {
 	const CartSliceData = useSelector((state: any) => state.cart);
-
-	const [showCart, setShowCart] = useState(false);
+	// console.log('CartSliceData', CartSliceData);
 	const [searchVal, setSearchVal] = useState('');
-	const handleSearch = () => {};
-	const router = useRouter();
+
+	const router = useRouter()
+
+	const handleSearch = () => { };
+
+	const [userToken, setUserToken] = useState<string | null>(null);
+
+	useEffect(() => {
+		if (typeof window !== "undefined") {
+			const token = localStorage.getItem("token");
+			if (token) {
+				setUserToken(token);
+			} else {
+				router.push("/login")
+			}
+		}
+	}, []);
+
+
 	return (
 		<div className='w-full grid grid-cols-[max-content_1fr_max-content] items-center gap-x-4'>
 			<div className='max-w-[240px] text-white'>
@@ -60,13 +76,14 @@ const NavMiddle = () => {
 						className='cursor-pointer relative'
 					>
 						<FiHeart className='w-[28px] h-[28px] text-white' />
-						<Badge>0</Badge>
+						<Badge>
+							{CartSliceData?.totalItems}
+						</Badge>
 					</Link>
 					<Link
-						href='/login'
+						href={userToken ? "/profile" : "/login"}
 						target='_blank'
-						className='flex gap-2 cursor-pointer '
-					>
+						className='flex gap-2 cursor-pointer '>
 						<LuCircleUserRound className='w-[28px] h-[28px] text-white' />
 					</Link>
 				</Flex>
