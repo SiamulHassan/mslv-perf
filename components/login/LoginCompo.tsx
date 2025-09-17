@@ -2,16 +2,19 @@
 import React, { useState } from 'react';
 import { Forminput, Flex } from '@/components/reusables';
 import Link from 'next/link';
-import getAll from '@/lib/ssr/getAll';
 import { Bounce, toast } from 'react-toastify';
+import { useLoginMutation } from '@/store/services/commonApi';
+import { useRouter } from 'next/navigation';
 
 const LoginCompo = () => {
 
+  const [login, { isLoading }] = useLoginMutation()
+  const router = useRouter()
   const [spiner, setSpiner] = useState(false)
   // ======== Form hook
   const [formData, setFormData] = useState({
     email: '',
-    phone: '',
+    // phone: '',
     password: ''
   });
 
@@ -25,10 +28,12 @@ const LoginCompo = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const res = await getAll({ path: 'auth/login', });
-    if (res) {
-      setTimeout(() => {
-        setSpiner(false)
+    try {
+      const res = await login(formData).unwrap()
+      console.log(res);
+
+
+      if (res?.token) {
         toast.success('Sign Up Complete', {
           position: "top-right",
           autoClose: 1000,
@@ -40,7 +45,23 @@ const LoginCompo = () => {
           theme: "dark",
           transition: Bounce,
         });
-      }, 1000);
+        localStorage.setItem("token", res?.token)
+        localStorage.setItem("id", res?.id)
+        router.push("/profile")
+      }
+
+    } catch (err: any) {
+      toast.error(`${err.data.message}`, {
+        position: "top-right",
+        autoClose: 1000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+        transition: Bounce,
+      });
     }
   };
 
@@ -63,12 +84,12 @@ const LoginCompo = () => {
           value={formData.email}
           onChange={handleInputChange} />
 
-        <Forminput
+        {/* <Forminput
           type="number"
           name="phone"
           placeholder="Mobile No"
           value={formData.phone}
-          onChange={handleInputChange} />
+          onChange={handleInputChange} /> */}
 
         <Forminput
           type="password"
@@ -88,7 +109,7 @@ const LoginCompo = () => {
           className="mt-8 font-normal text-xl h-[50px] w-full bg-gradient-to-r hover:bg-gradient-to-l from-gradientFrom to-gradientTo text-[#ffffff] rounded-2xl cursor-pointer ">
           {
             spiner
-              ? <span className='loader'/>
+              ? <span className='loader' />
               : "Login"
           }
         </button>

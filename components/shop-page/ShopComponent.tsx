@@ -117,7 +117,7 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 					<div
 						className={
 							viewMode === 'grid'
-								? 'grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10'
+								? 'grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-y-10'
 								: 'flex flex-col gap-6'
 						}
 					>
@@ -134,8 +134,8 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 									sellPrice={item.sellPrice}
 									gridColDesign={
 										viewMode === 'grid'
-											? 'flex-col'
-											: 'flex-col sm:flex-row gap-4 lg:gap-10'
+											? 'flex-col w-fit'
+											: 'flex-col sm:flex-row gap-4 lg:gap-10 w-full'
 									}
 									gridColExtraDesign={
 										viewMode === 'grid'

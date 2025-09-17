@@ -57,6 +57,8 @@ const ProductCards = ({
 				img: images[0]
 			})
 		);
+
+		setIsOpen(false);
 	};
 
 	return (
@@ -148,6 +150,7 @@ const ProductCards = ({
 						regularPrice={regularPrice}
 						sellPrice={sellPrice}
 						rating={rating}
+						setIsOpen={setIsOpen}
 					/>
 				</Modal>
 			)}

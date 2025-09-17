@@ -10,13 +10,14 @@ type Props = {
 	regularPrice?: number;
 	sellPrice?: number;
 	rating?: number;
+	setIsOpen?: any;
 };
 
-const ProductModal = ({ id, name, images, discount, regularPrice, sellPrice, rating }: Props) => {
+const ProductModal = ({ id, name, images, discount, regularPrice, sellPrice, rating, setIsOpen }: Props) => {
 	return (
 		<Flex className='flex-col lg:flex-row gap-10 pb-4 w-full'>
 			<ImageArea image={images} />
-			<ProductDetails id={id} name={name} images={images} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} />
+			<ProductDetails id={id} name={name} images={images} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} setIsOpen={setIsOpen} />
 		</Flex>
 	);
 };

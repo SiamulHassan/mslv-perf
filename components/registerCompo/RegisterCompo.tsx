@@ -4,18 +4,18 @@ import { Flex, Forminput } from "@/components/reusables"
 import { FaFacebook } from 'react-icons/fa'
 import { TfiEmail } from "react-icons/tfi";
 import Link from 'next/link'
-import getAll from '@/lib/ssr/getAll';
 import { Bounce, toast } from 'react-toastify';
+import { useSignInMutation } from '@/store/services/commonApi';
 
 const RegisterCompo = () => {
 
-  const [spiner, setSpiner] = useState(false)
+  const [signIn, { isLoading }] = useSignInMutation();
   // ======== Form hook
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     password: '',
-    confirmPassword: ''
+    confirm: ''
   });
 
   // ======== Form input 
@@ -24,28 +24,38 @@ const RegisterCompo = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  console.log(isLoading)
   // ======== Form submit 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSpiner(true)
 
-    const res = await getAll({ path: 'auth/register', });
-    console.log(res);
-    if (res) {
-      setTimeout(() => {
-        setSpiner(false)
-        toast.success('Sign Up Complete', {
-          position: "top-right",
-          autoClose: 1000,
-          hideProgressBar: false,
-          closeOnClick: false,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "dark",
-          transition: Bounce,
-        });
-      }, 1000);
+    try {
+      const res = await signIn(formData).unwrap();
+
+      console.log(res);
+      toast.success('Sign Up Complete', {
+        position: "top-right",
+        autoClose: 1000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+        transition: Bounce,
+      });
+    } catch (err: any) {
+      toast.error(`${err.data.message}`, {
+        position: "top-right",
+        autoClose: 1000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+        transition: Bounce,
+      });
     }
   };
 
@@ -86,19 +96,19 @@ const RegisterCompo = () => {
 
         <Forminput
           type="password"
-          name="confirmPassword"
+          name="confirm"
           placeholder="Confirm Password"
-          value={formData.confirmPassword}
+          value={formData.confirm}
           onChange={handleInputChange}
         />
 
         <button
           type="submit"
-          disabled={spiner}
+          disabled={isLoading}
           className="mt-8 font-normal text-xl h-[50px] w-full bg-gradient-to-r hover:bg-gradient-to-l from-gradientFrom to-gradientTo text-[#ffffff] rounded-2xl cursor-pointer ">
           {
-            spiner
-              ? <span className='loader'/>
+            isLoading
+              ? <span className='loader' />
               : "Sign Up"
           }
         </button>
