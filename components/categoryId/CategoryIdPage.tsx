@@ -14,9 +14,11 @@ import { Cat } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { CgNotes } from 'react-icons/cg';
 // const data = [...cartData['New Arrivals']];
-const CategoryIdPage = () => {
-	// const allProductsData = await getAll({ path: 'products' });
-	const [allProductsData, setAllProductsData] = useState<any[]>([]);
+type Props = {
+	allProductsData?: any[];
+};
+const CategoryIdPage = ({ allProductsData = [] }: Props) => {
+	console.log('cate id page allProductsData', allProductsData);
 	const [selectedFilters, setSelectedFilters] = useState<{
 		[key: string]: string[];
 	}>({});
@@ -25,21 +27,6 @@ const CategoryIdPage = () => {
 	const [products, setProducts] = useState<any[]>([]);
 	const [totalProducts, setTotalProducts] = useState(0);
 	const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-
-	useEffect(() => {
-		const fetchProducts = async () => {
-			setIsLoading(true);
-			try {
-				const res = await getAll({ path: 'products' });
-				setAllProductsData(res);
-			} catch (err) {
-				console.error(err);
-			} finally {
-				setIsLoading(false);
-			}
-		};
-		fetchProducts();
-	}, []);
 
 	useEffect(() => {
 		const filtered = allProductsData.filter((item: any) => {
@@ -82,7 +69,19 @@ const CategoryIdPage = () => {
 			<Container>
 				<div className='grid grid-cols-1 lg:grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8'>
 					<div className='w-full h-full hidden lg:block'>
-						<ShopPageSidebar />
+						<ShopPageSidebar
+							priceRange={priceRange}
+							setPriceRange={setPriceRange}
+							isLoading={isLoading}
+							setIsLoading={setIsLoading}
+							selectedFilters={selectedFilters}
+							setSelectedFilters={setSelectedFilters}
+							// ✅ products not needed here anymore
+							products={products}
+							setProducts={setProducts}
+							totalProducts={totalProducts}
+							setTotalProducts={setTotalProducts}
+						/>
 					</div>
 					{/* mobile version shop page sidebar */}
 					<FilterMobile />
@@ -94,6 +93,7 @@ const CategoryIdPage = () => {
 							label={'New Arrivals'}
 							icon={<CgNotes />}
 						/>
+						{/* Product list */}
 						<div className='product-card mb-section'>
 							<div
 								className={
