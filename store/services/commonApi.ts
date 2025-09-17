@@ -337,8 +337,8 @@ export const commonApi = mainApi.injectEndpoints({
 			}),
 
 			// single product page
-			getSingleProduct: builder.query<any, string>({
-				query: (id: string) => `/products/${id}`,
+			getSingleProduct: builder.query<any, any>({
+				query: (id: any) => `/products/${id}`,
 				providesTags: ['singleProduct'],
 			}),
 

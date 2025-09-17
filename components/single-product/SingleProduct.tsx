@@ -3,11 +3,17 @@ import React from 'react';
 import ProductCartTop from './ProductCartTop';
 import ProductCartInfos from './ProductCartInfos';
 import ProductPageRelated from './ProductPageRelated';
-import { useGetSingleProductQuery } from '@/store/services/commonApi';
+import { useGetByIdQuery, useGetSingleProductQuery } from '@/store/services/commonApi';
 
-const SingleProduct = ({ id }: any) => {
+type SingleProductProps = {
+	id: any
+}
+
+const SingleProduct = ({ id }: SingleProductProps) => {
+	console.log(id)
 	const { data } = useGetSingleProductQuery(id);
-	
+	// const data = useGetByIdQuery({ path: 'products', id })
+	console.log('data ;;;;;;;', data)
 	return (
 		<div>
 			<ProductCartTop data={data} />

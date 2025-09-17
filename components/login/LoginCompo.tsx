@@ -2,9 +2,12 @@
 import React, { useState } from 'react';
 import { Forminput, Flex } from '@/components/reusables';
 import Link from 'next/link';
+import getAll from '@/lib/ssr/getAll';
+import { Bounce, toast } from 'react-toastify';
 
 const LoginCompo = () => {
 
+  const [spiner, setSpiner] = useState(false)
   // ======== Form hook
   const [formData, setFormData] = useState({
     email: '',
@@ -19,9 +22,26 @@ const LoginCompo = () => {
   };
 
   // ======== Form submit 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Login submitted:', formData);
+
+    const res = await getAll({ path: 'auth/login', });
+    if (res) {
+      setTimeout(() => {
+        setSpiner(false)
+        toast.success('Sign Up Complete', {
+          position: "top-right",
+          autoClose: 1000,
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "dark",
+          transition: Bounce,
+        });
+      }, 1000);
+    }
   };
 
   return (
@@ -45,9 +65,9 @@ const LoginCompo = () => {
 
         <Forminput
           type="number"
-          name="number"
+          name="phone"
           placeholder="Mobile No"
-          value={formData.email}
+          value={formData.phone}
           onChange={handleInputChange} />
 
         <Forminput
@@ -62,9 +82,15 @@ const LoginCompo = () => {
           Forgot password?
         </button>
 
-        <button onClick={handleSubmit}
-          className=" font-normal text-xl py-2 w-full bg-gradient-to-r hover:bg-gradient-to-l from-gradientFrom to-gradientTo text-[#ffffff] rounded-2xl cursor-pointer">
-          Login
+        <button
+          type="submit"
+          disabled={spiner}
+          className="mt-8 font-normal text-xl h-[50px] w-full bg-gradient-to-r hover:bg-gradient-to-l from-gradientFrom to-gradientTo text-[#ffffff] rounded-2xl cursor-pointer ">
+          {
+            spiner
+              ? <span className='loader'/>
+              : "Login"
+          }
         </button>
       </form>
     </Flex>

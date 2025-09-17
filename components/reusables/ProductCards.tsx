@@ -14,6 +14,8 @@ import {
 	SecondaryText,
 } from './index';
 import { ProductCartInfos, ProductCartTop } from '../single-product';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '@/store/slices/CartSlice';
 
 type ProductCardProps = {
 	name: string;
@@ -40,11 +42,26 @@ const ProductCards = ({
 		e.stopPropagation(); // Stop event bubbling
 		setIsOpen(!isOpen);
 	};
-	
+
+	const dispatch = useDispatch()
+
+	const handleAddToCart = () => {
+		dispatch(
+			addToCart({
+				id: id ?? "",
+				name,
+				size: "M",
+				color: "Black",
+				qty: 1,
+				price: sellPrice ?? regularPrice ?? 0,
+				img: images[0]
+			})
+		);
+	};
 
 	return (
 		<>
-			<Link href={`/products/ksi23230hg`}>
+			<Link href={`/products/${id}`}>
 				<div className='p-4 bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-card-addToCartBtn duration-200'>
 					{/* Image & Discount */}
 					<div className='relative'>
@@ -113,7 +130,7 @@ const ProductCards = ({
 							<CartButton
 								buttonColor='bg-card-addToCartBtn hover:bg-card-orderNowBtn rounded-none'
 								buttonName='Add to Cart'
-								onClick={() => { }}
+								onClick={handleAddToCart}
 							/>
 						</Flex>
 					</div>
@@ -126,7 +143,7 @@ const ProductCards = ({
 					<ProductModal
 						id={id}
 						name={name}
-						image={images}
+						images={images}
 						discount={discount}
 						regularPrice={regularPrice}
 						sellPrice={sellPrice}

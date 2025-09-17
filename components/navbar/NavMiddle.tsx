@@ -59,7 +59,7 @@ const NavMiddle = () => {
 					<Link href='/wishlist' target='_blank' className='cursor-pointer relative'>
 						<FiHeart className='w-[28px] h-[28px] text-white' />
 						<Badge>
-							<span>0</span>
+							0
 						</Badge>
 					</Link>
 					<Link href='/login' target='_blank' className='flex gap-2 cursor-pointer '>

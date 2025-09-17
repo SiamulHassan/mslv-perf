@@ -19,10 +19,10 @@ type Props = {
 	regularPrice?: number;
 	sellPrice?: number;
 	rating?: number;
-	image: any;
+	images: any;
 }
 
-const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, image }: Props) => {
+const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, images }: Props) => {
 	const dispatch = useDispatch();
 	const [selectedSize, setSelectedSize] = useState<string>('M');
 	const [selectedColor, setSelectedColor] = useState<string>('black');
@@ -35,9 +35,7 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 		}
 	};
 
-	const handleAddToCart = (e: any) => {
-		e.preventDefault();
-
+	const handleAddToCart = () => {
 		dispatch(
 			addToCart({
 				id: id ?? "",
@@ -46,7 +44,7 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 				color: selectedColor,
 				qty: quantity,
 				price: sellPrice ?? regularPrice ?? 0,
-				img: image
+				img: images
 			})
 		);
 	};

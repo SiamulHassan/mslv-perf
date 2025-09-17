@@ -11,7 +11,7 @@ import { Modal, ProductModal, SecondaryHeading, SecondaryText } from './index';
 type ProductCardProps = {
 	id?: string;
 	name: string;
-	image: any;
+	images: any;
 	discount?: number;
 	rating?: any;
 	regularPrice?: number;
@@ -24,7 +24,7 @@ type ProductCardProps = {
 const ShopProductCard = ({
 	id,
 	name,
-	image,
+	images,
 	discount,
 	rating,
 	regularPrice,
@@ -60,7 +60,7 @@ const ShopProductCard = ({
 							</button>
 						</Flex>
 						<img
-							src={image[0]}
+							src={images[0] ?? ""}
 							alt={name}
 							className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 						/>
@@ -116,7 +116,7 @@ const ShopProductCard = ({
 			{/* Render Modal Outside Link */}
 			{isOpen && (
 				<Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-					<ProductModal id={id} name={name} image={image} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} />
+					<ProductModal id={id} name={name} images={images} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} />
 				</Modal>
 			)}
 		</>
