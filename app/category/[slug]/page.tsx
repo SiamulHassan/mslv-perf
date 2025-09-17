@@ -1,4 +1,5 @@
 import CategoryIdPage from '@/components/categoryId/CategoryIdPage';
+import Layout from '@/components/layout/Layout';
 import getAll from '@/lib/ssr/getAll';
 
 const page = async ({ params }: any) => {
@@ -6,15 +7,15 @@ const page = async ({ params }: any) => {
 	const id = paramsVal.slug.split('_').pop();
 	// console.log('paramsVal', paramsVal);
 	// console.log('paramsVal id:::', id);
-	const categoryData = await getAll({
+	const productsData = await getAll({
 		path: `products`,
 		categoryId: id,
 	});
 	// console.log('cate prod data', categoryData);
 	return (
-		<>
-			<CategoryIdPage allProductsData={categoryData?.doc} />
-		</>
+		<Layout>
+			<CategoryIdPage allProductsData={productsData?.doc} />
+		</Layout>
 	);
 };
 

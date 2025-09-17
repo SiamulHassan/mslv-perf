@@ -30,7 +30,7 @@ const AllWishList = () => {
 					{allCartData.items?.map((items: any) => (
 						<OrderSingleCart
 							key={items.id}
-							id={items?.id.toString()}
+							id={items?.id}
 							name={items?.name}
 							img={items?.img}
 							size={items?.size}

@@ -5,9 +5,11 @@ import { FaFacebook } from 'react-icons/fa'
 import { TfiEmail } from "react-icons/tfi";
 import Link from 'next/link'
 import getAll from '@/lib/ssr/getAll';
+import { Bounce, toast } from 'react-toastify';
 
 const RegisterCompo = () => {
 
+  const [spiner, setSpiner] = useState(false)
   // ======== Form hook
   const [formData, setFormData] = useState({
     name: '',
@@ -25,9 +27,26 @@ const RegisterCompo = () => {
   // ======== Form submit 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const res = await getAll({ path: 'auth/register' , });
+    setSpiner(true)
+
+    const res = await getAll({ path: 'auth/register', });
     console.log(res);
+    if (res) {
+      setTimeout(() => {
+        setSpiner(false)
+        toast.success('Sign Up Complete', {
+          position: "top-right",
+          autoClose: 1000,
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "dark",
+          transition: Bounce,
+        });
+      }, 1000);
+    }
   };
 
   return (
@@ -37,7 +56,7 @@ const RegisterCompo = () => {
 
       {/* Tab Navigation */}
       <Flex className="mb-8 border border-[#00000033] rounded-xl font-primary font-normal text-xl overflow-hidden">
-          <Link href="/login" className='py-2 w-full text-center text-[#000000]'>Login</Link>
+        <Link href="/login" className='py-2 w-full text-center text-[#000000]'>Login</Link>
         <button className="py-2 w-full bg-gradient-to-r from-gradientFrom to-gradientTo text-white font-normal rounded-l-xl">Sign Up</button>
       </Flex>
 
@@ -73,11 +92,16 @@ const RegisterCompo = () => {
           onChange={handleInputChange}
         />
 
-        <button onClick={handleSubmit}
-          className="mt-8 font-normal text-xl py-2 w-full bg-gradient-to-r hover:bg-gradient-to-l from-gradientFrom to-gradientTo text-[#ffffff] rounded-2xl cursor-pointer">
-          Sign Up
+        <button
+          type="submit"
+          disabled={spiner}
+          className="mt-8 font-normal text-xl h-[50px] w-full bg-gradient-to-r hover:bg-gradient-to-l from-gradientFrom to-gradientTo text-[#ffffff] rounded-2xl cursor-pointer ">
+          {
+            spiner
+              ? <span className='loader'/>
+              : "Sign Up"
+          }
         </button>
-
         <Flex className='mt-4 justify-center items-center gap-3'>
           <p className="font-normal text-sm text-signUpwith">
             Sign up with

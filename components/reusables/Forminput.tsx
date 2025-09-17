@@ -19,7 +19,7 @@ const Forminput = ({ type, name, value, placeholder, onChange, className, labelT
           <label htmlFor={name} className='text-sm font-semibold text-[#000000ab] pl-2'>
             {labelText}
             {
-              required && <span className='text-red-500'> *</span>  
+              required && <span className='text-red-500'> *</span>
             }
           </label>
         )

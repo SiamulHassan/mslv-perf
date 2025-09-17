@@ -127,7 +127,7 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 									key={item.id}
 									id={item.id}
 									name={item.name}
-									image={item.images}
+									images={item.images}
 									discount={item.discount}
 									rating={item.rating}
 									regularPrice={item.regularPrice}

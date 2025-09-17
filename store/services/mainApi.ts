@@ -2,7 +2,7 @@
 // import { URL } from '../..';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const URL = process.env.NEXT_PUBLIC_BACKEND || 'http://localhost:5000';
+const URL = process.env.NEXT_PUBLIC_BACKEND;
 
 const tags = [
 	'donors',

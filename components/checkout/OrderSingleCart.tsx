@@ -7,7 +7,7 @@ import { removeFromCart, updateCartItemqty } from '@/store/slices/CartSlice';
 
 type CartItemProps = {
 	id: string;
-	img: string;
+	img: any;
 	name: string;
 	size: string;
 	color: string;
