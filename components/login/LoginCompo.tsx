@@ -10,7 +10,6 @@ const LoginCompo = () => {
 
   const [login, { isLoading }] = useLoginMutation()
   const router = useRouter()
-  const [spiner, setSpiner] = useState(false)
   // ======== Form hook
   const [formData, setFormData] = useState({
     email: '',
@@ -45,8 +44,12 @@ const LoginCompo = () => {
           theme: "dark",
           transition: Bounce,
         });
-        localStorage.setItem("token", res?.token)
-        localStorage.setItem("id", res?.id)
+
+        if (typeof window !== "undefined") {
+          localStorage.setItem("token", res.token);
+          localStorage.setItem("id", res.id);
+        };
+
         router.push("/profile")
       }
 
@@ -105,10 +108,10 @@ const LoginCompo = () => {
 
         <button
           type="submit"
-          disabled={spiner}
+          disabled={isLoading}
           className="mt-8 font-normal text-xl h-[50px] w-full bg-gradient-to-r hover:bg-gradient-to-l from-gradientFrom to-gradientTo text-[#ffffff] rounded-2xl cursor-pointer ">
           {
-            spiner
+            isLoading
               ? <span className='loader' />
               : "Login"
           }

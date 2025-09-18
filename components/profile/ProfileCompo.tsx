@@ -4,13 +4,13 @@ import { ProfileInfo, ProfileUserOrders } from '@/components/profile';
 
 const ProfileCompo = () => {
 
-  const [id, seId] = useState("")
+  const [id, setId] = useState("")
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const id = localStorage.getItem("id");
       if (id) {
-        seId(id);
+        setId(id);
       }
     }
   }, []);
