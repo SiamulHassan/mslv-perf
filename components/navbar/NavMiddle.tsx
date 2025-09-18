@@ -15,23 +15,20 @@ const NavMiddle = () => {
 	// console.log('CartSliceData', CartSliceData);
 	const [searchVal, setSearchVal] = useState('');
 
-	const router = useRouter()
+	const router = useRouter();
 
-	const handleSearch = () => { };
+	const handleSearch = () => {};
 
 	const [userToken, setUserToken] = useState<string | null>(null);
 
 	useEffect(() => {
-		if (typeof window !== "undefined") {
-			const token = localStorage.getItem("token");
+		if (typeof window !== 'undefined') {
+			const token = localStorage.getItem('token');
 			if (token) {
 				setUserToken(token);
-			} else {
-				router.push("/login")
 			}
 		}
 	}, []);
-
 
 	return (
 		<div className='w-full grid grid-cols-[max-content_1fr_max-content] items-center gap-x-4'>
@@ -76,14 +73,13 @@ const NavMiddle = () => {
 						className='cursor-pointer relative'
 					>
 						<FiHeart className='w-[28px] h-[28px] text-white' />
-						<Badge>
-							{CartSliceData?.totalItems}
-						</Badge>
+						<Badge>{CartSliceData?.totalItems}</Badge>
 					</Link>
 					<Link
-						href={userToken ? "/profile" : "/login"}
+						href={userToken ? '/profile' : '/login'}
 						target='_blank'
-						className='flex gap-2 cursor-pointer '>
+						className='flex gap-2 cursor-pointer '
+					>
 						<LuCircleUserRound className='w-[28px] h-[28px] text-white' />
 					</Link>
 				</Flex>
