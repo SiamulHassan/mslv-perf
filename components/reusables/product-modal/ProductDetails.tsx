@@ -27,7 +27,7 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 	const dispatch = useDispatch();
 	const [selectedSize, setSelectedSize] = useState<string>('M');
 	const [selectedColor, setSelectedColor] = useState<string>('black');
-	const [quantity, setQuantity] = useState<number>(2);
+	const [quantity, setQuantity] = useState<number>(1);
 
 	const handleQuantityChange = (change: number): void => {
 		const newQuantity = quantity + change;

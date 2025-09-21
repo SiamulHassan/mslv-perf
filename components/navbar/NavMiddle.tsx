@@ -9,27 +9,52 @@ import { BsHandbag } from 'react-icons/bs';
 import { LuCircleUserRound } from 'react-icons/lu';
 import { Badge } from './index';
 import { useSelector } from 'react-redux';
-// import { CircleUserRound, Handbag } from 'lucide-react';
+import { useGetAllQuery } from '@/store/services/commonApi';
+
 const NavMiddle = () => {
+	const { data } = useGetAllQuery({ path: 'products' });
+
 	const CartSliceData = useSelector((state: any) => state.cart);
-	// console.log('CartSliceData', CartSliceData);
+
 	const [searchVal, setSearchVal] = useState('');
+	const [suggestions, setSuggestions] = useState<any[]>([]);
+	const [userToken, setUserToken] = useState<string | null>(null);
 
 	const router = useRouter();
 
-	const handleSearch = () => {};
-
-	const [userToken, setUserToken] = useState<string | null>(null);
-
+	// Get token from localStorage
 	useEffect(() => {
-		if (typeof window !== 'undefined') {
-			const token = localStorage.getItem('token');
-			if (token) {
-				setUserToken(token);
-			}
+		if (typeof window !== "undefined") {
+			const token = localStorage.getItem("token");
+			if (token) setUserToken(token);
 		}
 	}, []);
 
+	// Handle search input
+const handleSearch = (value: string) => {
+    setSearchVal(value);
+
+    if (!value || !data) {
+        setSuggestions([]);
+        return;
+    }
+
+    // Make sure the property matches your data
+    const filtered = data?.doc.filter((item: any) => {
+        return item.name?.toLowerCase().includes(value.toLowerCase());
+    });
+
+    setSuggestions(filtered);
+};
+
+
+	// Handle suggestion click
+	const handleSuggestionClick = (id: string) => {
+		router.push(`/products/${id}`);
+		setSearchVal('');
+		setSuggestions([]);
+	};
+console.log('suggestions', suggestions);
 	return (
 		<div className='w-full grid grid-cols-[max-content_1fr_max-content] items-center gap-x-4'>
 			<div className='max-w-[240px] text-white'>
@@ -43,29 +68,39 @@ const NavMiddle = () => {
 					name='search'
 					placeholder='Search'
 					value={searchVal}
-					onChange={handleSearch}
+					onChange={(e) => handleSearch(e.target.value)}
 					className={'w-full focus:ring-0'}
 				/>
 
-				<div className='absolute top-[50%] translate-y-[-50%] right-[14px] group-focus-within:text-button text-borderBg text-2xl flex justify-center items-center cursor-pointer'>
+				<div className='absolute top-[50%] translate-y-[-50%] right-[14px] flex justify-center items-center cursor-pointer'>
 					<GoSearch className='text-categroyMenu w-[20px] h-[20px]' />
 				</div>
+
+				{/* Suggestions dropdown */}
+				{suggestions && suggestions.length > 0 && (
+					<div className='absolute top-8 left-0 right-0 bg-white text-black text-sm rounded-md shadow-md z-100 mt-1 max-h-64 overflow-y-auto'>
+						{suggestions.map((item: any) => (
+							<div
+								key={item.id}
+								onClick={() => handleSuggestionClick(item.id)}
+								className='p-2 hover:bg-gray-100 cursor-pointer'
+							>
+								{item.name}
+							</div>
+						))}
+					</div>
+				)}
 			</div>
+
 			<Flex className='justify-end'>
 				<Flex className='items-center gap-6 relative'>
 					<Link
 						href='/cart'
 						target='_blank'
 						className='relative cursor-pointer inline-block'
-						// onClick={() => setShowCart(!showCart)}
 					>
 						<Badge>{CartSliceData?.totalItems}</Badge>
 						<BsHandbag className='w-[28px] h-[28px] text-white' />
-						{/* {showCart && (
-							<div className='absolute top-[54px] right-0 z-[99]'>
-								<CartModal />
-							</div>
-						)} */}
 					</Link>
 					<Link
 						href='/wishlist'

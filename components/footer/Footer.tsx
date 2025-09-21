@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { use } from 'react';
 import FooterTop from './FooterTop';
 import FooterBottom from './FooterBottom';
 import Link from 'next/link';
@@ -7,6 +7,7 @@ import FooterColumn from './FooterColumn';
 import { Container, Flex } from '../reusables';
 
 const Footer = () => {
+
 	return (
 		<footer className='bg-[#555555] text-[#ffffff] text-sm'>
 			<Container className='mx-auto px-4'>

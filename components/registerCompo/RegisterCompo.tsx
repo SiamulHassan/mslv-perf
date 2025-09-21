@@ -8,15 +8,16 @@ import { Bounce, toast } from 'react-toastify';
 import { useSignInMutation } from '@/store/services/commonApi';
 
 const RegisterCompo = () => {
-	const [signIn, { isLoading }] = useSignInMutation();
-	// ======== Form hook
-	const [formData, setFormData] = useState({
-		name: '',
-		phone: '',
-		email: '',
-		password: '',
-		confirm: '',
-	});
+
+  const [signIn, { isLoading }] = useSignInMutation();
+  // ======== Form hook
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    password: '',
+    confirm: ''
+  });
 
 	// ======== Form input
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -85,20 +86,20 @@ const RegisterCompo = () => {
 					onChange={handleInputChange}
 				/>
 
-				<Forminput
-					type='string'
-					name='phone'
-					placeholder='Phone'
-					value={formData.phone}
-					onChange={handleInputChange}
-				/>
-				<Forminput
-					type='email'
-					name='email'
-					placeholder='Email'
-					value={formData.email}
-					onChange={handleInputChange}
-				/>
+        <Forminput
+          type="email"
+          name="email"
+          placeholder="Email"
+          value={formData.email}
+          onChange={handleInputChange}
+        />
+        <Forminput
+          type="string"
+          name="phone"
+          placeholder="Phone"
+          value={formData.phone}
+          onChange={handleInputChange}
+        />
 
 				<Forminput
 					type='password'

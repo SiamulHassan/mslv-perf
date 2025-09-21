@@ -1,6 +1,6 @@
-'use client';
-import React, { useState } from 'react';
-import { Camera, Save, User, Mail } from 'lucide-react';
+"use client"
+import React, { useEffect, useState } from 'react'
+import { Camera, Save, User, Mail } from "lucide-react";
 import { Flex } from '../reusables';
 import { useGetByIdQuery, useUserInfoQuery } from '@/store/services/commonApi';
 
@@ -9,48 +9,52 @@ type Props = {
 };
 
 const ProfileInfo = ({ id }: Props) => {
-	// user id: fdf36162-d46e-4129-afc4-8d15f20cb280
-	// 8eeb31df-e21a-4a39-a085-3bd627870aeb role id
-	console.log(id);
-	const { data } = useGetByIdQuery({
-		path: 'auth',
-		id,
-	});
-	console.log('user data::', data);
+  console.log(id)
+  const { data } = useUserInfoQuery(id)
+  console.log(data)
 
-	const [profile, setProfile] = useState({
-		name: 'John Doe',
-		email: 'john.doe@example.com',
-		profileImage:
-			'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
-	});
+  // Edit mode state
+ const [isEditing, setIsEditing] = useState(false);
+const [editForm, setEditForm] = useState({
+  name: "",
+  email: "",
+  phone: "",
+  image: "",
+});
 
-	// Edit mode state
-	const [isEditing, setIsEditing] = useState(false);
-	const [editForm, setEditForm] = useState({ ...profile });
+useEffect(() => {
+  if (data?.user) {
+    setEditForm({
+      name: data.user.name || "",
+      email: data.user.email || "",
+      phone: data.user.phone || "",
+      image: data.user.image || "",
+    });
+  }
+}, [data?.user]);
 
-	const handleSave = () => {
-		setProfile({ ...editForm });
-		setIsEditing(false);
-	};
 
-	const handleCancel = () => {
-		setEditForm({ ...profile });
-		setIsEditing(false);
-	};
+  const handleSave = () => {
+    setIsEditing(false);
+  };
 
-	const handleImageChange = (event: any) => {
-		const file = event.target.files[0];
-		if (file) {
-			const reader = new FileReader();
-			reader.onload = e => {
-				if (e.target) {
-					setEditForm({ ...editForm, profileImage: e.target.result as string });
-				}
-			};
-			reader.readAsDataURL(file);
-		}
-	};
+  const handleCancel = () => {
+    setEditForm({ ...data });
+    setIsEditing(false);
+  };
+
+  const handleImageChange = (event: any) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (e.target) {
+          setEditForm({ ...editForm, image: e.target.result as string });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
 	return (
 		<div className='bg-white rounded-xl shadow-lg p-8 mb-8'>
@@ -82,72 +86,66 @@ const ProfileInfo = ({ id }: Props) => {
 				)}
 			</Flex>
 
-			<Flex className='flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-8'>
-				{/* Profile Image */}
-				<div className='relative'>
-					<img
-						src={isEditing ? editForm.profileImage : profile.profileImage}
-						alt='Profile'
-						className='w-32 h-32 rounded-full object-cover border-4 border-gray-200'
-					/>
-					{isEditing && (
-						<label className='absolute bottom-0 right-0 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full cursor-pointer transition-colors'>
-							<Camera className='w-4 h-4' />
-							<input
-								type='file'
-								accept='image/*'
-								onChange={handleImageChange}
-								className='hidden'
-							/>
-						</label>
-					)}
-				</div>
+      <Flex className="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-8">
+        {/* Profile Image */}
+        <div className="relative">
+          <img
+            src={isEditing ? editForm.image : data?.user?.image}
+            alt="Profile"
+            className="w-32 h-32 rounded-full object-cover border-4 border-gray-200"
+          />
+          {isEditing && (
+            <label className="absolute bottom-0 right-0 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full cursor-pointer transition-colors">
+              <Camera className="w-4 h-4" />
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+                className="hidden"
+              />
+            </label>
+          )}
+        </div>
 
-				{/* Profile Info */}
-				<Flex className='flex-1 space-y-4'>
-					<div>
-						<label className='block text-sm font-medium text-gray-700 mb-1'>
-							<User className='w-4 h-4 inline mr-2' />
-							Full Name
-						</label>
-						{isEditing ? (
-							<input
-								type='text'
-								value={editForm.name}
-								onChange={e =>
-									setEditForm({ ...editForm, name: e.target.value })
-								}
-								className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent'
-							/>
-						) : (
-							<p className='text-lg font-semibold text-gray-900'>
-								{profile.name}
-							</p>
-						)}
-					</div>
+        {/* Profile Info */}
+        <Flex className="flex-1 space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              <User className="w-4 h-4 inline mr-2" />
+              Full Name
+            </label>
+            {isEditing ? (
+              <input
+                type="text"
+                value={editForm.name}
+                onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            ) : (
+              <p className="text-lg font-semibold text-gray-900">{data?.user?.name}</p>
+            )}
+          </div>
 
-					<div>
-						<label className='block text-sm font-medium text-gray-700 mb-1'>
-							<Mail className='w-4 h-4 inline mr-2' />
-							Email Address
-						</label>
-						{isEditing ? (
-							<input
-								type='email'
-								value={editForm.email}
-								onChange={e =>
-									setEditForm({ ...editForm, email: e.target.value })
-								}
-								className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent'
-							/>
-						) : (
-							<p className='text-lg text-gray-700'>{profile.email}</p>
-						)}
-					</div>
-				</Flex>
-			</Flex>
-		</div>
-	);
-};
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              <Mail className="w-4 h-4 inline mr-2" />
+              Email Address
+            </label>
+            {isEditing ? (
+              <input
+                type="email"
+                value={editForm.email}
+                onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            ) : (
+              <p className="text-lg text-gray-700">{data?.user?.email}</p>
+            )}
+          </div>
+        </Flex>
+      </Flex>
+    </div>
+  )
+}
 
 export default ProfileInfo;
