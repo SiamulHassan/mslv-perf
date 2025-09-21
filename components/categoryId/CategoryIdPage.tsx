@@ -42,11 +42,13 @@ const CategoryIdPage = ({ allProductsData = [] }: Props) => {
 				if (!values.length) return true;
 
 				if (key === 'SIZE') {
-					return values.includes(item.size);
+					// check if any selected size is in item's size array
+					return values.some((val: string) => item.size.includes(val));
 				}
 
 				if (key === 'COLOR') {
-					return values.includes(item.color);
+					// check if any selected color is in item's color array
+					return values.some((val: string) => item.color.includes(val));
 				}
 
 				return true;

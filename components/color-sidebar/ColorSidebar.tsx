@@ -402,6 +402,7 @@ const PriceRangeDisplay = () => {
 // Updated ColorFilter with better visual feedback
 const ColorFilter = () => {
 	const colorsData = useGetAllQuery({ path: 'products/product-colors' });
+	// console.log('colorsDat::::', colorsData)
 	const [open, setOpen] = useState(true);
 	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 
@@ -468,13 +469,13 @@ const ColorFilter = () => {
 										)}
 									</div> */}
 								</div>
-								<span
+								{/* <span
 									className={`text-sm font-normal transition-colors ${
 										isChecked ? 'text-blue-600 font-medium' : 'text-primaryText'
 									}`}
 								>
 									{colors?.color?.toUpperCase()}
-								</span>
+								</span> */}
 							</label>
 						);
 					})}

@@ -5,7 +5,7 @@ import React from 'react';
 
 const SingleProductPage = async ({ params }: any) => {
 	const slug = await params.slug;
-	console.log("slug", slug)
+	// console.log("slug", slug)
 	return (
 		<Layout>
 			<Container className="pt-10 mb-section">

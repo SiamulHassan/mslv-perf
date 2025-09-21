@@ -13,7 +13,7 @@ const SingleProduct = ({ id }: SingleProductProps) => {
 	console.log(id)
 	const { data } = useGetSingleProductQuery(id);
 	// const data = useGetByIdQuery({ path: 'products', id })
-	console.log('data ;;;;;;;', data)
+	// console.log('data ;;;;;;;', data)
 	return (
 		<div>
 			<ProductCartTop data={data} />
