@@ -14,6 +14,7 @@ const RegisterCompo = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     password: '',
     confirm: ''
   });
@@ -83,6 +84,13 @@ const RegisterCompo = () => {
           name="email"
           placeholder="Email"
           value={formData.email}
+          onChange={handleInputChange}
+        />
+        <Forminput
+          type="string"
+          name="phone"
+          placeholder="Phone"
+          value={formData.phone}
           onChange={handleInputChange}
         />
 

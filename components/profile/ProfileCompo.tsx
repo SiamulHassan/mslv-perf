@@ -21,7 +21,7 @@ const ProfileCompo = () => {
       <ProfileInfo id={id} />
 
       {/* Order History Section */}
-      <ProfileUserOrders  />
+      <ProfileUserOrders id={id} />
     </div>
   )
 }

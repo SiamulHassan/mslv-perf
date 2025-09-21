@@ -117,7 +117,7 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 					<div
 						className={
 							viewMode === 'grid'
-								? 'grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-y-10'
+								? 'grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-10'
 								: 'flex flex-col gap-6'
 						}
 					>

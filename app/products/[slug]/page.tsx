@@ -1,15 +1,41 @@
 import { Container } from '@/components';
 import Layout from '@/components/layout/Layout';
 import SingleProduct from '@/components/single-product/SingleProduct';
+import { getAProduct } from '@/lib/ssr/getProduct';
+import { Metadata, ResolvingMetadata } from 'next';
 import React from 'react';
 
+export async function generateMetadata({ params }: any, parent: ResolvingMetadata): Promise<Metadata> {
+	const productId = params.slug
+
+	const productData = await getAProduct(productId)
+	const metaData = productData?.meta
+	const previousImages = (await parent).openGraph?.images || []
+
+	const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL
+
+	return {
+		title: metaData?.title || productData?.name,
+		description: metaData?.description || productData?.description,
+		openGraph: {
+			title: metaData?.title || productData?.name,
+			description: metaData?.description || productData?.description,
+			images: [productData?.image, ...previousImages],
+			type: 'website',
+			locale: 'en_US',
+			url: `${BASE_URL}/product/${productId}`,
+			siteName: `My Store`, // better to use a brand name than the raw URL
+		},
+	}
+}
+
 const SingleProductPage = async ({ params }: any) => {
-	const slug = await params.slug;
-	console.log("slug", slug)
+	const { slug } = params;
+	const productMetaData = await getAProduct(slug);
 	return (
 		<Layout>
 			<Container className="pt-10 mb-section">
-				<SingleProduct id={slug} />
+				<SingleProduct data={productMetaData} />
 			</Container>
 		</Layout>
 	);

@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Camera, Save, User, Mail } from "lucide-react";
 import { Flex } from '../reusables';
 import { useUserInfoQuery } from '@/store/services/commonApi';
@@ -9,28 +9,37 @@ type Props = {
 }
 
 const ProfileInfo = ({ id }: Props) => {
-console.log(id)
+  console.log(id)
   const { data } = useUserInfoQuery(id)
   console.log(data)
 
-  const [profile, setProfile] = useState({
-    name: "John Doe",
-    email: "john.doe@example.com",
-    profileImage: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
-  });
-
   // Edit mode state
-  const [isEditing, setIsEditing] = useState(false);
-  const [editForm, setEditForm] = useState({ ...profile });
+ const [isEditing, setIsEditing] = useState(false);
+const [editForm, setEditForm] = useState({
+  name: "",
+  email: "",
+  phone: "",
+  image: "",
+});
+
+useEffect(() => {
+  if (data?.user) {
+    setEditForm({
+      name: data.user.name || "",
+      email: data.user.email || "",
+      phone: data.user.phone || "",
+      image: data.user.image || "",
+    });
+  }
+}, [data?.user]);
 
 
   const handleSave = () => {
-    setProfile({ ...editForm });
     setIsEditing(false);
   };
 
   const handleCancel = () => {
-    setEditForm({ ...profile });
+    setEditForm({ ...data });
     setIsEditing(false);
   };
 
@@ -40,7 +49,7 @@ console.log(id)
       const reader = new FileReader();
       reader.onload = (e) => {
         if (e.target) {
-          setEditForm({ ...editForm, profileImage: e.target.result as string });
+          setEditForm({ ...editForm, image: e.target.result as string });
         }
       };
       reader.readAsDataURL(file);
@@ -81,7 +90,7 @@ console.log(id)
         {/* Profile Image */}
         <div className="relative">
           <img
-            src={isEditing ? editForm.profileImage : profile.profileImage}
+            src={isEditing ? editForm.image : data?.user?.image}
             alt="Profile"
             className="w-32 h-32 rounded-full object-cover border-4 border-gray-200"
           />
@@ -113,7 +122,7 @@ console.log(id)
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             ) : (
-              <p className="text-lg font-semibold text-gray-900">{profile.name}</p>
+              <p className="text-lg font-semibold text-gray-900">{data?.user?.name}</p>
             )}
           </div>
 
@@ -130,7 +139,7 @@ console.log(id)
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             ) : (
-              <p className="text-lg text-gray-700">{profile.email}</p>
+              <p className="text-lg text-gray-700">{data?.user?.email}</p>
             )}
           </div>
         </Flex>
