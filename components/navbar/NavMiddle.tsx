@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { GoSearch } from 'react-icons/go';
 import { useRouter } from 'next/navigation';
-import { Container, Flex, InputField, LogoWhite } from '../reusables';
+import {  Flex, InputField, LogoWhite } from '../reusables';
 import { FiHeart } from 'react-icons/fi';
 import { BsHandbag } from 'react-icons/bs';
 import { LuCircleUserRound } from 'react-icons/lu';
@@ -31,22 +31,21 @@ const NavMiddle = () => {
 	}, []);
 
 	// Handle search input
-const handleSearch = (value: string) => {
-    setSearchVal(value);
+	const handleSearch = (value: string) => {
+		setSearchVal(value);
 
-    if (!value || !data) {
-        setSuggestions([]);
-        return;
-    }
+		if (!value || !data) {
+			setSuggestions([]);
+			return;
+		}
 
-    // Make sure the property matches your data
-    const filtered = data?.doc.filter((item: any) => {
-        return item.name?.toLowerCase().includes(value.toLowerCase());
-    });
+		// Make sure the property matches your data
+		const filtered = data?.doc.filter((item: any) => {
+			return item.name?.toLowerCase().includes(value.toLowerCase());
+		});
 
-    setSuggestions(filtered);
-};
-
+		setSuggestions(filtered);
+	};
 
 	// Handle suggestion click
 	const handleSuggestionClick = (id: string) => {
@@ -54,7 +53,7 @@ const handleSearch = (value: string) => {
 		setSearchVal('');
 		setSuggestions([]);
 	};
-console.log('suggestions', suggestions);
+	console.log('suggestions', suggestions);
 	return (
 		<div className='w-full grid grid-cols-[max-content_1fr_max-content] items-center gap-x-4'>
 			<div className='max-w-[240px] text-white'>

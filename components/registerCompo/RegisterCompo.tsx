@@ -25,7 +25,6 @@ const RegisterCompo = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  console.log(isLoading)
   // ======== Form submit 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
