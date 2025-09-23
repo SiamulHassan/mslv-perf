@@ -63,7 +63,7 @@ useEffect(() => {
         {!isEditing ? (
           <button
             onClick={() => setIsEditing(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+            className="bg-black hover:bg-[#272727] duration-200 cursor-pointer text-white px-6 py-2 rounded-lg font-medium"
           >
             Edit Profile
           </button>
@@ -71,14 +71,14 @@ useEffect(() => {
           <div className="flex space-x-3">
             <button
               onClick={handleSave}
-              className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-medium transition-colors flex items-center"
+              className="bg-black hover:bg-[#272727] duration-200 text-white px-6 py-2 rounded-lg font-medium  flex items-center cursor-pointer"
             >
               <Save className="w-4 h-4 mr-2" />
               Save
             </button>
             <button
               onClick={handleCancel}
-              className="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+              className="bg-transparent text-black hover:bg-black hover:text-white cursor-pointer px-6 py-2 rounded-lg font-medium "
             >
               Cancel
             </button>
@@ -108,7 +108,7 @@ useEffect(() => {
         </div>
 
         {/* Profile Info */}
-        <Flex className="flex-1 space-y-4">
+        <Flex className="flex-col gap-5">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               <User className="w-4 h-4 inline mr-2" />
@@ -139,7 +139,7 @@ useEffect(() => {
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             ) : (
-              <p className="text-lg text-gray-700">{data?.user?.email}</p>
+              <p className="text-md text-gray-700">{data?.user?.email}</p>
             )}
           </div>
         </Flex>
