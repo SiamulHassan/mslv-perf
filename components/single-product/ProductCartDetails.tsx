@@ -47,7 +47,7 @@ const ProductCartDetails = ({ data }: any) => {
 				size: selectedSize,
 				color: selectedColor,
 				qty: quantity,
-				price: data?.sellPrice ?? data?.regularPrice ?? 0,
+				price: data?.regularPrice ?? 0,
 				img: data?.images,
 			})
 		);

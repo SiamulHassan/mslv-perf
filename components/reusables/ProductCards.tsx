@@ -53,7 +53,7 @@ const ProductCards = ({
 				size: "M",
 				color: "Black",
 				qty: 1,
-				price: sellPrice ?? regularPrice ?? 0,
+				price: regularPrice ?? 0,
 				img: images[0]
 			})
 		);

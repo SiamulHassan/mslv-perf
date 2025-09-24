@@ -44,7 +44,7 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 				size: selectedSize,
 				color: selectedColor,
 				qty: quantity,
-				price: sellPrice ?? regularPrice ?? 0,
+				price: regularPrice ?? 0,
 				img: images
 			})
 		);
