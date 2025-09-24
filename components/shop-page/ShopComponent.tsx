@@ -106,15 +106,15 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 							<RiLayoutGrid2Fill
 								onClick={() => setViewMode('grid')}
 								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${viewMode === 'grid'
-										? 'border-black text-black'
-										: 'border-[#00000077] text-[#00000099]'
+									? 'border-black text-black'
+									: 'border-[#00000077] text-[#00000099]'
 									}`}
 							/>
 							<FaThList
 								onClick={() => setViewMode('list')}
 								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${viewMode === 'list'
-										? 'border-black text-black'
-										: 'border-[#00000077] text-[#00000099]'
+									? 'border-black text-black'
+									: 'border-[#00000077] text-[#00000099]'
 									}`}
 							/>
 						</Flex>
@@ -141,6 +141,7 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 									rating={item.rating}
 									regularPrice={item.regularPrice}
 									sellPrice={item.sellPrice}
+									categoryId={item.categoryId}
 									gridColDesign={
 										viewMode === 'grid'
 											? 'flex-col sm:w-fit'

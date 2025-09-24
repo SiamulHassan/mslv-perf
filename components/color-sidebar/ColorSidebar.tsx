@@ -246,10 +246,11 @@ const ColorSidebar = ({
 			}}
 		>
 			<div
-				className={`${isMobile
+				className={`${
+					isMobile
 						? 'p-6'
 						: 'border-r border-subHeader w-full lg:max-w-[300px] h-full'
-					}`}
+				}`}
 			>
 				{children}
 			</div>
@@ -271,8 +272,8 @@ const PriceRangeDisplay = () => {
 	// Sync local state with context
 	useEffect(() => {
 		if (!priceRange) return; // 👈 don’t run if missing
-		setMinValue(parseInt(priceRange.min || "100"));
-		setMaxValue(parseInt(priceRange.max || "5549"));
+		setMinValue(parseInt(priceRange.min || '100'));
+		setMaxValue(parseInt(priceRange.max || '5549'));
 	}, [priceRange]);
 
 	const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -320,8 +321,9 @@ const PriceRangeDisplay = () => {
 					<button
 						onClick={clearAll}
 						disabled={isLoading}
-						className={`px-2 text-sm font-normal text-[#00000099] bg-[#00000033] cursor-pointer hover:bg-[#00000055] transition-colors ${isLoading ? 'opacity-50 cursor-not-allowed' : ''
-							}`}
+						className={`px-2 text-sm font-normal text-[#00000099] bg-[#00000033] cursor-pointer hover:bg-[#00000055] transition-colors ${
+							isLoading ? 'opacity-50 cursor-not-allowed' : ''
+						}`}
 					>
 						Reset
 					</button>
@@ -428,10 +430,11 @@ const ColorFilter = () => {
 						return (
 							<label
 								key={colors?.color}
-								className={`flex items-center gap-4 cursor-pointer transition-opacity ${isLoading
+								className={`flex items-center gap-4 cursor-pointer transition-opacity ${
+									isLoading
 										? 'opacity-50 pointer-events-none'
 										: 'hover:opacity-75'
-									}`}
+								}`}
 							>
 								<div className='relative'>
 									<input
@@ -442,10 +445,11 @@ const ColorFilter = () => {
 										className='sr-only'
 									/>
 									<div
-										className={`w-5 h-5 rounded-full outline-2 outline-offset-2 transition-all ${isChecked
+										className={`w-5 h-5 rounded-full outline-2 outline-offset-2 transition-all ${
+											isChecked
 												? 'outline outline-blue-500 scale-110'
 												: 'outline-[#8b8b8b]'
-											} flex items-center justify-center`}
+										} flex items-center justify-center`}
 										style={{ backgroundColor: colors?.color || 'red' }}
 									>
 										{isChecked && (
@@ -467,11 +471,12 @@ const ColorFilter = () => {
 									</div> */}
 								</div>
 								<span
-									className={`text-sm font-normal transition-colors ${isChecked ? 'text-blue-600 font-medium' : 'text-primaryText'
-										}`}
+									className={`text-sm font-normal transition-colors ${
+										isChecked ? 'text-blue-600 font-medium' : 'text-primaryText'
+									}`}
 								>
 									{colors?.color?.toUpperCase()}
-								</span> 
+								</span>
 							</label>
 						);
 					})}
@@ -518,10 +523,11 @@ const SizeFilter = () => {
 						return (
 							<label
 								key={sizes.size}
-								className={`flex items-center gap-3 cursor-pointer transition-opacity ${isLoading
+								className={`flex items-center gap-3 cursor-pointer transition-opacity ${
+									isLoading
 										? 'opacity-50 pointer-events-none'
 										: 'hover:opacity-75'
-									}`}
+								}`}
 							>
 								<input
 									type='checkbox'
@@ -531,8 +537,9 @@ const SizeFilter = () => {
 									className='w-4 h-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500'
 								/>
 								<span
-									className={`text-sm font-primaryFont font-normal transition-colors ${isChecked ? 'text-blue-600 font-medium' : 'text-primaryText'
-										}`}
+									className={`text-sm font-primaryFont font-normal transition-colors ${
+										isChecked ? 'text-blue-600 font-medium' : 'text-primaryText'
+									}`}
 								>
 									{sizes?.size?.toUpperCase()}
 								</span>

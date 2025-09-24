@@ -2,6 +2,7 @@ import React from 'react';
 import { Flex, Forminput } from '@/components/reusables';
 import { OrderSingleCart } from './index';
 import { useSelector } from 'react-redux';
+import { useAddCouponMutation, useGetAllQuery, usePostMutation } from '@/store/services/commonApi';
 
 type YourOrderProps = {
 	setcouponData?: (data: { coupon: string; }) => void;
@@ -15,6 +16,26 @@ type YourOrderProps = {
 }
 
 const YourOrder = ({ allCartData, setcouponData, cuponData, handleConfirm, selectedMethod, setSelectedMethod, isAgreed, setIsAgreed }: YourOrderProps) => {
+
+	// const [addCoupon] = useAddCouponMutation()
+
+	const [addCoupon] = usePostMutation()
+
+	const cartData = useSelector((state: any) => state.cart)
+	console.log(cartData)
+	const handleApplyCoupon = async (e: any) => {
+		e.preventDefault();
+		if (!cuponData.coupon) return;
+		const res = await addCoupon({
+			path: "orders/cart-total",
+			body: {
+				couponId: cuponData.coupon,
+				shipping: 0,
+				items: cartData.items
+			}
+		})
+		console.log(res)
+	};
 
 	return (
 		<section >
@@ -39,15 +60,18 @@ const YourOrder = ({ allCartData, setcouponData, cuponData, handleConfirm, selec
 				</Flex>
 
 				{/* Coupon Code */}
-				<Flex className='items-center gap-2'>
+				<Flex className='items-end gap-2'>
 					<Forminput
+						labelText='Coupon Code'
 						type='text'
 						name='coupon'
 						value={cuponData.coupon}
 						onChange={e => setcouponData?.({ ...cuponData, coupon: e.target.value })}
 						placeholder=''
 					/>
-					<button className='bg-black text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors mt-5 cursor-pointer..'>
+					<button
+						onClick={handleApplyCoupon}
+						className='bg-black text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors mb-1 cursor-pointer'>
 						Apply
 					</button>
 				</Flex>

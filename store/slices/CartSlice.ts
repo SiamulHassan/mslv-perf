@@ -9,6 +9,7 @@ type CartItem = {
   qty: number;
   price: number;
   img: any;
+  categoryId: any;
 };
 
 type CartState = {

@@ -21,9 +21,10 @@ type Props = {
 	rating?: number;
 	images: any;
 	setIsOpen?: any;
+	categoryId?: string;
 }
 
-const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, images, setIsOpen }: Props) => {
+const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, images, setIsOpen, categoryId }: Props) => {
 	const dispatch = useDispatch();
 	const [selectedSize, setSelectedSize] = useState<string>('M');
 	const [selectedColor, setSelectedColor] = useState<string>('black');
@@ -45,7 +46,8 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 				color: selectedColor,
 				qty: quantity,
 				price: regularPrice ?? 0,
-				img: images
+				img: images,
+				categoryId : categoryId
 			})
 		);
 

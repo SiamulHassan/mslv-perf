@@ -43,7 +43,7 @@ const BillingDetails = ({ setAddress, address, errors = {} }: BillingDetailsProp
 					<div className='w-full'>
 						<Forminput
 							labelText='Mobile'
-							type='text'
+							type='number'
 							name='mobile'
 							value={address.phone}
 							onChange={e => setAddress?.({ ...address, phone: e.target.value })}
