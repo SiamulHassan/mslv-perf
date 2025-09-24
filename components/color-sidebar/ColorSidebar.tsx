@@ -471,7 +471,7 @@ const ColorFilter = () => {
 										}`}
 								>
 									{colors?.color?.toUpperCase()}
-								</span> */}
+								</span> 
 							</label>
 						);
 					})}

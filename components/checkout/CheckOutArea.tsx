@@ -8,6 +8,8 @@ import { useSelector } from 'react-redux';
 const CheckOutArea = () => {
 	const [addOrderPlacement] = useAddOrderPlacementMutation();
 
+	const allCartData = useSelector((state: any) => state.cart);
+
 	const [address, setAddress] = useState({
 		name: '',
 		phone: '',
@@ -19,9 +21,6 @@ const CheckOutArea = () => {
 		notes: '',
 	});
 
-	const allCartData = useSelector((state: any) => state.cart);
-	console.log('allCartData', allCartData);
-
 	const [cuponData, setCouponData] = useState({
 		coupon: '',
 	});
@@ -29,28 +28,50 @@ const CheckOutArea = () => {
 	const [selectedMethod, setSelectedMethod] = useState('');
 	const [isAgreed, setIsAgreed] = useState(true);
 
+	// For showing error messages
+	const [errors, setErrors] = useState<{ [key: string]: string }>({});
+
+	const validateForm = () => {
+		let newErrors: { [key: string]: string } = {};
+
+		if (!address.name) newErrors.name = 'Name is required';
+		if (!address.phone) newErrors.phone = 'Phone number is required';
+		if (!address.district) newErrors.district = 'Distrtict is required';
+		if (!address.thana) newErrors.thana = 'Thana is required';
+		if (!address.area) newErrors.area = 'Area is required';
+
+		setErrors(newErrors);
+
+		// return true if no errors
+		return Object.keys(newErrors).length === 0;
+	};
+
 	const handleConfirm = async (e: any) => {
 		e.preventDefault();
+		if (!validateForm()) return;
 		try {
 			const processedData = {
 				address,
 				items: [...allCartData.items],
 				subTotal: allCartData.subTotal,
 				total: allCartData.total,
-				// cuponData,
-				// selectedMethod,
-				// isAgreed
+				cuponData,
+				selectedMethod,
+				isAgreed
 			};
 
 			const res = await addOrderPlacement(processedData).unwrap()
-			// console.log('res', processedData);
-			console.log('res', res);
-		} catch (error) {}
+			console.log(res)
+		} catch (error) { }
 	};
 
 	return (
 		<Flex className='flex-col md:flex-row gap-10 items-start mt-10 font-primaryFont'>
-			<BillingDetails setAddress={setAddress} address={address} />
+			<BillingDetails
+				setAddress={setAddress}
+				address={address}
+				errors={errors}
+			/>
 			<YourOrder
 				allCartData={allCartData}
 				setcouponData={setCouponData}

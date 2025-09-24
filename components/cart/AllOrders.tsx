@@ -46,7 +46,7 @@ const AllWishList = () => {
 				<h3 className='text-xl font-semibold mb-2'>Order Summary</h3>
 
 				{/* Coupon Code */}
-				<Flex className='flex-wrap gap-2'>
+				{/* <Flex className='flex-wrap gap-2'>
 					<input
 						type='text'
 						placeholder='Coupon Code'
@@ -55,7 +55,7 @@ const AllWishList = () => {
 					<button className='bg-black text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors'>
 						Apply
 					</button>
-				</Flex>
+				</Flex> */}
 
 				{/* Price Breakdown */}
 				<ul className='mb-6 text-cartMainColor'>

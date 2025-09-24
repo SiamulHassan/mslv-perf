@@ -38,16 +38,20 @@ const YourOrder = ({ allCartData, setcouponData, cuponData, handleConfirm, selec
 					<p>${allCartData?.subTotal}</p>
 				</Flex>
 
-				{/* Coupon */}
-				<Forminput
-					labelText='Coupon'
-					type='text'
-					name='coupon'
-					value={cuponData.coupon}
-					onChange={e => setcouponData?.({ ...cuponData, coupon: e.target.value })}
-					placeholder=''
-					className='mt-10'
-				/>
+				{/* Coupon Code */}
+				<Flex className='items-center gap-2'>
+					<Forminput
+						type='text'
+						name='coupon'
+						value={cuponData.coupon}
+						onChange={e => setcouponData?.({ ...cuponData, coupon: e.target.value })}
+						placeholder=''
+					/>
+					<button className='bg-black text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors mt-5 cursor-pointer..'>
+						Apply
+					</button>
+				</Flex>
+
 
 				<Flex className='justify-between pb-3 border-b-2 border-[#ededed] mt-10'>
 					<h3>Total</h3>
