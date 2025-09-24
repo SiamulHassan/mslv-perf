@@ -25,11 +25,9 @@ const RegisterCompo = () => {
 		setFormData(prev => ({ ...prev, [name]: value }));
 	};
 
-	console.log(isLoading);
-	// ======== Form submit
-	const handleSubmit = async (e: React.FormEvent) => {
-		e.preventDefault();
-		// console.log('form data:', formData);
+  // ======== Form submit 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
 		try {
 			const res = await signIn(formData).unwrap();
