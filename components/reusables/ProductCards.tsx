@@ -14,6 +14,8 @@ import {
 	SecondaryText,
 } from './index';
 import { ProductCartInfos, ProductCartTop } from '../single-product';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '@/store/slices/CartSlice';
 
 type ProductCardProps = {
 	name: string;
@@ -40,11 +42,28 @@ const ProductCards = ({
 		e.stopPropagation(); // Stop event bubbling
 		setIsOpen(!isOpen);
 	};
-	
+
+	const dispatch = useDispatch()
+
+	const handleAddToCart = () => {
+		dispatch(
+			addToCart({
+				id: id ?? "",
+				name,
+				size: "M",
+				color: "Black",
+				qty: 1,
+				price: regularPrice ?? 0,
+				img: images[0]
+			})
+		);
+
+		setIsOpen(false);
+	};
 
 	return (
 		<>
-			<Link href={`/products/ksi23230hg`}>
+			<Link href={`/products/${id}`}>
 				<div className='p-4 bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-card-addToCartBtn duration-200'>
 					{/* Image & Discount */}
 					<div className='relative'>
@@ -67,7 +86,7 @@ const ProductCards = ({
 							</button>
 						</Flex>
 						<img
-							src={images[0]}
+							src={images?.[0] ?? "/placeholder.png"}
 							alt={name}
 							className='w-full h-[300px] bg-gray-200 object-cover'
 						/>
@@ -85,7 +104,9 @@ const ProductCards = ({
 								<BiStar
 									key={i}
 									size={24}
-									className={i < Math.floor(rating) ? 'fill-yellow-500' : 'text-textGray'}
+									className={
+										i < Math.floor(rating) ? 'fill-yellow-500' : 'text-textGray'
+									}
 								/>
 							))}
 							<span className='text-textGray ml-2'>({rating?.toFixed(1)})</span>
@@ -108,12 +129,12 @@ const ProductCards = ({
 							<CartButton
 								buttonColor='bg-card-orderNowBtn hover:bg-card-addToCartBtn rounded-none'
 								buttonName='Order Now'
-								onClick={() => { }}
+								onClick={() => {}}
 							/>
 							<CartButton
 								buttonColor='bg-card-addToCartBtn hover:bg-card-orderNowBtn rounded-none'
 								buttonName='Add to Cart'
-								onClick={() => { }}
+								onClick={handleAddToCart}
 							/>
 						</Flex>
 					</div>
@@ -126,11 +147,12 @@ const ProductCards = ({
 					<ProductModal
 						id={id}
 						name={name}
-						image={images}
+						images={images}
 						discount={discount}
 						regularPrice={regularPrice}
 						sellPrice={sellPrice}
 						rating={rating}
+						setIsOpen={setIsOpen}
 					/>
 				</Modal>
 			)}

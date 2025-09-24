@@ -12,7 +12,7 @@ const FloatingManu = () => {
 	const [open, setOpen] = useState(false);
 
 	return (
-		<div className='fixed bottom-10 right-10 flex flex-col items-center gap-3'>
+		<div className='fixed bottom-10 right-10 flex flex-col items-center gap-3 '>
 			{/* Extra buttons with smooth animations */}
 			<div
 				className={`flex flex-col gap-3 transition-all duration-300 ease-out transform ${

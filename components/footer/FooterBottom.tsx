@@ -1,5 +1,5 @@
+"use client";
 import {
-	footerPayments,
 	footerSections,
 	footerShippings,
 } from '@/app/api/fakeApi/footerData';
@@ -8,18 +8,16 @@ import { Flex } from '@/components/reusables';
 import { AiOutlineInstagram } from 'react-icons/ai';
 import { FaLinkedin, FaTiktok, FaYoutube } from 'react-icons/fa';
 import { RiFacebookCircleFill } from 'react-icons/ri';
+import { useGetAllQuery } from '@/store/services/commonApi';
 
 const FooterBottom = () => {
-	const socialSection = footerSections.find(
-		section => section.title === 'SOCIAL LINKS'
-	);
-
+	const { data } = useGetAllQuery({ path: 'websettings' });
 	const icons = [
-		{ Icon: RiFacebookCircleFill, link: 'https://www.facebook.com' },
-		{ Icon: FaYoutube, link: 'https://www.youtube.com' },
-		{ Icon: FaTiktok, link: 'https://www.tiktok.com' },
-		{ Icon: FaLinkedin, link: 'https://www.linkedin.com' },
-		{ Icon: AiOutlineInstagram, link: 'https://www.instagram.com' },
+		{ Icon: RiFacebookCircleFill, link: data?.settings[0].facebook },
+		{ Icon: FaYoutube, link: data?.settings[0].youtube },
+		{ Icon: FaTiktok, link: data?.settings[0].tiktok },
+		{ Icon: FaLinkedin, link: data?.settings[0].linkedin },
+		{ Icon: AiOutlineInstagram, link: data?.settings[0].instagram },
 	];
 
 	return (
@@ -95,8 +93,6 @@ const FooterBottom = () => {
 							<item.Icon />
 						</a>
 					))}
-					{/* {socialSection?.links.map((link, i) => ( */}
-					{/* // ))} */}
 				</Flex>
 			</div>
 		</div>

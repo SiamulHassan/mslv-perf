@@ -5,9 +5,8 @@ import getAll from '@/lib/ssr/getAll';
 import { ShopComponent } from '@/components/shop-page';
 
 const ShopPage = async () => {
-
-	const allProductsData = await getAll({ path: 'products'});
-
+	const allProductsData = await getAll({ path: 'products' });
+	// pul
 	return (
 		<Layout>
 			<Container>

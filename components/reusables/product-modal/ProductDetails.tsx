@@ -19,14 +19,15 @@ type Props = {
 	regularPrice?: number;
 	sellPrice?: number;
 	rating?: number;
-	image: any;
+	images: any;
+	setIsOpen?: any;
 }
 
-const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, image }: Props) => {
+const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, images, setIsOpen }: Props) => {
 	const dispatch = useDispatch();
 	const [selectedSize, setSelectedSize] = useState<string>('M');
 	const [selectedColor, setSelectedColor] = useState<string>('black');
-	const [quantity, setQuantity] = useState<number>(2);
+	const [quantity, setQuantity] = useState<number>(1);
 
 	const handleQuantityChange = (change: number): void => {
 		const newQuantity = quantity + change;
@@ -35,9 +36,7 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 		}
 	};
 
-	const handleAddToCart = (e: any) => {
-		e.preventDefault();
-
+	const handleAddToCart = () => {
 		dispatch(
 			addToCart({
 				id: id ?? "",
@@ -45,10 +44,12 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 				size: selectedSize,
 				color: selectedColor,
 				qty: quantity,
-				price: sellPrice ?? regularPrice ?? 0,
-				img: image
+				price: regularPrice ?? 0,
+				img: images
 			})
 		);
+
+		setIsOpen(false);
 	};
 
 	const handleSizeSelect = (size: string): void => {

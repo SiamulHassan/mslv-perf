@@ -7,7 +7,7 @@ import { removeFromCart, updateCartItemqty } from '@/store/slices/CartSlice';
 
 type CartItemProps = {
 	id: string;
-	img: string;
+	img: any;
 	name: string;
 	size: string;
 	color: string;
@@ -40,7 +40,7 @@ const OrderSingleCart = ({
 			{/* Left Side: Image + Info */}
 			<div className='flex items-start lg:items-center gap-4 flex-1'>
 				<img
-					src={img}
+					src={img[0] ?? '/placeholder.png'}
 					alt={name}
 					className='w-20 h-20 md:w-24 md:h-24 rounded-lg object-cover border border-gray-200'
 				/>

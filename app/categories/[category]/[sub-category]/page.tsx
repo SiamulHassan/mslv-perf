@@ -43,7 +43,7 @@ const page = () => {
 									<ShopProductCard
 										key={item.id}
 										name={item.title}
-										image={item.image}
+										images={item.image}
 										discount={item.discount}
 										rating={item.rating}
 										regularPrice={item.price}

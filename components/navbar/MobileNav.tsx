@@ -7,16 +7,51 @@ import { GoSearch } from 'react-icons/go';
 import Badge from './Badge';
 import { BsHandbag } from 'react-icons/bs';
 import { FiHeart } from 'react-icons/fi';
-import { categoriesData } from '@/app/api/fakeApi/menuData';
+import { useGetAllQuery } from '@/store/services/commonApi';
+import { useRouter } from 'next/navigation';
+import { useSelector } from 'react-redux';
 type MobileNavProps = {
 	scrolled?: boolean;
 	catData?: any[];
 };
 const MobileNav = ({ scrolled, catData }: MobileNavProps) => {
+
 	const [showMobileMenu, setShowMobileMenu] = useState(false);
 	const [showMobileSearch, setShowMobileSearch] = useState(false);
+	const { data } = useGetAllQuery({ path: 'products' });
 	const [searchVal, setSearchVal] = useState('');
-	const handleSearch = () => { };
+
+	const [suggestions, setSuggestions] = useState<any[]>([]);
+
+	const CartSliceData = useSelector((state: any) => state.cart);
+
+	const router = useRouter();
+
+	// Handle search input
+	const handleSearch = (value: string) => {
+		setSearchVal(value);
+
+		if (!value || !data) {
+			setSuggestions([]);
+			return;
+		}
+
+		// Make sure the property matches your data
+		const filtered = data?.doc.filter((item: any) => {
+			return item.name?.toLowerCase().includes(value.toLowerCase());
+		});
+
+		setSuggestions(filtered);
+	};
+
+	// Handle suggestion click
+	const handleSuggestionClick = (id: string) => {
+		router.push(`/products/${id}`);
+		setSearchVal('');
+		setSuggestions([]);
+	};
+	console.log('suggestions', suggestions);
+
 	return (
 		<div className='lg:hidden relative'>
 			{/* Menu overlay */}
@@ -85,40 +120,57 @@ const MobileNav = ({ scrolled, catData }: MobileNavProps) => {
 								onClick={() => setShowMobileSearch(!showMobileSearch)}
 							/>
 							<Flex className='items-center gap-3 relative'>
-								<div className='relative'>
+								<Link
+									href={"/cart"}
+									target='_blank'
+									className='relative'>
 									<Badge>
-										<span>0</span>
+										{CartSliceData?.totalItems}
 									</Badge>
 									<BsHandbag className='w-[22px] h-[22px] text-black' />
-								</div>
-								<Flex
-									className='cursor-pointer gap-2 relative'
-								// onClick={() => setShowCart(!showCart)}
+								</Link>
+								<Link
+									href={"/wishlist"}
+									target='_blank'
+									className='relative'
 								>
-									<FiHeart className='w-[22px] h-[22px] text-black' />
 									<Badge>
-										<span>0</span>
+										{CartSliceData?.totalItems}
 									</Badge>
-									{/* {showCart && (
-							<div className='absolute top-[54px] right-0 z-[99]'>
-								<CartModal />
-							</div>
-						)} */}
-								</Flex>
+									<FiHeart className='w-[22px] h-[22px] text-black' />
+								</Link>
 							</Flex>
 						</Flex>
 					</nav>
 
 					{showMobileSearch && (
-						<div className='pb-4'>
+						<div className='relative w-full lg:max-w-[400px] xl:max-w-[600px] justify-self-center'>
 							<InputField
 								name='search'
 								placeholder='Search'
 								value={searchVal}
-								onChange={handleSearch}
-								className={`lg:hidden ring-0 focus:ring-0 border-1 ${scrolled ? 'border-primaryText' : ''
-									}`}
+								onChange={(e) => handleSearch(e.target.value)}
+								className={'w-full outline-none'}
 							/>
+
+							<div className='absolute top-[50%] translate-y-[-50%] right-[14px] flex justify-center items-center cursor-pointer'>
+								<GoSearch className='text-categroyMenu w-[20px] h-[20px]' />
+							</div>
+
+							{/* Suggestions dropdown */}
+							{suggestions && suggestions.length > 0 && (
+								<div className='absolute top-8 left-0 right-0 bg-white text-black border border-[#00000033] text-sm rounded-sm shadow-md z-100 mt-1 max-h-64 overflow-y-auto'>
+									{suggestions.map((item: any) => (
+										<div
+											key={item.id}
+											onClick={() => handleSuggestionClick(item.id)}
+											className='p-2 hover:bg-gray-100 cursor-pointer'
+										>
+											{item.name}
+										</div>
+									))}
+								</div>
+							)}
 						</div>
 					)}
 				</div>

@@ -1,18 +1,26 @@
 'use client';
-import React, { JSX, use, useState } from 'react';
+import React, { JSX, use, useEffect, useState } from 'react';
 
 import { IoCartOutline } from 'react-icons/io5';
 import { TbShoppingBagPlus } from 'react-icons/tb';
 import { Flex } from '../reusables';
-import { colors, sizes } from '@/app/api/fakeApi/productCartDetails';
+// import { colors, sizes } from '@/app/api/fakeApi/productCartDetails';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/CartSlice';
 import { Bounce, toast } from 'react-toastify';
+import { useGetAllQuery } from '@/store/services/commonApi';
 
 const ProductCartDetails = ({ data }: any) => {
-	const [selectedSize, setSelectedSize] = useState<string>('M');
-	const [selectedColor, setSelectedColor] = useState<string>('black');
-	const [quantity, setQuantity] = useState<number>(2);
+	const { data: sizes, isLoading: sizesLoading } = useGetAllQuery({
+		path: 'products/product-sizes',
+	});
+	const { data: colors, isLoading: colorsLoading } = useGetAllQuery({
+		path: 'products/product-colors',
+	});
+
+	const [selectedSize, setSelectedSize] = useState<any>(null);
+	const [selectedColor, setSelectedColor] = useState<any>(null);
+	const [quantity, setQuantity] = useState<number>(1);
 	const dispatch = useDispatch();
 	const handleQuantityChange = (change: number): void => {
 		const newQuantity = quantity + change;
@@ -34,25 +42,25 @@ const ProductCartDetails = ({ data }: any) => {
 
 		dispatch(
 			addToCart({
-				id: data?.id ?? "",
+				id: data?.id ?? '',
 				name: data?.name,
 				size: selectedSize,
 				color: selectedColor,
 				qty: quantity,
-				price: data?.sellPrice ?? data?.regularPrice ?? 0,
-				img: data?.images
+				price: data?.regularPrice ?? 0,
+				img: data?.images,
 			})
 		);
 
 		toast.success('Added To Cart', {
-			position: "top-right",
+			position: 'top-right',
 			autoClose: 1000,
 			hideProgressBar: false,
 			closeOnClick: false,
 			pauseOnHover: true,
 			draggable: true,
 			progress: undefined,
-			theme: "dark",
+			theme: 'dark',
 			transition: Bounce,
 		});
 	};
@@ -61,8 +69,9 @@ const ProductCartDetails = ({ data }: any) => {
 		return Array.from({ length: 5 }, (_, index) => (
 			<svg
 				key={index}
-				className={`w-4 h-4 ${index < rating ? 'text-orange-600' : 'text-gray-400'
-					}`}
+				className={`w-4 h-4 ${
+					index < rating ? 'text-orange-600' : 'text-gray-400'
+				}`}
 				fill='currentColor'
 				viewBox='0 0 20 20'
 			>
@@ -71,6 +80,16 @@ const ProductCartDetails = ({ data }: any) => {
 		));
 	};
 
+	// Set default value once data is loaded
+	useEffect(() => {
+		if (sizes && sizes.length > 0) {
+			setSelectedSize(sizes[0]?.size);
+		}
+		if (colors && colors.length > 0) {
+			setSelectedColor(colors[0]?.color);
+		}
+	}, [sizes, colors]);
+
 	return (
 		<section className='font-primary'>
 			<h1 className='text-2xl'>{data?.name}</h1>
@@ -78,8 +97,12 @@ const ProductCartDetails = ({ data }: any) => {
 			{/* Price and Rating Section */}
 			<Flex className='flex-col sm:flex-row sm:items-center my-4 '>
 				<Flex className='items-center gap-2 sm:border-r sm:pr-5 border-[#00000044]'>
-					<span className='text-base text-[#00000066] line-through'>৳{data?.sellPrice}</span>
-					<span className='text-xl font-bold text-gray-900'>৳{data?.regularPrice}</span>
+					<span className='text-base text-[#00000066] line-through'>
+						৳{data?.sellPrice}
+					</span>
+					<span className='text-xl font-bold text-gray-900'>
+						৳{data?.regularPrice}
+					</span>
 				</Flex>
 				<Flex className='items-center gap-4 text-sm text-black sm:border-r sm:px-5 border-[#00000044]'>
 					<Flex className='items-center gap-1'>
@@ -102,16 +125,17 @@ const ProductCartDetails = ({ data }: any) => {
 					<h6 className='text-2xl text-[#00000099] relative'>
 						<span className='text-red-600 absolute top-[-10px]'>*</span> Size:
 					</h6>
-					{sizes.map(size => (
+					{sizes?.map((sizeVal: any, index: number) => (
 						<button
-							key={size.id}
-							onClick={() => handleSizeSelect(size.value)}
-							className={`px-2 py-1 text-sm font-semibold border-2 rounded-sm duration-200 cursor-pointer ${selectedSize === size.value
-								? 'bg-[#00000066] text-white border-transparent'
-								: 'text-gray-700 border-[#00000066] hover:border-gray-400'
-								}`}
+							key={index}
+							onClick={() => handleSizeSelect(sizeVal.size)}
+							className={`px-2 py-1 text-sm font-semibold border-2 rounded-sm duration-200 cursor-pointer ${
+								selectedSize === sizeVal.size
+									? 'bg-[#00000066] text-white border-transparent'
+									: 'text-gray-700 border-[#00000066] hover:border-gray-400'
+							}`}
 						>
-							{size.value}
+							{sizeVal.size}
 						</button>
 					))}
 				</Flex>
@@ -121,16 +145,17 @@ const ProductCartDetails = ({ data }: any) => {
 			<div className='mb-6'>
 				<Flex className='gap-2 items-center'>
 					<h6 className='text-2xl text-[#00000099] relative'> Color: </h6>
-					{colors.map(color => (
+					{colors?.map((colorVal: any, index:number) => (
 						<button
-							key={color.id}
-							onClick={() => handleColorSelect(color.name)}
-							className={`w-4 h-4 rounded border-2 transition-all duration-200 cursor-pointer ${selectedColor === color.name
-								? 'border-gray-800 scale-105 shadow-lg'
-								: 'border-gray-300 hover:border-gray-400'
-								} ${color.hex === '#FFFFFF' ? 'shadow-inner' : ''}`}
-							style={{ backgroundColor: color.hex }}
-							title={color.name}
+							key={index}
+							onClick={() => handleColorSelect(colorVal.color)}
+							className={`w-4 h-4 rounded border-2 transition-all duration-200 cursor-pointer ${
+								selectedColor === colorVal.color
+									? 'border-gray-800 scale-105 shadow-lg'
+									: 'border-gray-300 hover:border-gray-400'
+							} ${colorVal.hex === '#FFFFFF' ? 'shadow-inner' : ''}`}
+							style={{ backgroundColor: colorVal.color }}
+							title={colorVal.color}
 						/>
 					))}
 				</Flex>
@@ -168,7 +193,8 @@ const ProductCartDetails = ({ data }: any) => {
 				{/* Add to Cart Button */}
 				<button
 					onClick={handleAddToCart}
-					className='text-base flex items-center gap-2 bg-[#00d0b0] text-white px-6 py-2 hover:bg-[#00a78e] transition-colors font-medium cursor-pointer duration-200'>
+					className='text-base flex items-center gap-2 bg-[#00d0b0] text-white px-6 py-2 hover:bg-[#00a78e] transition-colors font-medium cursor-pointer duration-200'
+				>
 					<TbShoppingBagPlus className='text-xl' />
 					Add to cart
 				</button>
@@ -190,38 +216,51 @@ const ProductCartDetails = ({ data }: any) => {
 				</Flex>
 			</Flex>
 
-			<div className="overflow-x-auto mt-6">
-				<table className="min-w-full border border-gray-200 text-sm text-center">
+			<div className='overflow-x-auto mt-6'>
+				<table className='min-w-full border border-gray-200 text-sm text-center'>
 					<thead>
-						<tr className="bg-gray-100">
-							<th colSpan={4} className="px-4 py-2 font-semibold text-gray-700 border-b">
+						<tr className='bg-gray-100'>
+							<th
+								colSpan={4}
+								className='px-4 py-2 font-semibold text-gray-700 border-b'
+							>
 								Size Chart <br />
-								<span className="text-xs font-normal text-gray-500">(All are size in Cm)</span>
+								<span className='text-xs font-normal text-gray-500'>
+									(All are size in Cm)
+								</span>
 							</th>
 						</tr>
-						<tr className="bg-gray-50 text-gray-700">
-							<th className="px-4 py-2 border">Size</th>
-							<th className="px-4 py-2 border">Chest</th>
-							<th className="px-4 py-2 border">Length</th>
-							<th className="px-4 py-2 border">Sleeve</th>
+						<tr className='bg-gray-50 text-gray-700'>
+							<th className='px-4 py-2 border'>Size</th>
+							<th className='px-4 py-2 border'>Chest</th>
+							<th className='px-4 py-2 border'>Length</th>
+							<th className='px-4 py-2 border'>Sleeve</th>
 						</tr>
 					</thead>
-					<tbody className="text-gray-600">
-						{Object.entries(data?.sizeChart ?? {}).map(([size, values], index) => {
-							const { chest, length, sleeve } = values as { chest: number | string; length: number | string; sleeve: number | string };
-							return (
-								<tr key={size} className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}>
-									<td className="border px-4 py-2 font-medium">{size}</td>
-									<td className="border px-4 py-2">{chest}</td>
-									<td className="border px-4 py-2">{length}</td>
-									<td className="border px-4 py-2">{sleeve}</td>
-								</tr>
-							);
-						})}
+					<tbody className='text-gray-600'>
+						{Object.entries(data?.sizeChart ?? {}).map(
+							([size, values], index) => {
+								const { chest, length, sleeve } = values as {
+									chest: number | string;
+									length: number | string;
+									sleeve: number | string;
+								};
+								return (
+									<tr
+										key={size}
+										className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
+									>
+										<td className='border px-4 py-2 font-medium'>{size}</td>
+										<td className='border px-4 py-2'>{chest}</td>
+										<td className='border px-4 py-2'>{length}</td>
+										<td className='border px-4 py-2'>{sleeve}</td>
+									</tr>
+								);
+							}
+						)}
 					</tbody>
 				</table>
 			</div>
-
 		</section>
 	);
 };

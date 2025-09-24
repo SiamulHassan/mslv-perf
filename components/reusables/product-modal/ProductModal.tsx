@@ -5,18 +5,19 @@ import { ImageArea, ProductDetails } from './index';
 type Props = {
 	id?: string;
 	name: string;
-	image: any;
+	images: any;
 	discount?: number;
 	regularPrice?: number;
 	sellPrice?: number;
 	rating?: number;
+	setIsOpen?: any;
 };
 
-const ProductModal = ({ id, name, image, discount, regularPrice, sellPrice, rating }: Props) => {
+const ProductModal = ({ id, name, images, discount, regularPrice, sellPrice, rating, setIsOpen }: Props) => {
 	return (
 		<Flex className='flex-col lg:flex-row gap-10 pb-4 w-full'>
-			<ImageArea image={image} />
-			<ProductDetails id={id} name={name} image={image} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} />
+			<ImageArea image={images} />
+			<ProductDetails id={id} name={name} images={images} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} setIsOpen={setIsOpen} />
 		</Flex>
 	);
 };

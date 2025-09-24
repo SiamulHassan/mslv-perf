@@ -1,12 +1,11 @@
-import React from 'react';
 import { Navbar } from '../navbar';
 import { Container, Footer } from '../index';
 import Header from '../navbar/secondaryNav/HeaderNav';
 import FloatingManu from '../floatingManu';
 import { ReduxProvider } from '@/providers/ReduxProviders';
 import getAll from '@/lib/ssr/getAll';
-import { ToastContainer } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css'
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 type LayoutProps = {
 	children: React.ReactNode;
@@ -14,7 +13,6 @@ type LayoutProps = {
 };
 
 const Layout = async ({ children, slug }: LayoutProps) => {
-
 	const categories = await getAll({ path: 'categories' });
 
 	return (

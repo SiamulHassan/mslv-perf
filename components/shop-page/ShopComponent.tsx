@@ -6,10 +6,11 @@ import { RiLayoutGrid2Fill } from 'react-icons/ri';
 import { FaThList } from 'react-icons/fa';
 
 type Props = {
-	allProductsData?: any[];
+	allProductsData?: any;
 };
 
 const ShopComponent = ({ allProductsData = [] }: Props) => {
+	// console.log('all products:::', allProductsData);
 	const [selectedFilters, setSelectedFilters] = useState<{
 		[key: string]: string[];
 	}>({});
@@ -33,11 +34,13 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 				if (!values.length) return true;
 
 				if (key === 'SIZE') {
-					return values.includes(item.size);
+					// check if any selected size is in item's size array
+					return values.some((val: string) => item.size.includes(val));
 				}
 
 				if (key === 'COLOR') {
-					return values.includes(item.color);
+					// check if any selected color is in item's color array
+					return values.some((val: string) => item.color.includes(val));
 				}
 
 				return true;
@@ -66,7 +69,6 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 					setIsLoading={setIsLoading}
 					selectedFilters={selectedFilters}
 					setSelectedFilters={setSelectedFilters}
-					// ✅ products not needed here anymore
 					products={products}
 					setProducts={setProducts}
 					totalProducts={totalProducts}
@@ -75,12 +77,21 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 			</div>
 
 			{/* mobile version shop page sidebar */}
-			<FilterMobile />
+			<FilterMobile
+				priceRange={priceRange}
+				setPriceRange={setPriceRange}
+				selectedFilters={selectedFilters}
+				setSelectedFilters={setSelectedFilters}
+				products={products}
+				setProducts={setProducts}
+				totalProducts={totalProducts}
+				setTotalProducts={setTotalProducts}
+			/>
 
 			<div>
 				{/* Toolbar */}
 				<Flex className='pt-2 pb-12 justify-between'>
-					<Flex className='flex-col sm:flex-row gap-2 items-end sm:items-center text-[#00000077]'>
+					<Flex className='gap-2 items-end sm:items-center text-[#00000077]'>
 						<Flex className='gap-2 items-center'>
 							<p>Show : </p>
 							<select className='border border-[#00000044] rounded-sm outline-none'>
@@ -94,19 +105,17 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 						<Flex className='gap-2'>
 							<RiLayoutGrid2Fill
 								onClick={() => setViewMode('grid')}
-								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${
-									viewMode === 'grid'
+								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${viewMode === 'grid'
 										? 'border-black text-black'
 										: 'border-[#00000077] text-[#00000099]'
-								}`}
+									}`}
 							/>
 							<FaThList
 								onClick={() => setViewMode('list')}
-								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${
-									viewMode === 'list'
+								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${viewMode === 'list'
 										? 'border-black text-black'
 										: 'border-[#00000077] text-[#00000099]'
-								}`}
+									}`}
 							/>
 						</Flex>
 					</Flex>
@@ -117,7 +126,7 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 					<div
 						className={
 							viewMode === 'grid'
-								? 'grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-x-6 gap-y-10'
+								? 'grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-10'
 								: 'flex flex-col gap-6'
 						}
 					>
@@ -127,20 +136,20 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 									key={item.id}
 									id={item.id}
 									name={item.name}
-									image={item.images}
+									images={item.images}
 									discount={item.discount}
 									rating={item.rating}
 									regularPrice={item.regularPrice}
 									sellPrice={item.sellPrice}
 									gridColDesign={
 										viewMode === 'grid'
-											? 'flex-col'
-											: 'flex-col sm:flex-row gap-4 lg:gap-10'
+											? 'flex-col sm:w-fit'
+											: 'flex-col sm:flex-row gap-4 lg:gap-10 w-full'
 									}
 									gridColExtraDesign={
 										viewMode === 'grid'
 											? 'justify-center text-center'
-											: 'text-center sm:text-start justify-start'
+											: 'text-center sm:text-start justify-center sm:justify-start'
 									}
 									gridColBtnDesign={viewMode !== 'grid' && 'sm:w-fit'}
 								/>
