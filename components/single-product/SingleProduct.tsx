@@ -7,8 +7,6 @@ type SingleProductProps = {
 }
 
 const SingleProduct = ({ data }: SingleProductProps) => {
-
-	console.log('data ;;;;;;;', data)
 	return (
 		<div>
 			<ProductCartTop data={data} />
