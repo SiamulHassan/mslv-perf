@@ -17,7 +17,7 @@ const page = async ({ params }: any) => {
 	const { category, 'sub-category': subCategory } = params;
 	const { slug, id } = getIdFromSlug(subCategory);
 	const subCategoryData = await getAll({ path: 'products', subCategoryId: id });
-	console.log('subcate  product', subCategoryData);
+	// console.log('subcate  product', subCategoryData);
 	return (
 		<Layout>
 			<Container>
