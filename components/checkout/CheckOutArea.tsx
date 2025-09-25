@@ -9,6 +9,11 @@ const CheckOutArea = () => {
 	const [addOrderPlacement] = useAddOrderPlacementMutation();
 
 	const allCartData = useSelector((state: any) => state.cart);
+	const [cartCalc, setCartCalc] = useState<any>({
+		couponCode: null,
+		discount: null,
+		total: null,
+	});
 
 	const [address, setAddress] = useState({
 		name: '',
@@ -32,7 +37,7 @@ const CheckOutArea = () => {
 	const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
 	const validateForm = () => {
-		let newErrors: { [key: string]: string } = {};
+		const newErrors: { [key: string]: string } = {};
 
 		if (!address.name) newErrors.name = 'Name is required';
 		if (!address.phone) newErrors.phone = 'Phone number is required';
@@ -48,21 +53,35 @@ const CheckOutArea = () => {
 
 	const handleConfirm = async (e: any) => {
 		e.preventDefault();
+		console.log('you clicked con');
 		if (!validateForm()) return;
+		let processedData: any;
 		try {
-			const processedData = {
-				address,
-				items: [...allCartData.items],
-				subTotal: allCartData.subTotal,
-				total: allCartData.total,
-				cuponData,
-				selectedMethod,
-				isAgreed
-			};
+			if (cartCalc?.total) {
+				processedData = {
+					address,
+					items: [...allCartData.items],
+					subTotal: allCartData.subTotal,
+					total: cartCalc?.total,
+					couponCode: cartCalc?.couponCode,
+					discount: cartCalc?.discount,
+					selectedMethod,
+					isAgreedWithTerms: isAgreed,
+				};
+			} else {
+				processedData = {
+					address,
+					items: [...allCartData.items],
+					subTotal: allCartData.subTotal,
+					total: allCartData.total,
+					couponCode: cuponData?.coupon,
+					selectedMethod,
+					isAgreedWithTerms: isAgreed,
+				};
+			}
 
-			const res = await addOrderPlacement(processedData).unwrap()
-			console.log(res)
-		} catch (error) { }
+			const res = await addOrderPlacement(processedData).unwrap();
+		} catch (error) {}
 	};
 
 	return (
@@ -77,6 +96,8 @@ const CheckOutArea = () => {
 				setcouponData={setCouponData}
 				cuponData={cuponData}
 				handleConfirm={handleConfirm}
+				setCartCalc={setCartCalc}
+				cartCalc={cartCalc}
 				setIsAgreed={setIsAgreed}
 				isAgreed={isAgreed}
 				setSelectedMethod={setSelectedMethod}

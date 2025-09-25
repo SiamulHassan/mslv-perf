@@ -61,7 +61,7 @@ const ShopProductCard = ({
 						</button>
 					</Flex>
 					<img
-						src={images?.[0] ?? "/placeholder.png"}
+						src={images?.[0] ?? "/locals/t-shirt-2.jpg"}
 						alt={name}
 						className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 					/>
