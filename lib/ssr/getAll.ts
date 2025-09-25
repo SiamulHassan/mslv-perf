@@ -7,6 +7,7 @@ type GetAllProps = {
 	page?: number;
 	params?: any;
 	categoryId?: any;
+	subCategoryId?: any;
 };
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND;
 
@@ -17,6 +18,7 @@ async function getAll({
 	path,
 	page = 1,
 	categoryId = '',
+	subCategoryId = '',
 }: GetAllProps) {
 	const token = process.env.NEXT_PUBLIC_TOKEN;
 
@@ -33,6 +35,7 @@ async function getAll({
 		limit: limit.toString(),
 		sort,
 		categoryId,
+		subCategoryId,
 		page: page.toString(),
 	});
 

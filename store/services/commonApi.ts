@@ -361,6 +361,16 @@ export const commonApi = mainApi.injectEndpoints({
 			providesTags: ['singleProduct'],
 		}),
 
+		// add coupon 
+		addCoupon: builder.mutation<any, any>({
+			query: (body) => ({
+				url: "/orders/cart-total",
+				method:"POST",
+				body,
+				providesTags: ['coupon'],
+			}),
+		}),
+
 		getFilters: builder.query<any, string>({
 			query: (path: string) => `${path}/get/filters`,
 			providesTags: ['filters'],
@@ -616,6 +626,7 @@ export const commonApi = mainApi.injectEndpoints({
 });
 
 export const {
+	useAddCouponMutation,
 	useUserInfoQuery,
 	useLoginMutation,
 	useSignInMutation,

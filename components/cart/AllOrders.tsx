@@ -4,9 +4,9 @@ import { Flex } from '@/components/reusables';
 import { OrderSingleCart } from '../checkout';
 import Link from 'next/link';
 import { useSelector } from 'react-redux';
+import { TAKA } from '@/lib/constants';
 
 const AllWishList = () => {
-
 	const allCartData = useSelector((state: any) => state.cart);
 
 	return (
@@ -46,7 +46,7 @@ const AllWishList = () => {
 				<h3 className='text-xl font-semibold mb-2'>Order Summary</h3>
 
 				{/* Coupon Code */}
-				<Flex className='flex-wrap gap-2'>
+				{/* <Flex className='flex-wrap gap-2'>
 					<input
 						type='text'
 						placeholder='Coupon Code'
@@ -55,13 +55,15 @@ const AllWishList = () => {
 					<button className='bg-black text-white px-6 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors'>
 						Apply
 					</button>
-				</Flex>
+				</Flex> */}
 
 				{/* Price Breakdown */}
 				<ul className='mb-6 text-cartMainColor'>
 					<li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Price:</span>
-						<span className='font-medium'>${allCartData?.subTotal}</span>
+						<span className='font-medium'>
+							{TAKA} {allCartData?.subTotal}
+						</span>
 					</li>
 					{/* <li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Discount (-10%)</span>
@@ -74,14 +76,18 @@ const AllWishList = () => {
 					<hr className='border-gray-200' />
 					<li className='mt-3 flex justify-between'>
 						<span className='font-semibold'>Total</span>
-						<span className='font-semibold'>${allCartData?.subTotal}</span>
+						<span className='font-semibold'>
+							{TAKA} {allCartData?.subTotal}
+						</span>
 					</li>
 				</ul>
 
 				{/* Checkout Button */}
 				<Link
 					href='/checkout'
-					className={`${!allCartData && 'opacity-50 pointer-events-none cursor-not-allowed'} w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2`}
+					className={`${
+						!allCartData && 'opacity-50 pointer-events-none cursor-not-allowed'
+					} w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2`}
 				>
 					Go to Checkout →
 				</Link>

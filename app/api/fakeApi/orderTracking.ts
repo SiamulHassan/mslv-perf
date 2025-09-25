@@ -7,7 +7,7 @@ import { TbPackages } from "react-icons/tb";
 export const orderTrackData = [
     {
       id: 1,
-      title: "Order Placed",
+      title: "Returned",
       date: "June 02th, 2025",
       icon: FaCartShopping,
       completed: true,
@@ -15,7 +15,7 @@ export const orderTrackData = [
     },
     {
       id: 2,
-      title: "Order Packed",
+      title: "Pending",
       date: "June 02th, 2025",
       icon: TbPackages,
       completed: true,
@@ -23,7 +23,7 @@ export const orderTrackData = [
     },
     {
       id: 3,
-      title: "In Transit",
+      title: "Order Placed",
       date: "June 02th, 2025",
       icon: FaTruckMoving,
       completed: true,
@@ -31,7 +31,7 @@ export const orderTrackData = [
     },
     {
       id: 4,
-      title: "Out for delivery",
+      title: "Shipped",
       date: "June 02th, 2025",
       icon: MdDeliveryDining,
       completed: false,

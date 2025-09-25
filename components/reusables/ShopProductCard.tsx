@@ -19,6 +19,7 @@ type ProductCardProps = {
 	gridColDesign?: string;
 	gridColExtraDesign?: string;
 	gridColBtnDesign?: any;
+	categoryId?: string;
 };
 
 const ShopProductCard = ({
@@ -32,6 +33,7 @@ const ShopProductCard = ({
 	gridColDesign,
 	gridColExtraDesign,
 	gridColBtnDesign,
+	categoryId
 }: ProductCardProps) => {
 
 	const [isOpen, setIsOpen] = useState(false);
@@ -59,7 +61,7 @@ const ShopProductCard = ({
 						</button>
 					</Flex>
 					<img
-						src={images?.[0] ?? "/placeholder.png"}
+						src={images?.[0] ?? "/locals/t-shirt-2.jpg"}
 						alt={name}
 						className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 					/>
@@ -114,7 +116,7 @@ const ShopProductCard = ({
 			{/* Render Modal Outside Link */}
 			{isOpen && (
 				<Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-					<ProductModal id={id} name={name} images={images} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} setIsOpen={setIsOpen} />
+					<ProductModal id={id} categoryId={categoryId} name={name} images={images} discount={discount} regularPrice={regularPrice} sellPrice={sellPrice} rating={rating} setIsOpen={setIsOpen} />
 				</Modal>
 			)}
 		</>

@@ -26,7 +26,7 @@ const SubCategories = ({
 					<Link
 						href={`/categories/${slugify(activeParent?.name)}/${slugify(
 							sub?.name
-						)}`}
+						)}_${sub?.id}`}
 						className='block'
 					>
 						<SecondaryText
