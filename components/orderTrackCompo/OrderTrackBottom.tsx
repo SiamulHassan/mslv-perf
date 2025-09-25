@@ -2,10 +2,18 @@ import Link from 'next/link'
 import React from 'react'
 import { RiArrowLeftSLine } from 'react-icons/ri'
 import { Flex } from '@/components/reusables'
-import { orderDetailsHead } from '@/app/api/fakeApi/orderDetails'
 import { OrderTracking, ReturnFromOrder } from '@/components/orderTrackCompo'
 
-const OrderTrackBottom = () => {
+const OrderTrackBottom = ({ orderData }: any) => {
+  console.log(orderData)
+
+  const orderDetailsHead = [
+    { name: 'Order ID', value: orderData?.trackingNumber || 'N/A' },
+    { name: 'Order Date', value: new Date(orderData?.orderDate).toLocaleDateString() || 'N/A' },
+    { name: 'Number of items', value: orderData?.items?.length || 'N/A' },
+    { name: 'Status', value: orderData?.status || 'N/A' }
+  ]
+
   return (
     <section className='py-20 lg:w-[850px] m-auto font-primaryFont'>
       <Link href="#" className='font-semibold text-3xl flex items-center gap-0'> <RiArrowLeftSLine className='text-5xl text-[#00000088]' /> Order Details</Link>
@@ -22,9 +30,9 @@ const OrderTrackBottom = () => {
           }
         </Flex>
 
-        <OrderTracking />
+        <OrderTracking orderData={orderData}/>
 
-        <ReturnFromOrder />
+        <ReturnFromOrder orderData={orderData}/>
       </div>
     </section>
   )

@@ -4,7 +4,18 @@ import React from 'react';
 import { RiArrowLeftSLine } from "react-icons/ri";
 import { Forminput } from '@/components/reusables';
 
-const OrderTrackTop = () => {
+type Props = {
+  form: { trackingNumber: string; phone: string };
+  setForm: React.Dispatch<React.SetStateAction<{ trackingNumber: string; phone: string }>>;
+  onSubmit: (e: React.FormEvent) => void;
+};
+
+const OrderTrackTop = ({ setForm, form, onSubmit }: Props) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setForm(prev => ({ ...prev, [name]: value }));
+  };
+
   return (
     <section className='pt-10 lg:w-[850px] m-auto font-primaryFont'>
       <Link href="#" className='font-semibold text-3xl flex items-center gap-0 text-orderTrackMainColor'>
@@ -12,31 +23,31 @@ const OrderTrackTop = () => {
         Product Code
       </Link>
 
-      <ul className='mt-5 flex flex-col gap-5 lg:px-30 p-10 bg-[#fff] rounded-3xl shadow-3xl'>
-        <li>
-          <Forminput
-            type='number'
-            name='productCode'
-            value='productCode'
-            placeholder='Product Code'
-            onChange={() => { }}
-            className='rounded-none! border-2 border-[#00000088] placeholder:text-orderTrackSubColor' />
-        </li>
+      <form
+        onSubmit={onSubmit}
+        className='mt-5 flex flex-col gap-5 lg:px-30 p-10 bg-[#fff] rounded-3xl shadow-3xl'>
+        <Forminput
+          type='number'
+          name='trackingNumber'
+          value={form.trackingNumber}
+          placeholder='Product Code'
+          onChange={handleChange}
+          className='rounded-none! border-2 border-[#00000088] placeholder:text-orderTrackSubColor'
+        />
 
-        <li>
-          <Forminput
-            type='number'
-            name='mobileNumber'
-            value='mobileNumber'
-            placeholder='Mobile Number'
-            onChange={() => { }}
-            className='rounded-none! border-2 border-[#00000088] placeholder:text-orderTrackSubColor' />
-        </li>
+        <Forminput
+          type='number'
+          name='phone'
+          value={form.phone}
+          placeholder='Mobile Number'
+          onChange={handleChange}
+          className='rounded-none! border-2 border-[#00000088] placeholder:text-orderTrackSubColor'
+        />
 
-        <li className='flex justify-center'>
+        <div className='flex justify-center'>
           <button type='submit' className='px-10 py-1 bg-[#000] text-[#fff] text-xl rounded-full hover:bg-[#000000d0] cursor-pointer duration-200' >Submit</button>
-        </li>
-      </ul>
+        </div>
+      </form>
     </section>
   )
 }
