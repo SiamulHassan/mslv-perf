@@ -4,7 +4,7 @@ import { IoCartOutline } from 'react-icons/io5';
 import { TbShoppingBagPlus } from 'react-icons/tb';
 import { BuyNow, SecondaryAddToCartBtn } from '../buttons';
 
-const Buttons = ({ handleQuantityChange, quantity, handleAddToCart }: any) => {
+const Buttons = ({ handleQuantityChange, quantity, handleAddToCart, handleBuyNow }: any) => {
 	return (
 		<Flex className='flex-col sm:flex-row items-start sm:items-center gap-4 mb-6'>
 			{/* Quantity Selector */}
@@ -29,7 +29,7 @@ const Buttons = ({ handleQuantityChange, quantity, handleAddToCart }: any) => {
 			</Flex>
 
 			{/* Buy Now Button */}
-			<BuyNow>
+			<BuyNow onClick={handleBuyNow}>
 				<IoCartOutline className='text-xl' />
 				Buy Now
 			</BuyNow>

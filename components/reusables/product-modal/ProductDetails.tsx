@@ -11,6 +11,7 @@ import {
 } from './index';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/CartSlice';
+import { useRouter } from 'next/navigation';
 
 type Props = {
 	id?: string;
@@ -26,6 +27,7 @@ type Props = {
 
 const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, images, setIsOpen, categoryId }: Props) => {
 	const dispatch = useDispatch();
+	const router = useRouter();
 	const [selectedSize, setSelectedSize] = useState<any>(['M']);
 	const [selectedColor, setSelectedColor] = useState<any>(['black']);
 	const [quantity, setQuantity] = useState<number>(1);
@@ -53,6 +55,23 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 
 		setIsOpen(false);
 	};
+
+	const handleBuyNow = () => {
+			dispatch(
+				addToCart({
+					id: id ?? "",
+					name,
+					size: "M",
+					color: 'black',
+					qty: 1,
+					price: regularPrice ?? 0,
+					img: images,
+					categoryId: categoryId
+				})
+			)
+	
+			router.push('/checkout')
+		}
 
 	const handleSizeSelect = (size: string): void => {
 		setSelectedSize(size);
@@ -100,6 +119,7 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 			<Buttons
 				handleQuantityChange={handleQuantityChange}
 				handleAddToCart={handleAddToCart}
+				handleBuyNow={handleBuyNow}
 				quantity={quantity}
 			/>
 

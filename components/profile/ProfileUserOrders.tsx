@@ -2,21 +2,21 @@
 import React, { useState } from 'react'
 import { Package, Calendar, DollarSign } from "lucide-react";
 import { Flex } from '@/components/reusables';
-import { useGetAllQuery, useGetByIdQuery } from '@/store/services/commonApi';
+import { useGetAllQuery } from '@/store/services/commonApi';
 import OrderViewModal from './OrderViewModal';
-
+import Skeleton from 'react-loading-skeleton'
 const ProfileUserOrders = ({ id }: any) => {
 
-  const { data } = useGetAllQuery({ path: 'orders' })
-  // const { data } = useGetByIdQuery({ path: 'orders', id: id })
-  const filteredData = data?.orders?.doc.filter((order: any) => order.address.userId === id)
+  const { data: allOrders, isLoading } = useGetAllQuery({ path: 'orders', filters: { userId: id } });
+  console.log("allOrders", allOrders);
+
+  const filteredData = allOrders?.orders?.doc.filter((order: any) => order?.address?.userId === id)
 
   const [viewingOrder, setViewingOrder] = useState(null);
 
   const handleViewOrder = (order: any) => {
     setViewingOrder(order);
   };
-
 
   // Sample order history data
 
@@ -41,51 +41,58 @@ const ProfileUserOrders = ({ id }: any) => {
       </div>
 
       <div className="space-y-4">
-        {filteredData?.map((order: any, i: number) => (
-          <div key={order?.id} className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
-            <Flex className="mb-4 justify-between items-center gap-2">
-              <Flex className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
-                {order.items.map((item: any) => (
-                  <h2
-                    key={item?.id}
-                    className="text-black text-2xl"
-                  >
-                    {item?.name}
-                  </h2>
-                ))}
+        {
+          isLoading ? (
+            <Skeleton height={100} />
+          ) : (
+            filteredData?.map((order: any, i: number) => (
+              <div key={order?.id} className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                <Flex className="mb-4 justify-between items-center gap-2">
+                  <Flex className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
+                    {order.items.map((item: any) => (
+                      <h2
+                        key={item?.id}
+                        className="text-black text-2xl"
+                      >
+                        {item?.name}
+                      </h2>
+                    ))}
 
-                <div className="flex items-center space-x-4">
-                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(order.status)}`}>
-                    {order.status}
-                  </span>
+                    <div className="flex items-center space-x-4">
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(order.status)}`}>
+                        {order.status}
+                      </span>
+                    </div>
+                  </Flex>
+
+                  <div className="flex items-center text-gray-600 mt-2 sm:mt-0">
+                    <Calendar className="w-4 h-4 mr-2" />
+                    {new Date(order?.orderDate).toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric'
+                    })}
+                  </div>
+                </Flex>
+
+
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center text-lg font-semibold text-gray-900">
+                    <DollarSign className="w-5 h-5 mr-1" />
+                    {order.total.toFixed(2)}
+                  </div>
+                  <button
+                    onClick={() => handleViewOrder(order)}
+                    className="text-blue-600 hover:text-blue-700 font-medium transition-colors cursor-pointer">
+                    View Details
+                  </button>
                 </div>
-              </Flex>
-
-              <div className="flex items-center text-gray-600 mt-2 sm:mt-0">
-                <Calendar className="w-4 h-4 mr-2" />
-                {new Date(order?.orderDate).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric'
-                })}
               </div>
-            </Flex>
+            ))
+          )
+        }
 
-
-
-            <div className="flex items-center justify-between">
-              <div className="flex items-center text-lg font-semibold text-gray-900">
-                <DollarSign className="w-5 h-5 mr-1" />
-                {order.total.toFixed(2)}
-              </div>
-              <button
-                onClick={() => handleViewOrder(order)}
-                className="text-blue-600 hover:text-blue-700 font-medium transition-colors cursor-pointer">
-                View Details
-              </button>
-            </div>
-          </div>
-        ))}
       </div>
 
       {/* {orders?.length === 0 && (
