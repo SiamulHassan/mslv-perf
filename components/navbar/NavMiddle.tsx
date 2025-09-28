@@ -15,7 +15,8 @@ const NavMiddle = () => {
 	const { data } = useGetAllQuery({ path: 'products' });
 
 	const CartSliceData = useSelector((state: any) => state.cart);
-
+	const WishlistSliceData = useSelector((state: any) => state.wishlist);
+console.log('WishlistSliceData', WishlistSliceData);
 	const [searchVal, setSearchVal] = useState('');
 	const [suggestions, setSuggestions] = useState<any[]>([]);
 	const [userToken, setUserToken] = useState<string | null>(null);
@@ -107,7 +108,7 @@ const NavMiddle = () => {
 						className='cursor-pointer relative'
 					>
 						<FiHeart className='w-[28px] h-[28px] text-white' />
-						<Badge>{CartSliceData?.totalItems}</Badge>
+						<Badge>{WishlistSliceData?.items.length}</Badge>
 					</Link>
 					<Link
 						href={userToken ? '/profile' : '/login'}

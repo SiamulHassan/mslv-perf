@@ -4,12 +4,11 @@ import { socialLinks } from '@/app/api/fakeApi/blogDetails';
 import Link from 'next/link';
 import getAll from '@/lib/ssr/getAll';
 import parse from 'html-react-parser';
-import { b } from 'framer-motion/client';
 
 const BlogUp = async () => {
 
 	const blogData = await getAll({ path: 'blogs' });
-
+// console.log(blogData)
 	const blogImg = blogData[0]?.image.replace(/<\/?p>/g, "");
 
 	return (

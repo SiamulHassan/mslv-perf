@@ -30,7 +30,7 @@ const OrderTrackTop = ({ setForm, form, onSubmit }: Props) => {
           type='number'
           name='trackingNumber'
           value={form.trackingNumber}
-          placeholder='Product Code'
+          placeholder='Tracking Number'
           onChange={handleChange}
           className='rounded-none! border-2 border-[#00000088] placeholder:text-orderTrackSubColor'
         />

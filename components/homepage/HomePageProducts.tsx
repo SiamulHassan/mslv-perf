@@ -8,7 +8,6 @@ type dataProps = {
 	link?: string;
 	data?: any[];
 };
-
 const HomePageProducts = ({ data, link }: dataProps) => {
 	// console.log('HomePageProducts data:', data);
 	return (
@@ -24,6 +23,7 @@ const HomePageProducts = ({ data, link }: dataProps) => {
 						rating={item.rating}
 						regularPrice={item.regularPrice}
 						sellPrice={item.sellPrice}
+						categoryId={item.categoryId}
 					/>
 				))}
 			</div>
