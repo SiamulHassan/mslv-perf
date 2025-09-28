@@ -135,7 +135,7 @@ const ColorSidebar = ({
 	const [totalProducts, setTotalProducts] = useState(0);
 	const [currentPage, setCurrentPage] = useState(1);
 	const [totalPages, setTotalPages] = useState(0);
-	console.log('filtered products:', products);
+	// console.log('filtered products:', products);
 	// API call function
 	const fetchFilteredProducts = async (page: number = 1) => {
 		setIsLoading(true);
@@ -205,7 +205,7 @@ const ColorSidebar = ({
 	}, []);
 
 	const toggleFilter = (category: string, value: string) => {
-		console.log('Toggle filter:', category, value);
+		// console.log('Toggle filter:', category, value);
 		setSelectedFilters(prev => {
 			const current = prev[category] || [];
 			const exists = current.includes(value);

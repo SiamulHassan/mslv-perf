@@ -28,7 +28,7 @@ const LoginCompo = () => {
 
 		try {
 			const res = await login(formData).unwrap();
-			console.log(res);
+			// console.log(res);
 
 			if (res?.token) {
 				toast.success('Login Success', {

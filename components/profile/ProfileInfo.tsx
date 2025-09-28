@@ -9,9 +9,9 @@ type Props = {
 };
 
 const ProfileInfo = ({ id }: Props) => {
-  console.log(id)
+  // console.log(id)
   const { data } = useUserInfoQuery(id)
-  console.log(data)
+  // console.log(data)
 
   // Edit mode state
  const [isEditing, setIsEditing] = useState(false);

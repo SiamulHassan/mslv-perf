@@ -11,13 +11,13 @@ import { Bounce, toast } from 'react-toastify';
 import { useGetAllQuery } from '@/store/services/commonApi';
 
 const ProductCartDetails = ({ data }: any) => {
-	const { data: sizes, isLoading: sizesLoading } = useGetAllQuery({
-		path: 'products/product-sizes',
-	});
-	const { data: colors, isLoading: colorsLoading } = useGetAllQuery({
-		path: 'products/product-colors',
-	});
-
+	// const { data: sizes, isLoading: sizesLoading } = useGetAllQuery({
+	// 	path: 'products/product-sizes',
+	// });
+	// const { data: colors, isLoading: colorsLoading } = useGetAllQuery({
+	// 	path: 'products/product-colors',
+	// });
+	console.log('data of pro::', data);
 	const [selectedSize, setSelectedSize] = useState<any>(null);
 	const [selectedColor, setSelectedColor] = useState<any>(null);
 	const [quantity, setQuantity] = useState<number>(1);
@@ -83,13 +83,13 @@ const ProductCartDetails = ({ data }: any) => {
 
 	// Set default value once data is loaded
 	useEffect(() => {
-		if (sizes && sizes.length > 0) {
-			setSelectedSize(sizes[0]?.size);
+		if (data?.size && data?.size?.length > 0) {
+			setSelectedSize(data?.size[0]);
 		}
-		if (colors && colors.length > 0) {
-			setSelectedColor(colors[0]?.color);
+		if (data?.color && data?.color?.length > 0) {
+			setSelectedColor(data?.color[0]);
 		}
-	}, [sizes, colors]);
+	}, [data?.size, data?.color]);
 
 	return (
 		<section className='font-primary'>
@@ -126,17 +126,17 @@ const ProductCartDetails = ({ data }: any) => {
 					<h6 className='text-2xl text-[#00000099] relative'>
 						<span className='text-red-600 absolute top-[-10px]'>*</span> Size:
 					</h6>
-					{sizes?.map((sizeVal: any, index: number) => (
+					{data?.size?.map((sizeVal: any, index: number) => (
 						<button
 							key={index}
-							onClick={() => handleSizeSelect(sizeVal.size)}
+							onClick={() => handleSizeSelect(sizeVal)}
 							className={`px-2 py-1 text-sm font-semibold border-2 rounded-sm duration-200 cursor-pointer ${
-								selectedSize === sizeVal.size
+								selectedSize === sizeVal
 									? 'bg-[#00000066] text-white border-transparent'
 									: 'text-gray-700 border-[#00000066] hover:border-gray-400'
 							}`}
 						>
-							{sizeVal.size}
+							{sizeVal}
 						</button>
 					))}
 				</Flex>
@@ -146,17 +146,17 @@ const ProductCartDetails = ({ data }: any) => {
 			<div className='mb-6'>
 				<Flex className='gap-2 items-center'>
 					<h6 className='text-2xl text-[#00000099] relative'> Color: </h6>
-					{colors?.map((colorVal: any, index:number) => (
+					{data?.color?.map((colorVal: any, index: number) => (
 						<button
 							key={index}
-							onClick={() => handleColorSelect(colorVal.color)}
+							onClick={() => handleColorSelect(colorVal)}
 							className={`w-4 h-4 rounded border-2 transition-all duration-200 cursor-pointer ${
-								selectedColor === colorVal.color
+								selectedColor === colorVal
 									? 'border-gray-800 scale-105 shadow-lg'
 									: 'border-gray-300 hover:border-gray-400'
-							} ${colorVal.hex === '#FFFFFF' ? 'shadow-inner' : ''}`}
-							style={{ backgroundColor: colorVal.color }}
-							title={colorVal.color}
+							} ${colorVal === '#FFFFFF' ? 'shadow-inner' : ''}`}
+							style={{ backgroundColor: colorVal }}
+							title={colorVal}
 						/>
 					))}
 				</Flex>

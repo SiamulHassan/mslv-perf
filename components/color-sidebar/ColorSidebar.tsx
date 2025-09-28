@@ -403,7 +403,7 @@ const PriceRangeDisplay = () => {
 // Updated ColorFilter with better visual feedback
 const ColorFilter = () => {
 	const colorsData = useGetAllQuery({ path: 'products/product-colors' });
-	console.log('colorsDat::::', colorsData)
+	// console.log('colorsDat::::', colorsData)
 	const [open, setOpen] = useState(true);
 	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 
@@ -489,7 +489,7 @@ const ColorFilter = () => {
 // Keep existing SizeFilter component with similar updates...
 const SizeFilter = () => {
 	const sizesData: any = useGetAllQuery({ path: 'products/product-sizes' });
-	console.log('sizes rsData:', sizesData);
+	// console.log('sizes rsData:', sizesData);
 	const [open, setOpen] = useState(true);
 	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 
