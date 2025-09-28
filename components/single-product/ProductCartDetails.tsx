@@ -49,6 +49,7 @@ const ProductCartDetails = ({ data }: any) => {
 				qty: quantity,
 				price: data?.regularPrice ?? 0,
 				img: data?.images,
+				categoryId: data?.categoryId ?? '',
 			})
 		);
 

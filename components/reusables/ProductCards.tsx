@@ -50,11 +50,12 @@ const ProductCards = ({
 			addToCart({
 				id: id ?? "",
 				name,
-				size: "M",
-				color: "Black",
+				size: ["M"],
+				color: ["Black"],
 				qty: 1,
 				price: regularPrice ?? 0,
-				img: images[0]
+				img: images[0],
+				categoryId: "" // Add appropriate categoryId if available
 			})
 		);
 

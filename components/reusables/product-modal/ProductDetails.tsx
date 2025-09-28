@@ -26,8 +26,8 @@ type Props = {
 
 const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, images, setIsOpen, categoryId }: Props) => {
 	const dispatch = useDispatch();
-	const [selectedSize, setSelectedSize] = useState<string>('M');
-	const [selectedColor, setSelectedColor] = useState<string>('black');
+	const [selectedSize, setSelectedSize] = useState<any>(['M']);
+	const [selectedColor, setSelectedColor] = useState<any>(['black']);
 	const [quantity, setQuantity] = useState<number>(1);
 
 	const handleQuantityChange = (change: number): void => {

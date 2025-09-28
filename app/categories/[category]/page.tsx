@@ -21,7 +21,7 @@ const page = () => {
 						<GetSlug />
 					</div>
 					{/* mobile version shop page sidebar */}
-					<FilterMobile />
+					{/* <FilterMobile /> */}
 					<div>
 						{/* slug title */}
 						<div className='hidden lg:block'>
