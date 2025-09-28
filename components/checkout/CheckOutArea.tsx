@@ -1,12 +1,13 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Flex } from '@/components/reusables';
 import { BillingDetails, YourOrder } from '@/components/checkout';
 import { useAddOrderPlacementMutation } from '@/store/services/commonApi';
 import { useSelector } from 'react-redux';
+import { toast } from 'react-toastify';
 
 const CheckOutArea = () => {
-	const [addOrderPlacement] = useAddOrderPlacementMutation();
+	const [addOrderPlacement, result] = useAddOrderPlacementMutation();
 
 	const allCartData = useSelector((state: any) => state.cart);
 	const [cartCalc, setCartCalc] = useState<any>({
@@ -29,7 +30,8 @@ const CheckOutArea = () => {
 	const [cuponData, setCouponData] = useState({
 		coupon: '',
 	});
-
+	const [userToken, setUserToken] = useState<string | null>(null);
+	const [userId, setUserId] = useState<string | null>(null);
 	const [selectedMethod, setSelectedMethod] = useState('');
 	const [isAgreed, setIsAgreed] = useState(true);
 
@@ -53,37 +55,89 @@ const CheckOutArea = () => {
 
 	const handleConfirm = async (e: any) => {
 		e.preventDefault();
-		console.log('you clicked con');
+		// console.log('you clicked con');
 		if (!validateForm()) return;
 		let processedData: any;
 		try {
-			if (cartCalc?.total) {
-				processedData = {
-					address,
-					items: [...allCartData.items],
-					subTotal: allCartData.subTotal,
-					total: cartCalc?.total,
-					couponCode: cartCalc?.couponCode,
-					discount: cartCalc?.discount,
-					selectedMethod,
-					isAgreedWithTerms: isAgreed,
-				};
+			if (userToken) {
+				if (cartCalc?.total) {
+					processedData = {
+						address,
+						items: [...allCartData.items],
+						subTotal: allCartData.subTotal,
+						total: cartCalc?.total,
+						couponCode: cartCalc?.couponCode,
+						discount: cartCalc?.discount,
+						selectedMethod,
+						isAgreedWithTerms: isAgreed,
+						userId,
+					};
+				} else {
+					processedData = {
+						address,
+						items: [...allCartData.items],
+						subTotal: allCartData.subTotal,
+						total: allCartData.total,
+						couponCode: null,
+						selectedMethod,
+						isAgreedWithTerms: isAgreed,
+						userId,
+					};
+				}
 			} else {
-				processedData = {
-					address,
-					items: [...allCartData.items],
-					subTotal: allCartData.subTotal,
-					total: allCartData.total,
-					couponCode: cuponData?.coupon,
-					selectedMethod,
-					isAgreedWithTerms: isAgreed,
-				};
+				if (cartCalc?.total) {
+					processedData = {
+						address,
+						items: [...allCartData.items],
+						subTotal: allCartData.subTotal,
+						total: cartCalc?.total,
+						couponCode: cartCalc?.couponCode,
+						discount: cartCalc?.discount,
+						selectedMethod,
+						isAgreedWithTerms: isAgreed,
+					};
+				} else {
+					processedData = {
+						address,
+						items: [...allCartData.items],
+						subTotal: allCartData.subTotal,
+						total: allCartData.total,
+						couponCode: null,
+						selectedMethod,
+						isAgreedWithTerms: isAgreed,
+					};
+				}
 			}
-
+			// console.log('processed data::', processedData);
 			const res = await addOrderPlacement(processedData).unwrap();
 		} catch (error) {}
 	};
+	//
+	useEffect(() => {
+		if (typeof window !== 'undefined') {
+			const id = localStorage.getItem('id');
+			if (id) {
+				setUserId(id);
+			}
+		}
+	}, []);
 
+	// Get token from localStorage
+	useEffect(() => {
+		if (typeof window !== 'undefined') {
+			const token = localStorage.getItem('token');
+			if (token) setUserToken(token);
+		}
+	}, []);
+	//
+	useEffect(() => {
+		if (result.isSuccess) {
+			toast.success('Order palcement successfull');
+		}
+		if (result.isError) {
+			toast.error('Error placing order');
+		}
+	}, [result]);
 	return (
 		<Flex className='flex-col md:flex-row gap-10 items-start mt-10 font-primaryFont'>
 			<BillingDetails

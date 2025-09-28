@@ -1,5 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import cartReducer from "./slices/CartSlice";
+import wishlistReducer from "./slices/WishListslice";
 import { loadCartState, saveCartState } from "./localStorage";
 import { commonApi } from "./services/commonApi";
 
@@ -9,6 +10,7 @@ const preloadedCart = loadCartState();
 export const store = configureStore({
   reducer: {
     cart: cartReducer,
+    wishlist: wishlistReducer, 
     [commonApi.reducerPath]: commonApi.reducer,
   },
   preloadedState: {
@@ -18,7 +20,6 @@ export const store = configureStore({
     getDefaultMiddleware().concat(commonApi.middleware),
 });
 
-// Save to localStorage on every state change
 store.subscribe(() => {
   saveCartState(store.getState().cart);
 });

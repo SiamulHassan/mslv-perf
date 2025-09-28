@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useSelector } from 'react-redux';
 
 const AllWishList = () => {
-	const allCartData = useSelector((state: any) => state.cart);
+	const WishlistSliceData = useSelector((state: any) => state.wishlist);
 
 	return (
 		<Flex className='flex-col lg:flex-row gap-y-10 justify-between w-full mt-6 '>
@@ -25,7 +25,7 @@ const AllWishList = () => {
 
 				{/* Wishlist Items */}
 				<div className='p-4 bg-[#fff] rounded-md ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0] space-y-4'>
-					{allCartData.items?.map((items: any) => (
+					{WishlistSliceData?.items?.map((items: any) => (
 						<OrderSingleCart
 							key={items.id}
 							id={items?.id}
@@ -60,7 +60,7 @@ const AllWishList = () => {
 				<ul className='mb-6 text-cartMainColor'>
 					<li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Price:</span>
-						<span className='font-medium'>${allCartData?.subTotal}</span>
+						<span className='font-medium'>${WishlistSliceData?.subTotal}</span>
 					</li>
 					{/* <li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Discount (-10%)</span>
@@ -73,14 +73,14 @@ const AllWishList = () => {
 					<hr className='border-gray-200' />
 					<li className='mt-3 flex justify-between'>
 						<span className='font-semibold'>Total</span>
-						<span className='font-semibold'>${allCartData?.subTotal}</span>
+						<span className='font-semibold'>${WishlistSliceData?.subTotal}</span>
 					</li>
 				</ul>
 
 				{/* checkout button */}
 				<Link
 					href='/checkout'
-					className={`${!allCartData && 'opacity-50 pointer-events-none cursor-not-allowed'} w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2`}
+					className={`${!WishlistSliceData && 'opacity-50 pointer-events-none cursor-not-allowed'} w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2`}
 				>
 					Go to Checkout →
 				</Link>

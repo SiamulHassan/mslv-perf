@@ -20,6 +20,8 @@ const OrderTrackSmDevice = ({ orderData }: any) => {
     barStyle = '70%'
   } else if (status === 'delivered') {
     barStyle = '100%'
+  }else{
+    barStyle = '0%'
   }
 
   return (

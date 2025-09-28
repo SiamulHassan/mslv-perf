@@ -16,6 +16,8 @@ import {
 import { ProductCartInfos, ProductCartTop } from '../single-product';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/CartSlice';
+import { useRouter } from 'next/navigation';
+import { toggleWishlist } from '@/store/slices/WishListslice';
 
 type ProductCardProps = {
 	name: string;
@@ -25,6 +27,7 @@ type ProductCardProps = {
 	rating: number;
 	regularPrice: number;
 	sellPrice?: number;
+	categoryId: string;
 };
 const ProductCards = ({
 	id,
@@ -34,6 +37,7 @@ const ProductCards = ({
 	rating,
 	regularPrice,
 	sellPrice,
+	categoryId
 }: ProductCardProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
@@ -44,47 +48,67 @@ const ProductCards = ({
 	};
 
 	const dispatch = useDispatch()
+	const router = useRouter()
 
 	const handleAddToCart = () => {
 		dispatch(
 			addToCart({
 				id: id ?? "",
 				name,
-				size: "M",
-				color: "Black",
+				size: ["M"],
+				color: ["Black"],
 				qty: 1,
 				price: regularPrice ?? 0,
-				img: images[0]
+				img: images[0],
+				categoryId: "" // Add appropriate categoryId if available
 			})
 		);
 
 		setIsOpen(false);
 	};
 
+	const handleOrderNow = () => {
+		dispatch(
+			addToCart({
+				id: id ?? "",
+				name,
+				size: "M",
+				color: 'black',
+				qty: 1,
+				price: regularPrice ?? 0,
+				img: images,
+				categoryId: categoryId
+			})
+		)
+
+		router.push('/checkout')
+	}
+
+	const handleWishList = (e: any) => {
+		e.preventDefault()
+		e.stopPropagation()
+		dispatch(
+			toggleWishlist({
+				id: id ?? "",
+				name,
+				size: "M",
+				color: 'black',
+				price: regularPrice ?? 0,
+				img: images,
+				categoryId: categoryId
+			})
+		)
+	}
+
 	return (
 		<>
-			<Link href={`/products/${id}`}>
-				<div className='p-4 bg-white shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-card-addToCartBtn duration-200'>
+			<div className='relative shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-card-addToCartBtn duration-200 p-4 bg-white'>
+				<Link href={`/products/${id}`}>
+					{/* <div className=''> */}
 					{/* Image & Discount */}
 					<div className='relative'>
 						{discount ? <CartDiscountBadge discount={discount} /> : null}
-						<Flex className='absolute flex-col top-2 right-2 gap-2'>
-							<button
-								className='cursor-pointer flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'
-								onClick={e => {
-									e.preventDefault(); // Prevent navigation
-									e.stopPropagation(); // Stop bubbling
-								}}
-							>
-								<BiHeart className='text-card-wishlistColor text-[16px]' />
-							</button>
-							<button
-								className='cursor-pointer flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'
-								onClick={handleShowProductModal}
-							>
-								<CgEye className='text-card-quicviewColor text-[16px]' />
-							</button>
-						</Flex>
+
 						<img
 							src={images?.[0] ?? "/placeholder.png"}
 							alt={name}
@@ -124,22 +148,39 @@ const ProductCards = ({
 							</SecondaryHeading>
 						</Flex>
 
-						{/* Buttons */}
-						<Flex className='gap-4 justify-between'>
-							<CartButton
-								buttonColor='bg-card-orderNowBtn hover:bg-card-addToCartBtn rounded-none'
-								buttonName='Order Now'
-								onClick={() => {}}
-							/>
-							<CartButton
-								buttonColor='bg-card-addToCartBtn hover:bg-card-orderNowBtn rounded-none'
-								buttonName='Add to Cart'
-								onClick={handleAddToCart}
-							/>
-						</Flex>
+						{/* </div> */}
 					</div>
-				</div>
-			</Link>
+				</Link>
+
+				<Flex className='absolute flex-col top-6 right-6 gap-2'>
+					<button
+						className='cursor-pointer hover:bg-[#ececec] duration-100 flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'
+						onClick={handleWishList}
+					>
+						<BiHeart className='text-card-wishlistColor text-[16px]' />
+					</button>
+
+					<button
+						className='cursor-pointer hover:bg-[#ececec] duration-100 flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'
+						onClick={handleShowProductModal}
+					>
+						<CgEye className='text-card-quicviewColor text-[16px]' />
+					</button>
+				</Flex>
+				{/* Buttons */}
+				<Flex className='gap-4 justify-between px-4'>
+					<CartButton
+						buttonColor='bg-card-orderNowBtn hover:bg-card-addToCartBtn rounded-none'
+						buttonName='Order Now'
+						onClick={handleOrderNow}
+					/>
+					<CartButton
+						buttonColor='bg-card-addToCartBtn hover:bg-card-orderNowBtn rounded-none'
+						buttonName='Add to Cart'
+						onClick={handleAddToCart}
+					/>
+				</Flex>
+			</div>
 
 			{/* Render Modal Outside Link */}
 			{isOpen && (

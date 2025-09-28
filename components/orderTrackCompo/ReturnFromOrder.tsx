@@ -4,7 +4,7 @@ import { Flex } from '../reusables'
 const ReturnFromOrder = ({ orderData }: any) => {
 
   const items = orderData?.items
-  console.log(items)
+  // console.log(items)
 
   return (
     <div className='p-10 font-primaryFont'>

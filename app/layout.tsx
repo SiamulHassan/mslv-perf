@@ -1,10 +1,20 @@
 import type { Metadata } from 'next';
 import './globals.css';
+// import 'react-loading-skeleton/dist/skeleton.css';
+import getAll from '@/lib/ssr/getAll';
 
-export const metadata: Metadata = {
-	title: 'Mslv Fashion Ecommerce',
-	description: 'High Quality Fashion Products',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const allMetaDatas = await getAll({ path: 'websettings' });
+//   console.log('metaDatas', allMetaDatas);
+
+  return {
+    title: allMetaDatas?.settings[0]?.metaTitle ?? 'Mslv Fashion Ecommerce',
+    description: allMetaDatas?.settings[0]?.metaDescription ?? 'High Quality Fashion Products',
+		icons: {
+			icon: allMetaDatas?.settings[0]?.metaImg ?? '/locals/favicon.ico',
+		}
+  };
+}
 
 export default function RootLayout({
 	children,

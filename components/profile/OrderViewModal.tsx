@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import React from 'react';
 
 const OrderViewModal = ({ order, onClose }: any) => {
-	console.log('order', order);
+	// console.log('order', order);
 	const totalQuantity = order.items.reduce((sum: any, item: any) => sum + item.qty, 0);
 
 	return (

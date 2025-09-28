@@ -22,14 +22,13 @@ const OrderSingleCart = ({
 	size,
 	color,
 	price,
-	qty
+	qty,
 }: CartItemProps) => {
-
-	const dispatch = useDispatch()
+	const dispatch = useDispatch();
 
 	const handleRemove = () => {
-		dispatch(removeFromCart({ id }))
-	}
+		dispatch(removeFromCart({ id }));
+	};
 
 	const handleQuantityChange = (newQuantity: number) => {
 		dispatch(updateCartItemqty({ id, qty: newQuantity }));
@@ -47,13 +46,17 @@ const OrderSingleCart = ({
 
 				<div className='text-cartMainColor'>
 					<h3 className='font-semibold text-cartListHeadSize'>{name}</h3>
-					<p className='font-semibold text-cartListInfoSize'>
-						Size: {size}
+					<p className='font-semibold text-cartListInfoSize'>Size: {size}</p>
+					<p className=' font-semibold text-cartListInfoSize flex items-center gap-2'>
+						Color:
+						<span
+							style={{ backgroundColor: color }}
+							className='w-3 h-3 inline-block'
+						></span>
 					</p>
-					<p className=' font-semibold text-cartListInfoSize'>
-						Color: {color}
+					<p className='mt-4 font-semibold text-cartListInfoSize'>
+						৳{price ? price?.toLocaleString() : '--'}
 					</p>
-					<p className='mt-4 font-semibold text-cartListInfoSize'>৳{price}</p>
 				</div>
 			</div>
 

@@ -5,8 +5,8 @@ import { Flex } from '@/components/reusables'
 import { OrderTracking, ReturnFromOrder } from '@/components/orderTrackCompo'
 
 const OrderTrackBottom = ({ orderData }: any) => {
-  console.log(orderData)
-
+  // console.log(orderData)
+// /
   const orderDetailsHead = [
     { name: 'Order ID', value: orderData?.trackingNumber || 'N/A' },
     { name: 'Order Date', value: new Date(orderData?.orderDate).toLocaleDateString() || 'N/A' },

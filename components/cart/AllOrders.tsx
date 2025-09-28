@@ -62,7 +62,7 @@ const AllWishList = () => {
 					<li className='mt-3 flex justify-between'>
 						<span className='text-gray-600'>Price:</span>
 						<span className='font-medium'>
-							{TAKA} {allCartData?.subTotal}
+							{TAKA} {allCartData?.subTotal?.toLocaleString()}
 						</span>
 					</li>
 					{/* <li className='mt-3 flex justify-between'>
@@ -77,7 +77,7 @@ const AllWishList = () => {
 					<li className='mt-3 flex justify-between'>
 						<span className='font-semibold'>Total</span>
 						<span className='font-semibold'>
-							{TAKA} {allCartData?.subTotal}
+							{TAKA} {allCartData?.subTotal?.toLocaleString()}
 						</span>
 					</li>
 				</ul>

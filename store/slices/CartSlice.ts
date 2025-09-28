@@ -4,8 +4,8 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 type CartItem = {
   id: string;
   name: string;
-  size: string;
-  color: string;
+  size: string[];
+  color: string[];
   qty: number;
   price: number;
   img: any;

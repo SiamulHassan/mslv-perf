@@ -21,7 +21,9 @@ const OrderTracking = ({ orderData }: any) => {
     barStyle = '70%'
   } else if(status === 'delivered') {
     barStyle = '100%'
-  } 
+  } else {
+    barStyle = '0%'
+  }
 
   return (
     <div className="p-10 border-b border-t border-[#00000022] font-primaryFont">
