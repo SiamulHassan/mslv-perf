@@ -61,8 +61,8 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 				addToCart({
 					id: id ?? "",
 					name,
-					size: "M",
-					color: 'black',
+					size: ["M"],
+					color: ['black'],
 					qty: 1,
 					price: regularPrice ?? 0,
 					img: images,

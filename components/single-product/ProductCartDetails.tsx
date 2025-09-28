@@ -17,7 +17,7 @@ const ProductCartDetails = ({ data }: any) => {
 	// const { data: colors, isLoading: colorsLoading } = useGetAllQuery({
 	// 	path: 'products/product-colors',
 	// });
-	console.log('data of pro::', data);
+	// console.log('data of pro::', data);
 	const [selectedSize, setSelectedSize] = useState<any>(null);
 	const [selectedColor, setSelectedColor] = useState<any>(null);
 	const [quantity, setQuantity] = useState<number>(1);
