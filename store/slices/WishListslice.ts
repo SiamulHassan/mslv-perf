@@ -4,8 +4,8 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 type WishlistItem = {
   id: string;
   name: string;
-  size?: string;
-  color?: string;
+  size?: string[];
+  color?: string[];
   price: number;
   img: any;
   categoryId?: any;

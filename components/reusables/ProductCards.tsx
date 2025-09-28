@@ -72,8 +72,8 @@ const ProductCards = ({
 			addToCart({
 				id: id ?? "",
 				name,
-				size: "M",
-				color: 'black',
+				size: ["M"],
+				color: ['black'],
 				qty: 1,
 				price: regularPrice ?? 0,
 				img: images,
@@ -91,8 +91,8 @@ const ProductCards = ({
 			toggleWishlist({
 				id: id ?? "",
 				name,
-				size: "M",
-				color: 'black',
+				size: ["M"],
+				color: ['black'],
 				price: regularPrice ?? 0,
 				img: images,
 				categoryId: categoryId

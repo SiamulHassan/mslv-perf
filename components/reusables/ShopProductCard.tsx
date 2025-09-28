@@ -54,8 +54,8 @@ const ShopProductCard = ({
 			addToCart({
 				id: id ?? "",
 				name,
-				size: "M",
-				color: 'black',
+				size: ["M"],
+				color: ['black'],
 				qty: 1,
 				price: regularPrice ?? 0,
 				img: images,

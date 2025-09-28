@@ -7,14 +7,10 @@ import OrderViewModal from './OrderViewModal';
 import Skeleton from 'react-loading-skeleton';
 import { TAKA } from '@/lib/constants';
 const ProfileUserOrders = ({ id }: any) => {
-	// const data = useGetByIdQuery({ path: 'auth', id });
-	// console.log('get uer by idL', data);
-	// console.log('user id is:', id);
 	const { data: allOrders, isLoading } = useGetAllQuery({
 		path: 'orders',
 		filters: { userId: id },
 	});
-	// console.log('allOrders', allOrders);
 
 	const [viewingOrder, setViewingOrder] = useState(null);
 
