@@ -16,10 +16,11 @@ const page = async ({ params }: any) => {
 	const { category, 'sub-category': subCategory } = params;
 	const { slug, id } = getIdFromSlug(category);
 	const categoryData = await getAll({ path: 'products', categoryId: id });
+	const filter = { categoryId: id };
 	return (
 		<Layout>
 			<Container>
-				<ShopComponent allProductsData={categoryData?.doc} />
+				<ShopComponent allProductsData={categoryData?.doc} filters={filter} />
 			</Container>
 		</Layout>
 	);

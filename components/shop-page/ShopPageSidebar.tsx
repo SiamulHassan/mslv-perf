@@ -13,6 +13,7 @@ const ShopPageSidebar = ({
 	setProducts,
 	totalProducts,
 	setTotalProducts,
+	filters,
 	viewMode,
 	setViewMode,
 }: any) => {
@@ -28,6 +29,7 @@ const ShopPageSidebar = ({
 			setProducts={setProducts}
 			totalProducts={totalProducts}
 			setTotalProducts={setTotalProducts}
+			filters={filters}
 		>
 			<ColorSidebar.PriceRangeDisplay />
 			<ColorSidebar.SizeFilter />

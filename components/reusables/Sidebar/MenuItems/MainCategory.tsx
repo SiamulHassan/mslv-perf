@@ -58,17 +58,17 @@ const MainCategory = ({
 									{/* </Link> */}
 								</div>
 							) : (
-								<div
-									className={`font-primary flex gap-3 items-center  ${
-										isExpanded ? 'text-mainHeader' : 'text-categroyMenu'
-									} hover:text-secondaryColor`}
+								<Link
+									href={`/categories/${slugify(parent?.name)}_${parent?.id}`}
+									className='block'
 								>
-									<Link
-										href={`/categories/${slugify(parent?.name)}_${parent?.id}`}
-										className='block'
+									<div
+										className={`font-primary flex gap-3 items-center  ${
+											isExpanded ? 'text-mainHeader' : 'text-categroyMenu'
+										} hover:text-secondaryColor`}
 									>
 										{parent?.imageIcon && (
-											<img src={parent?.imageIcon} className='h-[28px]' />
+											<img src={parent?.imageIcon} className='h-[24px]' />
 											// <parent.icon
 											// 	size={18}
 											// 	className={`${
@@ -80,8 +80,8 @@ const MainCategory = ({
 										<PrimaryText className='lg:text-sm xl:text-base font-light hover:text-mainHeader'>
 											{parent?.name}
 										</PrimaryText>
-									</Link>
-								</div>
+									</div>
+								</Link>
 							)}
 							{hasSub &&
 								(isExpanded ? (

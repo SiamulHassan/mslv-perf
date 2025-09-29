@@ -8,6 +8,7 @@ type GetAllProps = {
 	params?: any;
 	categoryId?: any;
 	subCategoryId?: any;
+	filters?: any;
 };
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND;
 
@@ -19,6 +20,7 @@ async function getAll({
 	page = 1,
 	categoryId = '',
 	subCategoryId = '',
+	filters=''
 }: GetAllProps) {
 	const token = process.env.NEXT_PUBLIC_TOKEN;
 
@@ -37,6 +39,7 @@ async function getAll({
 		categoryId,
 		subCategoryId,
 		page: page.toString(),
+		...filters
 	});
 
 	// Always add the published status (assuming this is for published properties)
@@ -59,7 +62,7 @@ async function getAll({
 	}
 
 	const data = await res.json();
-	console.log('server data categoryData:', data);
+	// console.log('server data collection:', data);
 	return data; // Expected format: { doc: [...] }
 }
 

@@ -9,7 +9,8 @@ import Link from 'next/link';
 import { categoriesData } from '@/app/api/fakeApi/menuData';
 import { slugify } from '@/lib/slugify';
 
-const TopCategories = ({catData}:any) => {
+const TopCategories = ({ catData }: any) => {
+	// console.log('category datas::', catData);
 	const mapped = [...catData, ...catData, ...catData];
 	const settings = {
 		dots: false,

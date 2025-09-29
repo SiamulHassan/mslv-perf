@@ -18,10 +18,13 @@ const page = async ({ params }: any) => {
 	const { slug, id } = getIdFromSlug(subCategory);
 	const subCategoryData = await getAll({ path: 'products', subCategoryId: id });
 	// console.log('subcate  product', subCategoryData);
+	const filter = {
+		subCategoryId: id,
+	};
 	return (
 		<Layout>
 			<Container>
-				<ShopComponent allProductsData={subCategoryData?.doc} />
+				<ShopComponent allProductsData={subCategoryData?.doc} filters={filter} />
 			</Container>
 		</Layout>
 	);

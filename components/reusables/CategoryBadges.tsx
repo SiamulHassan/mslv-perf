@@ -17,8 +17,8 @@ const CategoryBadges = ({
 	return (
 		<>
 			<div className={`relative w-fit overflow-hidden ${className}`}>
-				{/* border animated */}
-				<div className='absolute inset-0 p-[2px] bg-[length:200%_200%] animate-gradient'>
+				{/* border animated  animate-gradient */}
+				<div className='absolute inset-0 p-[2px] bg-[length:200%_200%]'>
 					<div className={`w-full h-full ${className}`} />
 				</div>
 
