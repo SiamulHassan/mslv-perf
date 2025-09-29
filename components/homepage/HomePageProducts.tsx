@@ -1,15 +1,23 @@
+'use client';
 import React from 'react';
 
 import { BsArrowRight } from 'react-icons/bs';
 import { Flex, ProductCards } from '../reusables';
 import Link from 'next/link';
+import { useGetAllQuery } from '@/store/services/commonApi';
 
 type dataProps = {
 	link?: string;
 	data?: any[];
+	item?:any
 };
-const HomePageProducts = ({ data, link }: dataProps) => {
-	// console.log('HomePageProducts data:', data);
+const HomePageProducts = ({ data, link,item }: dataProps) => {
+	// const collectionProducts = useGetAllQuery({
+	// 	path: 'products',
+	// 	filters: { collectionName: item?.name },
+	// });
+	// console.log('all products of the colelctin::', collectionProducts);
+	
 	return (
 		<>
 			<div className='grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6'>
