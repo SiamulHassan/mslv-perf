@@ -85,7 +85,16 @@ const CategoryIdPage = ({ allProductsData = [] }: Props) => {
 					/>
 				</div>
 				{/* mobile version shop page sidebar */}
-				{/* <FilterMobile /> */}
+				<FilterMobile
+					priceRange={priceRange}
+					setPriceRange={setPriceRange}
+					selectedFilters={selectedFilters}
+					setSelectedFilters={setSelectedFilters}
+					products={products}
+					setProducts={setProducts}
+					totalProducts={totalProducts}
+					setTotalProducts={setTotalProducts}
+				/>
 
 				<div>
 					<CategoryBadges

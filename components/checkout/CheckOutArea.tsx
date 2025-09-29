@@ -110,7 +110,16 @@ const CheckOutArea = () => {
 			}
 			// console.log('processed data::', processedData);
 			const res = await addOrderPlacement(processedData).unwrap();
-		} catch (error) {}
+			console.log('res', res);
+			toast.success(res?.message, {
+				position: "top-right",
+				autoClose: 1000,
+				progress: undefined,
+				theme: "dark",
+			})
+		} catch (error) {
+			console.log(error);
+		}
 	};
 	//
 	useEffect(() => {
