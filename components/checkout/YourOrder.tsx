@@ -92,7 +92,7 @@ const YourOrder = ({
 						type='text'
 						name='coupon'
 						value={cuponData.coupon}
-						onChange={e =>
+						onChange={(e: any) =>
 							setcouponData?.({ ...cuponData, coupon: e.target.value })
 						}
 						placeholder=''
