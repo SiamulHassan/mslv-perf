@@ -62,28 +62,28 @@ const OrderViewModal = ({ order, onClose }: any) => {
 						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
 							<div className='flex flex-col gap-2'>
 								<p className='text-sm font-medium text-primaryTextColor'>Name</p>
-								<p className='text-gray-900'>{order.address.name}</p>
+								<p className='text-gray-900'>{order?.address?.name}</p>
 							</div>
 							<div className='flex flex-col gap-2'>
 								<p className='text-sm font-medium text-primaryTextColor'>Phone</p>
-								<p className='text-gray-900'>{order.address.phone || 'N/A'}</p>
+								<p className='text-gray-900'>{order?.address?.phone || 'N/A'}</p>
 							</div>
 							<div className='flex flex-col gap-2'>
 								<p className='text-sm font-medium text-primaryTextColor'>Email</p>
-								<p className='text-gray-900'>{order.address.email}</p>
+								<p className='text-gray-900'>{order?.address?.email}</p>
 							</div>
 							<div className='flex flex-col gap-2'>
 								<p className='text-sm font-medium text-primaryTextColor'>Area</p>
-								<p className='text-gray-900'>{order.address.area || 'N/A'}</p>
+								<p className='text-gray-900'>{order?.address?.area || 'N/A'}</p>
 							</div>
 							<div className='md:col-span-2 flex flex-col gap-2'>
 								<p className='text-sm font-medium text-primaryTextColor'>Address</p>
-								<p className='text-gray-900'>{order.address.address || 'N/A'}</p>
+								<p className='text-gray-900'>{order?.address?.address || 'N/A'}</p>
 							</div>
 							{order.address.notes && (
 								<div className='md:col-span-2 flex flex-col gap-2'>
 									<p className='text-sm font-medium text-primaryTextColor'>Notes</p>
-									<p className='text-gray-900'>{order.address.notes}</p>
+									<p className='text-gray-900'>{order?.address?.notes}</p>
 								</div>
 							)}
 						</div>
@@ -100,14 +100,14 @@ const OrderViewModal = ({ order, onClose }: any) => {
 										className='flex justify-between items-center p-3 bg-gray-50 rounded-lg'
 									>
 										<div>
-											<p className='font-medium text-primaryTextColor'>{item.name}</p>
+											<p className='font-medium text-primaryTextColor'>{item?.name}</p>
 											<p className='text-sm text-gray-600 mt-2'>
-												Price: ৳{item.price} × {item.qty}
+												Price: ৳{item?.price} × {item?.qty}
 											</p>
 										</div>
 										<div className='text-right'>
 											<p className='font-semibold text-primaryTextColor'>
-												৳{item.price * item.qty}
+												৳{item?.price * item?.qty}
 											</p>
 										</div>
 									</div>
@@ -119,7 +119,7 @@ const OrderViewModal = ({ order, onClose }: any) => {
 											Total Amount:
 										</span>
 										<span className='font-bold text-lg text-primaryTextColor'>
-											৳{order.total}
+											৳{order?.total}
 										</span>
 									</div>
 								</div>
