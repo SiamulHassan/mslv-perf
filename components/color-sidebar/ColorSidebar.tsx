@@ -132,10 +132,12 @@ const ColorSidebar = ({
 	setProducts,
 	totalProducts,
 	setTotalProducts,
+	filters = {},
 }: any) => {
 	// const [currentPage, setCurrentPage] = useState(1);
 	// const [totalPages, setTotalPages] = useState(0);
 	// API call function
+	// console.log('filtered products api clll state::', products);
 	const fetchFilteredProducts = async (page: number = 1) => {
 		setIsLoading(true);
 		try {
@@ -156,12 +158,21 @@ const ColorSidebar = ({
 			if (selectedFilters.SIZE && selectedFilters.SIZE.length > 0) {
 				params.append('sizes', selectedFilters.SIZE.join(','));
 			}
-
+			// ✅ Append filters object dynamically
+			Object?.entries(filters)?.forEach(([key, value]) => {
+				if (value !== undefined && value !== null) {
+					params.append(key, String(value));
+				}
+			});
+			// console.log(
+			// 	'api filter:',
+			// 	`${process.env.NEXT_PUBLIC_BACKEND}/products?${params.toString()}`
+			// );
 			const response = await fetch(
 				`${process.env.NEXT_PUBLIC_BACKEND}/products?${params.toString()}`
 			);
 			const data: FilterResponse = await response.json();
-
+			// console.log('filtered products api clll before state::', data);
 			if (data.success) {
 				setProducts(data.doc);
 				setTotalProducts(data.totalDocs);
@@ -196,7 +207,7 @@ const ColorSidebar = ({
 		}, 500); // Debounce API calls
 
 		return () => clearTimeout(timeoutId);
-	}, [selectedFilters, priceRange]);
+	}, [selectedFilters, priceRange, filters]);
 
 	// Initial load
 	useEffect(() => {

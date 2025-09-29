@@ -7,9 +7,10 @@ import { FaThList } from 'react-icons/fa';
 
 type Props = {
 	allProductsData?: any;
+	filters?: any;
 };
 
-const ShopComponent = ({ allProductsData = [] }: Props) => {
+const ShopComponent = ({ allProductsData = [], filters }: Props) => {
 	// console.log('all products:::', allProductsData);
 	const [selectedFilters, setSelectedFilters] = useState<{
 		[key: string]: string[];
@@ -49,7 +50,7 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 
 		setProducts(filtered);
 		setTotalProducts(filtered.length);
-	}, [selectedFilters, priceRange, allProductsData]);
+	}, [selectedFilters, priceRange, allProductsData,filters]);
 
 	// ✅ Always render filtered list if priceRange or filters applied
 	const isFilterApplied =
@@ -73,6 +74,7 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 					setProducts={setProducts}
 					totalProducts={totalProducts}
 					setTotalProducts={setTotalProducts}
+					filters={filters}
 				/>
 			</div>
 
@@ -105,17 +107,19 @@ const ShopComponent = ({ allProductsData = [] }: Props) => {
 						<Flex className='gap-2'>
 							<RiLayoutGrid2Fill
 								onClick={() => setViewMode('grid')}
-								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${viewMode === 'grid'
-									? 'border-black text-black'
-									: 'border-[#00000077] text-[#00000099]'
-									}`}
+								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${
+									viewMode === 'grid'
+										? 'border-black text-black'
+										: 'border-[#00000077] text-[#00000099]'
+								}`}
 							/>
 							<FaThList
 								onClick={() => setViewMode('list')}
-								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${viewMode === 'list'
-									? 'border-black text-black'
-									: 'border-[#00000077] text-[#00000099]'
-									}`}
+								className={`p-[2px] border rounded-sm text-[28px] cursor-pointer ${
+									viewMode === 'list'
+										? 'border-black text-black'
+										: 'border-[#00000077] text-[#00000099]'
+								}`}
 							/>
 						</Flex>
 					</Flex>

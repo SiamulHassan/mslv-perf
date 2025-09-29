@@ -143,8 +143,8 @@ const YourOrder = ({
 					</div>
 
 					{/* Payment Options Grid */}
-					<Flex className=' flex-wrap gap-3'>
-						{/* bKash */}
+					{/* <Flex className=' flex-wrap gap-3'>
+						
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${
 								selectedMethod === 'bkash'
@@ -158,7 +158,7 @@ const YourOrder = ({
 							</div>
 						</div>
 
-						{/* Roket */}
+						
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${
 								selectedMethod === 'roket'
@@ -172,7 +172,7 @@ const YourOrder = ({
 							</div>
 						</div>
 
-						{/* Nexus */}
+						
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${
 								selectedMethod === 'nexus'
@@ -186,7 +186,7 @@ const YourOrder = ({
 							</div>
 						</div>
 
-						{/* PayPal */}
+					
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${
 								selectedMethod === 'paypal'
@@ -200,7 +200,7 @@ const YourOrder = ({
 							</div>
 						</div>
 
-						{/* Visa */}
+						
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${
 								selectedMethod === 'visa'
@@ -214,7 +214,7 @@ const YourOrder = ({
 							</div>
 						</div>
 
-						{/* Mastercard */}
+						
 						<div
 							className={`border rounded-lg p-3 cursor-pointer transition-colors ${
 								selectedMethod === 'mastercard'
@@ -229,7 +229,7 @@ const YourOrder = ({
 								</span>
 							</div>
 						</div>
-					</Flex>
+					</Flex> */}
 
 					{/* Terms Checkbox */}
 					<div className='my-6'>
