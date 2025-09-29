@@ -37,7 +37,7 @@ const BillingDetails = ({ setAddress, address, errors = {} }: BillingDetailsProp
 			district => district.name === address.district
 		);
 
-		return selectedDistrict?.divisions.map(division => ({
+		return selectedDistrict?.thanas.map((division: any) => ({
 			value: division.name,
 			label: division.name
 		})) || [];
