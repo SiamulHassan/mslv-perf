@@ -63,19 +63,24 @@ const MainCategory = ({
 										isExpanded ? 'text-mainHeader' : 'text-categroyMenu'
 									} hover:text-secondaryColor`}
 								>
-									{parent?.imageIcon && (
-										<img src={parent?.imageIcon} className='h-[28px]' />
-										// <parent.icon
-										// 	size={18}
-										// 	className={`${
-										// 		isExpanded ? 'text-mainHeader' : 'text-primaryText'
-										// 	}`}
-										// />
-									)}
+									<Link
+										href={`/categories/${slugify(parent?.name)}_${parent?.id}`}
+										className='block'
+									>
+										{parent?.imageIcon && (
+											<img src={parent?.imageIcon} className='h-[28px]' />
+											// <parent.icon
+											// 	size={18}
+											// 	className={`${
+											// 		isExpanded ? 'text-mainHeader' : 'text-primaryText'
+											// 	}`}
+											// />
+										)}
 
-									<PrimaryText className='lg:text-sm xl:text-base font-light hover:text-mainHeader'>
-										{parent?.name}
-									</PrimaryText>
+										<PrimaryText className='lg:text-sm xl:text-base font-light hover:text-mainHeader'>
+											{parent?.name}
+										</PrimaryText>
+									</Link>
 								</div>
 							)}
 							{hasSub &&
