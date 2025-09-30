@@ -21,7 +21,6 @@ export async function generateMetadata(
 	return {
 		title: metaData?.title || productData?.name,
 		description: metaData?.description || productData?.description,
-			// images: [productData?.images: projectData?.image ? [projectData.image] : ['/seo-image.jpg'],, ...previousImages],
 
 		openGraph: {
 			title: metaData?.title || productData?.name,
