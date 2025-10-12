@@ -46,7 +46,7 @@ async function getAll({
 	queryParams.append('status', 'published');
 
 	const api = `${BASE_URL}/${path}?${queryParams.toString()}`;
-	// console.log('api::', api); // Debug log to see the URL
+	// console.log('api::', api); // Debug log to see the
 
 	const res = await fetch(api, {
 		method: 'GET',
