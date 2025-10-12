@@ -42,7 +42,7 @@ async function getAll({
 		...filters
 	});
 
-	// Always add the published status (assuming this is for published properties)
+	// 
 	queryParams.append('status', 'published');
 
 	const api = `${BASE_URL}/${path}?${queryParams.toString()}`;
