@@ -72,7 +72,7 @@ export const commonApi = mainApi.injectEndpoints({
 			invalidatesTags: ['User'],
 		}),
 
-		// login 
+		// login
 		login: builder.mutation<any, any>({
 			query: credentials => ({
 				url: '/auth/login',
@@ -82,13 +82,13 @@ export const commonApi = mainApi.injectEndpoints({
 			invalidatesTags: ['User'],
 		}),
 
-		// get user by id 
+		// get user by id
 		userInfo: builder.query<any, any>({
 			query: (id: any) => ({
 				url: `/auth/${id}`,
-				method: "GET"
+				method: 'GET',
 			}),
-			providesTags: ["User"]
+			providesTags: ['User'],
 		}),
 
 		// add to cart product
@@ -142,13 +142,19 @@ export const commonApi = mainApi.injectEndpoints({
 		}),
 
 		// update products from admin panel and add to backend
-		updateProducts: builder.mutation<any, { path: string; id: string; body: any; invalidate?: string[] }>({
+		updateProducts: builder.mutation<
+			any,
+			{ path: string; id: string; body: any; invalidate?: string[] }
+		>({
 			query: ({ path, id, body, invalidate }): any => ({
 				url: `${path}/${id}`,
 				method: 'PUT',
 				body: body,
 			}),
-			invalidatesTags: (result, error, { path, id, invalidate = [] }: any) => [path, ...invalidate],
+			invalidatesTags: (result, error, { path, id, invalidate = [] }: any) => [
+				path,
+				...invalidate,
+			],
 		}),
 
 		// get products from admin panel and add to backend
@@ -172,7 +178,8 @@ export const commonApi = mainApi.injectEndpoints({
 		// about us contents get
 		getAboutUs: builder.query<any[], void>({
 			query: () => `/about-contents`,
-			transformResponse: (response: { success: boolean; data: any[] }) => response.data,
+			transformResponse: (response: { success: boolean; data: any[] }) =>
+				response.data,
 			providesTags: ['about-us'],
 		}),
 
@@ -213,7 +220,7 @@ export const commonApi = mainApi.injectEndpoints({
 			providesTags: ['blogs'],
 		}),
 
-		// create blog from admin panel 
+		// create blog from admin panel
 		addBlog: builder.mutation<any, any>({
 			query: (body): any => ({
 				url: `/blogs`,
@@ -223,7 +230,7 @@ export const commonApi = mainApi.injectEndpoints({
 			invalidatesTags: ['blogs'],
 		}),
 
-		// edit blog from admin panel 
+		// edit blog from admin panel
 		editBlog: builder.mutation<any, any>({
 			query: ({ id, body }): any => ({
 				url: `/blogs/${id}`,
@@ -241,7 +248,7 @@ export const commonApi = mainApi.injectEndpoints({
 			providesTags: ['contact-us'],
 		}),
 
-		// edit contact us from admin panel 
+		// edit contact us from admin panel
 		editContactUs: builder.mutation<any, any>({
 			query: ({ id, body }): any => ({
 				url: `/contact-contents/${id}`,
@@ -251,7 +258,7 @@ export const commonApi = mainApi.injectEndpoints({
 			invalidatesTags: ['contact-us'],
 		}),
 
-		// add conatct us from admin panel 
+		// add conatct us from admin panel
 		addContactUs: builder.mutation<any, any>({
 			query: (body): any => ({
 				url: `/contact-contents`,
@@ -269,7 +276,7 @@ export const commonApi = mainApi.injectEndpoints({
 			providesTags: ['how-to-order'],
 		}),
 
-		// add how to order from admin panel 
+		// add how to order from admin panel
 		addHowToOrder: builder.mutation<any, any>({
 			query: (body): any => ({
 				url: `/how-to-order`,
@@ -279,7 +286,7 @@ export const commonApi = mainApi.injectEndpoints({
 			invalidatesTags: ['how-to-order'],
 		}),
 
-		// edit how to order from admin panel 
+		// edit how to order from admin panel
 		editHowToOrder: builder.mutation<any, any>({
 			query: ({ id, body }): any => ({
 				url: `/how-to-order/${id}`,
@@ -289,7 +296,7 @@ export const commonApi = mainApi.injectEndpoints({
 			invalidatesTags: ['how-to-order'],
 		}),
 
-		// add refund policy from admin panel 
+		// add refund policy from admin panel
 		addRefundPolicy: builder.mutation<any, any>({
 			query: (body): any => ({
 				url: `/refund-policy`,
@@ -299,7 +306,7 @@ export const commonApi = mainApi.injectEndpoints({
 			invalidatesTags: ['refund-policy'],
 		}),
 
-		// edit refund policy from admin panel 
+		// edit refund policy from admin panel
 		editRefundPolicy: builder.mutation<any, any>({
 			query: ({ id, body }): any => ({
 				url: `/refund-policy/${id}`,
@@ -325,7 +332,7 @@ export const commonApi = mainApi.injectEndpoints({
 			providesTags: ['terms-conditions'],
 		}),
 
-		// add terms and conditions from admin panel 
+		// add terms and conditions from admin panel
 		addTermsAndConditions: builder.mutation<any, any>({
 			query: (body): any => ({
 				url: `/terms-conditions`,
@@ -335,7 +342,7 @@ export const commonApi = mainApi.injectEndpoints({
 			invalidatesTags: ['terms-conditions'],
 		}),
 
-		// edit terms and conditions from admin panel 
+		// edit terms and conditions from admin panel
 		editTermsAndConditions: builder.mutation<any, any>({
 			query: ({ id, body }): any => ({
 				url: `/terms-conditions/${id}`,
@@ -347,7 +354,7 @@ export const commonApi = mainApi.injectEndpoints({
 
 		// order placemnet
 		addOrderPlacement: builder.mutation<any, any>({
-			query: (body) => ({
+			query: body => ({
 				url: `/orders`,
 				method: 'POST',
 				body,
@@ -361,11 +368,11 @@ export const commonApi = mainApi.injectEndpoints({
 			providesTags: ['singleProduct'],
 		}),
 
-		// add coupon 
+		// add coupon
 		addCoupon: builder.mutation<any, any>({
-			query: (body) => ({
-				url: "/orders/cart-total",
-				method:"POST",
+			query: body => ({
+				url: '/orders/cart-total',
+				method: 'POST',
 				body,
 				providesTags: ['coupon'],
 			}),
@@ -560,13 +567,19 @@ export const commonApi = mainApi.injectEndpoints({
 				}
 			},
 		}),
-		updateById: builder.mutation<any, { path: string; id: string; body: any; invalidate?: string[] }>({
+		updateById: builder.mutation<
+			any,
+			{ path: string; id: string; body: any; invalidate?: string[] }
+		>({
 			query: ({ path, id, body, invalidate }): any => ({
 				url: `${path}/${id}`,
 				method: 'PUT',
 				body: body,
 			}),
-			invalidatesTags: (result, error, { path, id, invalidate = [] }: any) => [path, ...invalidate],
+			invalidatesTags: (result, error, { path, id, invalidate = [] }: any) => [
+				path,
+				...invalidate,
+			],
 		}),
 		deleteById: builder.mutation<
 			any,
@@ -609,6 +622,77 @@ export const commonApi = mainApi.injectEndpoints({
 				...invalidate,
 			],
 		}),
+		//////
+		// list reviews
+		getProductReviews: builder.query<
+			{
+				data: any[];
+				meta: { page: number; limit: number; total: number; pages: number };
+			},
+			{ productId: string; page?: number; limit?: number }
+		>({
+			query: ({ productId, page = 1, limit = 10 }) =>
+				`/products/${productId}/reviews?page=${page}&limit=${limit}`,
+			providesTags: (res, err, arg) =>
+				res
+					? [
+							...res.data.map(r => ({ type: 'Reviews' as const, id: r.id })),
+							{ type: 'Reviews', id: `LIST-${arg.productId}` },
+					  ]
+					: [{ type: 'Reviews', id: `LIST-${arg.productId}` }],
+		}),
+		// create
+		createProductReview: builder.mutation<
+			any,
+			{
+				productId: string;
+				userId: string;
+				rating: number;
+				title?: string;
+				comment: string;
+				orderItemId?: string;
+			}
+		>({
+			query: ({ productId, ...body }) => ({
+				url: `/products/${productId}/reviews`,
+				method: 'POST',
+				body,
+			}),
+			invalidatesTags: (res, err, arg) => [
+				{ type: 'Reviews', id: `LIST-${arg.productId}` },
+				{ type: 'Product', id: arg.productId },
+			],
+		}),
+
+		// update
+		updateReview: builder.mutation<
+			any,
+			{ id: string; rating?: number; title?: string; comment?: string }
+		>({
+			query: ({ id, ...body }) => ({
+				url: `/reviews/${id}`,
+				method: 'PUT',
+				body,
+			}),
+			invalidatesTags: res =>
+				res?.data?.productId
+					? [
+							{ type: 'Reviews', id: `LIST-${res.data.productId}` },
+							{ type: 'Product', id: res.data.productId },
+							{ type: 'Reviews', id: res.data.id },
+					  ]
+					: [],
+		}),
+		// delete
+		deleteReview: builder.mutation<any, { id: string; productId: string }>({
+			query: ({ id }) => ({ url: `/reviews/${id}`, method: 'DELETE' }),
+			invalidatesTags: (res, err, arg) => [
+				{ type: 'Reviews', id: `LIST-${arg.productId}` },
+				{ type: 'Product', id: arg.productId },
+			],
+		}),
+
+		///////
 		deleteProductlistByKeyId: builder.mutation<
 			any,
 			{ path: string; id: string; key: string; invalidate?: string[] }
@@ -623,9 +707,14 @@ export const commonApi = mainApi.injectEndpoints({
 			],
 		}),
 	}),
+	//
 });
 
 export const {
+	useGetProductReviewsQuery,
+	useCreateProductReviewMutation,
+	useUpdateReviewMutation,
+	useDeleteReviewMutation,
 	useAddCouponMutation,
 	useUserInfoQuery,
 	useLoginMutation,
