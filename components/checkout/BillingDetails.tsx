@@ -86,7 +86,13 @@ const BillingDetails = ({ setAddress, address, errors = {} }: BillingDetailsProp
 							type='number'
 							name='mobile'
 							value={address.phone}
-							onChange={(e: any) => setAddress?.({ ...address, phone: e.target.value })}
+							onChange={(e: any) => {
+								const value = e.target.value;
+								if (/^\d{0,11}$/.test(value)) {
+									setAddress?.({ ...address, phone: value });
+								}
+							}}
+							// onChange={(e: any) => setAddress?.({ ...address, phone: e.target.value })}
 							required
 							placeholder='01 222 333 444'
 						/>

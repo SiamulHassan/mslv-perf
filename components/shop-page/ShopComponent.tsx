@@ -98,10 +98,11 @@ const ShopComponent = ({ allProductsData = [], filters }: Props) => {
 							<p>Show : </p>
 							<select className='border border-[#00000044] rounded-sm outline-none'>
 								<option hidden value=''>
-									12
+									all
 								</option>
-								<option value='20'>20</option>
 								<option value='25'>25</option>
+								<option value='50'>50</option>
+								<option value='100'>100</option>
 							</select>
 						</Flex>
 						<Flex className='gap-2'>

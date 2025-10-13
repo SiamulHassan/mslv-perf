@@ -10,7 +10,7 @@ type Props = {
 
 const ReturnPolicyCards = ({ returnPolicyNumber, returnPolicyContent }: Props) => {
   return (
-    <div className='w-[320px] font-primary bg-[#ffffff] p-6 shadow-[4px_4px_15px_#00000033] rounded-tl-3xl rounded-br-2xl border border-[#00000044]'>
+    <div className='lg:w-[320px] font-primary bg-[#ffffff] p-6 shadow-[4px_4px_15px_#00000033] rounded-tl-3xl rounded-br-2xl border border-[#00000044]'>
       <Flex className='relative items-center justify-center w-10 h-10 rounded-full border-2 border-[#45b78c]  font-bold text-lg'>
         <Flex className='relative z-20 bg-[#45b78c] font-semibold text-base text-[#ffffff] border border-[#fff] w-[22px] h-[22px] rounded-sm justify-center items-center ml-[3px] mb-[3px]'>
           {returnPolicyNumber}

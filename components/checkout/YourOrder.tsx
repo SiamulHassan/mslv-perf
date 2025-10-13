@@ -20,6 +20,7 @@ type YourOrderProps = {
 	allCartData?: any;
 	setCartCalc?: any;
 	cartCalc?: any;
+	ispiner?: boolean;
 };
 
 const YourOrder = ({
@@ -33,6 +34,7 @@ const YourOrder = ({
 	setIsAgreed,
 	setCartCalc,
 	cartCalc,
+	ispiner
 }: YourOrderProps) => {
 	// const [addCoupon] = useAddCouponMutation()
 
@@ -250,14 +252,19 @@ const YourOrder = ({
 					{/* Confirm Button */}
 					<button
 						onClick={handleConfirm}
-						className={`w-full py-3 rounded-full lg:text-2xl font-normal text-white transition-colors ${
-							isAgreed && selectedMethod
-								? 'bg-black hover:bg-gray-800 cursor-pointer'
-								: 'bg-gray-400 cursor-not-allowed'
-						}`}
+						className={`w-full py-3 rounded-full lg:text-2xl font-normal text-white transition-colors ${isAgreed && selectedMethod
+							? 'bg-black hover:bg-gray-800 cursor-pointer'
+							: 'bg-gray-400 cursor-not-allowed'
+							}`}
 						disabled={!isAgreed || !selectedMethod}
 					>
-						Confirm
+						{
+							ispiner ? (
+								<span className='loader' />
+							) : (
+								"Confirm"
+							)
+						}
 					</button>
 				</div>
 			</form>

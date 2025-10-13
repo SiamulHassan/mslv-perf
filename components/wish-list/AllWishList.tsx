@@ -1,12 +1,41 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import { Flex } from '@/components/reusables';
-import { OrderSingleCart } from '../checkout';
 import Link from 'next/link';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import WishListSingleCard from './WishListSingleCard';
+import { clearwish } from '@/store/slices/WishListslice';
+import { useRouter } from 'next/navigation';
 
 const AllWishList = () => {
-	const WishlistSliceData = useSelector((state: any) => state.wishlist);
+
+	const router = useRouter();
+	const [spiner, setSpiner] = useState(false)
+	const dispatch = useDispatch()
+	const [selectAll, setSelectAll] = useState(false);
+
+	const handleSelectAll = () => {
+		setSelectAll((prev) => !prev);
+	};
+
+	const WishlistSliceData = useSelector((state: any) => state?.wishlist);
+
+	const handleDelete = () => {
+		if (selectAll) {
+			dispatch(clearwish());
+			setSelectAll(false);
+		}
+	};
+
+	const checkout = () => {
+		setSpiner(true)
+
+		setTimeout(() => {
+			setSpiner(false)
+		}, 400);
+		router.push('/checkout')
+	}
+
 
 	return (
 		<Flex className='flex-col lg:flex-row gap-y-10 justify-between w-full mt-6 '>
@@ -15,10 +44,17 @@ const AllWishList = () => {
 				{/* Select All and Delete */}
 				<Flex className='items-center justify-between bg-[#fff] rounded-full py-2 mb-4 px-5 ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
 					<div className='flex items-center gap-3'>
-						<input type='checkbox' className='w-4 h-4 rounded' />
+						<input
+							type='checkbox'
+							className='w-4 h-4 rounded cursor-pointer'
+							checked={selectAll}
+							onChange={handleSelectAll}
+						/>
 						<span className='text-gray-600'>Select All</span>
 					</div>
-					<button className='bg-black text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors'>
+					<button
+						onClick={handleDelete}
+						className='bg-black text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-gray-800 duration-200 cursor-pointer'>
 						Delete
 					</button>
 				</Flex>
@@ -26,11 +62,11 @@ const AllWishList = () => {
 				{/* Wishlist Items */}
 				<div className='p-4 bg-[#fff] rounded-md ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0] space-y-4'>
 					{WishlistSliceData?.items?.map((items: any) => (
-						<OrderSingleCart
+						<WishListSingleCard
 							key={items.id}
 							id={items?.id}
 							name={items?.name}
-							img={items?.img}
+							img={Array.isArray(items?.img) ? items.img[0] : items?.img ?? '/placeholder.png'}
 							size={items?.size}
 							color={items?.color}
 							price={items?.price}
@@ -78,12 +114,18 @@ const AllWishList = () => {
 				</ul>
 
 				{/* checkout button */}
-				<Link
-					href='/checkout'
+				<button
+					onClick={() => checkout()}
 					className={`${!WishlistSliceData && 'opacity-50 pointer-events-none cursor-not-allowed'} w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2`}
 				>
-					Go to Checkout →
-				</Link>
+					{
+						spiner ? (
+							<span className='loader' />
+						) : (
+							"Go to Checkout →"
+						)
+					}
+				</button>
 			</div>
 		</Flex>
 	);

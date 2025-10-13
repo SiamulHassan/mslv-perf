@@ -29,28 +29,10 @@ const ProductImageArea = ({ data }: any) => {
 	};
 
 	return (
-		<div className='p-2 border border-[#00000088] w-full sm:w-fit h-fit'>
-			{/* Main Image Slider */}
-			<div className=" mb-4 w-full lg:w-[400px] xl:w-[600px] overflow-hidden">
-				<Slider
-					dots={false}
-					infinite={false}
-					speed={500}
-					slidesToShow={1}
-					slidesToScroll={1}
-					adaptiveHeight={false}
-					arrows={false}
-				>
-					<img
-						loading='lazy'
-						src={selectedImage}
-						alt="images"
-						onClick={handleMainImageClick} />
-				</Slider>
-			</div>
+		<Flex className='p-2 border border-[#00000088] w-full sm:w-fit h-fit items-start gap-2'>
 
 			{/* Thumbnail Gallery */}
-			<Flex className="gap-2 justify-center p-2">
+			<Flex className="flex-col gap-2 justify-center">
 				{
 					data?.images?.map((image: any, i: any) => (
 						<button
@@ -71,6 +53,25 @@ const ProductImageArea = ({ data }: any) => {
 					))
 				}
 			</Flex>
+
+			{/* Main Image Slider */}
+			<div className=" w-full lg:w-[400px] xl:w-[600px] overflow-hidden">
+				<Slider
+					dots={false}
+					infinite={false}
+					speed={500}
+					slidesToShow={1}
+					slidesToScroll={1}
+					adaptiveHeight={false}
+					arrows={false}
+				>
+					<img
+						loading='lazy'
+						src={selectedImage}
+						alt="images"
+						onClick={handleMainImageClick} />
+				</Slider>
+			</div>
 
 			{/* Zoom Modal */}
 			{isZoomed && (
@@ -95,7 +96,7 @@ const ProductImageArea = ({ data }: any) => {
 					</div>
 				</div>
 			)}
-		</div>
+		</Flex>
 	);
 };
 

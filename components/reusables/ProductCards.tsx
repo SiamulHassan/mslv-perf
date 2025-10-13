@@ -13,11 +13,10 @@ import {
 	SecondaryHeading,
 	SecondaryText,
 } from './index';
-import { ProductCartInfos, ProductCartTop } from '../single-product';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { addToCart } from '@/store/slices/CartSlice';
 import { useRouter } from 'next/navigation';
-import { toggleWishlist } from '@/store/slices/WishListslice';
+import { addTowish, removeFromwish } from '@/store/slices/WishListslice';
 
 type ProductCardProps = {
 	name: string;
@@ -49,6 +48,9 @@ const ProductCards = ({
 
 	const dispatch = useDispatch()
 	const router = useRouter()
+
+	// const isWished = useSelector((state: any) => state?.wishList.find((item: any) => item.id === id));
+	const isWished = useSelector((state: any) => state?.wishlist?.items?.find((item: any) => item.id === id));
 
 	const handleAddToCart = () => {
 		dispatch(
@@ -87,17 +89,22 @@ const ProductCards = ({
 	const handleWishList = (e: any) => {
 		e.preventDefault()
 		e.stopPropagation()
-		dispatch(
-			toggleWishlist({
+
+		if (isWished) {
+			return dispatch(removeFromwish({ id: id }))
+		} else {
+
+			dispatch(addTowish({
 				id: id ?? "",
 				name,
 				size: ["M"],
-				color: ['black'],
+				color: ["Black"],
+				qty: 1,
 				price: regularPrice ?? 0,
 				img: images,
 				categoryId: categoryId
-			})
-		)
+			}));
+		}
 	}
 
 	return (
@@ -200,95 +207,5 @@ const ProductCards = ({
 		</>
 	);
 };
-
-// const ProductCards = ({
-// 	title,
-// 	image,
-// 	discount,
-// 	rating,
-// 	price,
-// 	oldPrice,
-// }: ProductCardProps) => {
-// 	const [showProductModal, setShowProductModal] = useState(false);
-// 	const handleShowProductModal = (e: any) => {
-// 		e.preventDefault();
-// 		e.stopPropagation();
-// 		console.log('clicked');
-// 		setShowProductModal(!showProductModal);
-// 	};
-// 	return (
-// 		<Link href={`/products/ksi23230hg`}>
-// 			<div className='p-4 bg-white rounded-xl shadow-xl border border-[#DBDBDB] hover:ring-3 hover:ring-card-addToCartBtn duration-200'>
-// 				{/* Image & Discount */}
-// 				<div className='relative'>
-// 					{discount ? <CartDiscountBadge discount={discount} /> : null}
-// 					<Flex className='absolute flex-col top-2 right-2 gap-2'>
-// 						<button className='cursor-pointer flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'>
-// 							<BiHeart className='text-card-wishlistColor text-[16px]' />
-// 						</button>
-// 						<button
-// 							className='cursor-pointer flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'
-// 							onClick={handleShowProductModal}
-// 						>
-// 							<CgEye className='text-card-quicviewColor text-[16px]' />
-// 						</button>
-// 					</Flex>
-// 					<img
-// 						src={image}
-// 						alt={title}
-// 						className='w-full h-[250px] bg-gray-200 object-cover'
-// 					/>
-// 				</div>
-
-// 				{/* Product Info */}
-// 				<div className='px-4 pt-4 font-primary'>
-// 					<SecondaryHeading className='text-center line-clamp-2 h-[54px]'>
-// 						{title}
-// 					</SecondaryHeading>
-
-// 					{/* Rating */}
-// 					<Flex className='justify-center items-center gap-[2px] text-yellow-500 text-sm my-6'>
-// 						{Array.from({ length: 5 }).map((_, i) => (
-// 							<BiStar
-// 								key={i}
-// 								size={24}
-// 								className={
-// 									i < Math.floor(rating) ? 'fill-yellow-500' : 'text-textGray'
-// 								}
-// 							/>
-// 						))}
-// 						<span className='text-textGray ml-2'>({rating.toFixed(1)})</span>
-// 					</Flex>
-
-// 					{/* Price */}
-// 					<Flex className='justify-center items-center gap-2 mb-6'>
-// 						{oldPrice && (
-// 							<SecondaryText className='font-semibold line-through text-textGray'>
-// 								৳ {oldPrice.toFixed(2)}
-// 							</SecondaryText>
-// 						)}
-// 						<SecondaryHeading className='text-primaryText font-bold'>
-// 							৳ {price.toFixed(2)}
-// 						</SecondaryHeading>
-// 					</Flex>
-
-// 					{/* Buttons */}
-// 					<Flex className='gap-4 justify-between'>
-// 						<CartButton
-// 							buttonColor='bg-card-orderNowBtn hover:bg-card-addToCartBtn'
-// 							buttonName='Order Now'
-// 							onClick={() => {}}
-// 						/>
-// 						<CartButton
-// 							buttonColor='bg-card-addToCartBtn hover:bg-card-orderNowBtn'
-// 							buttonName='Add to Cart'
-// 							onClick={() => {}}
-// 						/>
-// 					</Flex>
-// 				</div>
-// 			</div>
-// 		</Link>
-// 	);
-// };
 
 export default ProductCards;

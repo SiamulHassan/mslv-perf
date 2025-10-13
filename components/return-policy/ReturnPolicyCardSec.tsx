@@ -17,7 +17,7 @@ const ReturnPolicyCardSec = ({ refundPolicyCartData }: Props) => {
     Aos.refresh()
   }, [])
   return (
-    <Flex data-aos="zoom-in" className='py-10 justify-center gap-14 font-primaryFont'>
+    <Flex data-aos="zoom-in" className='py-10 flex-col lg:flex-row justify-center gap-14 font-primaryFont'>
       {
         refundPolicyCartData?.map((item: any, i: number) => (
           <ReturnPolicyCards

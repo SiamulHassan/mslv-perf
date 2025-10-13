@@ -1,13 +1,30 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import { Flex } from '@/components/reusables';
 import { OrderSingleCart } from '../checkout';
 import Link from 'next/link';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { TAKA } from '@/lib/constants';
+import { clearCart } from '@/store/slices/CartSlice';
 
 const AllWishList = () => {
+
+	const dispatch = useDispatch()
+	const [selectAll, setSelectAll] = useState(false);
+
+	const handleSelectAll = () => {
+		setSelectAll((prev) => !prev);
+	};
+
 	const allCartData = useSelector((state: any) => state.cart);
+	console.log('allCartData', allCartData);
+
+	const handleDelete = () => {
+		if (selectAll) {
+			dispatch(clearCart());
+			setSelectAll(false);
+		} 
+	};
 
 	return (
 		<Flex className='flex-col lg:flex-row gap-y-10 justify-between w-full mt-6 '>
@@ -16,10 +33,17 @@ const AllWishList = () => {
 				{/* Select All and Delete */}
 				<Flex className='items-center justify-between bg-[#fff] rounded-full py-2 mb-4 px-5 ring ring-[#b8bbc5] ring-offset-4 ring-offset-[#f0f0f0]'>
 					<div className='flex items-center gap-3'>
-						<input type='checkbox' className='w-4 h-4 rounded' />
+						<input
+							type='checkbox'
+							className='w-4 h-4 rounded cursor-pointer'
+							checked={selectAll}
+							onChange={handleSelectAll}
+						/>
 						<span className='text-gray-600'>Select All</span>
 					</div>
-					<button className='bg-black text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors'>
+					<button
+						onClick={handleDelete}
+						className='bg-black text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-gray-800 duration-200 cursor-pointer'>
 						Delete
 					</button>
 				</Flex>
@@ -85,9 +109,8 @@ const AllWishList = () => {
 				{/* Checkout Button */}
 				<Link
 					href='/checkout'
-					className={`${
-						!allCartData && 'opacity-50 pointer-events-none cursor-not-allowed'
-					} w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2`}
+					className={`${!allCartData && 'opacity-50 pointer-events-none cursor-not-allowed'
+						} w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2`}
 				>
 					Go to Checkout →
 				</Link>

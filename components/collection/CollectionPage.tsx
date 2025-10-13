@@ -3,9 +3,7 @@ import { ShopComponent } from '../shop-page';
 
 const CollectionPage = ({ data }: any) => {
 	return (
-		<>
-			<ShopComponent allProductsData={data?.doc} />
-		</>
+		<ShopComponent allProductsData={data?.doc} />
 	);
 };
 
