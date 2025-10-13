@@ -21,7 +21,7 @@ const ReturnPolicyTopSec = ({ refundfPolicyData }: Props) => {
 
   return (
     <Flex className='bg-[#ffffff] py-8 font-primaryFont'>
-      <Container className='flex justify-between items-start gap-2'>
+      <Container className='flex flex-col xl:flex-row justify-between items-start gap-2'>
         <div data-aos="fade-right" className='mt-10'>
           <Flex className='text-returnPolicyHeadColor items-center gap-3'>
             <TbRepeat className='text-3xl p-1 border-2 rounded-sm' />
@@ -29,11 +29,11 @@ const ReturnPolicyTopSec = ({ refundfPolicyData }: Props) => {
               Refund & Return Policy
             </h2>
           </Flex>
-          <p className='font-primary font-normal text-2xl text-returnPolicyInfoColor mt-12 ml-10 w-[550px] text-end'>
+          <p className='font-primary font-normal text-2xl text-returnPolicyInfoColor mt-12 ml-10 md:w-[550px] text-end'>
             {parse(refundfPolicyData)}
           </p>
         </div>
-        <img data-aos="fade-left" loading='lazy' src="/locals/return-policy.webp" alt="refund image" className='lg:w-[600px]' />
+        <img data-aos="fade-left" loading='lazy' src="/locals/return-policy.webp" alt="refund image" className='xl:w-[600px]' />
       </Container>
     </Flex>
   )

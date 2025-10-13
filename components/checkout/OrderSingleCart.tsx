@@ -39,7 +39,7 @@ const OrderSingleCart = ({
 			{/* Left Side: Image + Info */}
 			<div className='flex items-start lg:items-center gap-4 flex-1'>
 				<img
-					src={img[0] ?? '/placeholder.png'}
+					src={Array.isArray(img) ? img[0] : img ?? "./placeholder.png"}
 					alt={name}
 					className='w-20 h-20 md:w-24 md:h-24 rounded-lg object-cover border border-gray-200'
 				/>
@@ -73,6 +73,7 @@ const OrderSingleCart = ({
 				{/* Quantity Controls */}
 				<Flex className='w-[110px] md:w-[120px] items-center justify-between gap-2 bg-[#f0f0f0] rounded-full px-3  mt-1'>
 					<button
+						type='button'
 						onClick={() => handleQuantityChange(qty - 1)}
 						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors cursor-pointer p-1'
 					>
@@ -80,6 +81,7 @@ const OrderSingleCart = ({
 					</button>
 					<span className='text-gray-800 font-medium'>{qty}</span>
 					<button
+						type='button'
 						onClick={() => handleQuantityChange(qty + 1)}
 						className='text-gray-600 font-bold text-lg hover:text-gray-800 transition-colors cursor-pointer p-2'
 					>

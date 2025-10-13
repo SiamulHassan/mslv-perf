@@ -186,7 +186,7 @@ const ProductCartDetails = ({ data }: any) => {
 				</Flex>
 
 				{/* Buy Now Button */}
-				<button className='text-base flex items-center gap-2 bg-black text-white px-6 py-2 hover:bg-[#000000cb] transition-colors font-medium cursor-pointer duration-200'>
+				<button className='text-base flex items-center gap-2 bg-[#00d0b0] text-white px-6 py-2 hover:bg-[#00a78e] transition-colors font-medium cursor-pointer duration-200'>
 					<IoCartOutline className='text-xl' />
 					Buy Now
 				</button>

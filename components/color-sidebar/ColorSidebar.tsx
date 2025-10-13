@@ -139,6 +139,7 @@ const ColorSidebar = ({
 	// API call function
 	// console.log('filtered products api clll state::', products);
 	const fetchFilteredProducts = async (page: number = 1) => {
+		  if (isLoading) return;
 		setIsLoading(true);
 		try {
 			const params = new URLSearchParams();
@@ -207,7 +208,7 @@ const ColorSidebar = ({
 		}, 500); // Debounce API calls
 
 		return () => clearTimeout(timeoutId);
-	}, [selectedFilters, priceRange, filters]);
+	}, [selectedFilters, priceRange]);
 
 	// Initial load
 	useEffect(() => {
@@ -273,6 +274,8 @@ const ColorSidebar = ({
 const PriceRangeDisplay = () => {
 	const { priceRange, updatePriceRange, selectedFilters, clearAll, isLoading } =
 		useNavContext();
+
+		console.log('priceRange', isLoading);
 	const [open, setOpen] = useState(true);
 	const [minValue, setMinValue] = useState(349);
 	const [maxValue, setMaxValue] = useState(5549);
