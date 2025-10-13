@@ -90,7 +90,7 @@ useEffect(() => {
         {/* Profile Image */}
         <div className="relative">
           <img
-            src={isEditing ? editForm.image : data?.user?.image}
+            src={isEditing ? editForm.image : data?.user?.image || '/locals/profile.webp'}
             alt="Profile"
             className="w-32 h-32 rounded-full object-cover border-4 border-gray-200"
           />

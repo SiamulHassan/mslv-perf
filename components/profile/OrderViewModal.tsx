@@ -1,10 +1,14 @@
 'use client';
 import { X } from 'lucide-react';
+import Link from 'next/link';
 import React from 'react';
 
 const OrderViewModal = ({ order, onClose }: any) => {
 	// console.log('order', order);
-	const totalQuantity = order.items.reduce((sum: any, item: any) => sum + item.qty, 0);
+	const totalQuantity = order?.items?.reduce(
+		(sum: any, item: any) => sum + item.qty,
+		0
+	);
 
 	return (
 		<div className='fixed inset-0 bg-[#00000066] bg-opacity-50 flex items-center justify-center z-50'>
@@ -22,7 +26,7 @@ const OrderViewModal = ({ order, onClose }: any) => {
 							<span
 								className={`inline-block w-fit px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-primaryTextColor capitalize`}
 							>
-								{order.status
+								{order?.status
 									.replace('-', ' ')
 									.replace(/\b\w/g, (l: any) => l.toUpperCase())}
 							</span>
@@ -32,13 +36,17 @@ const OrderViewModal = ({ order, onClose }: any) => {
 							<p className='text-gray-700 font-semibold'>৳{order.total}</p>
 						</div>
 						<div className='flex flex-col gap-2'>
-							<p className='text-sm font-medium text-primaryTextColor'>Order Date</p>
+							<p className='text-sm font-medium text-primaryTextColor'>
+								Order Date
+							</p>
 							<p className='text-gray-900'>
-								{new Date(order.createdAt).toLocaleDateString()}
+								{new Date(order?.createdAt).toLocaleDateString()}
 							</p>
 						</div>
 						<div className='flex flex-col gap-2'>
-							<p className='text-sm font-medium text-primaryTextColor'>Total Items</p>
+							<p className='text-sm font-medium text-primaryTextColor'>
+								Total Items
+							</p>
 							<p className='text-gray-900'>{totalQuantity}</p>
 						</div>
 						<div className='flex flex-col gap-2'>
@@ -46,14 +54,39 @@ const OrderViewModal = ({ order, onClose }: any) => {
 								Payment Status
 							</p>
 							<p
-								className={`text-sm font-medium ${order.isPaid ? 'text-green-600' : 'text-red-600'
-									}`}
+								className={`text-sm font-medium ${
+									order?.isPaid ? 'text-green-600' : 'text-red-600'
+								}`}
 							>
-								{order.isPaid ? 'Paid' : 'Unpaid'}
+								{order?.isPaid ? 'Paid' : 'Unpaid'}
 							</p>
 						</div>
 					</div>
-
+					<div className='border-t pt-4'>
+						<h4 className='font-semibold text-gray-800 mb-3'>
+							Delivery Information
+						</h4>
+						<div>
+							<p className='text-sm font-medium text-primaryTextColor'>
+								Delivery Company
+							</p>
+							<p className='text-sm text-gray-900 mt-1'>
+								{order?.deliveryCompany ? order?.deliveryCompany : 'N/A'}
+							</p>
+						</div>
+						<div className='mt-2'>
+							<p className='text-sm font-medium text-primaryTextColor'>
+								Tracking Url
+							</p>
+							<Link
+								href={order?.trackingUrl || '/'}
+								target='_blank'
+								className='text-gray-900 text-sm mt-1'
+							>
+								{order?.trackingUrl ? order?.trackingUrl : 'N/A'}
+							</Link>
+						</div>
+					</div>
 					{/* Customer Info */}
 					<div className='border-t pt-4'>
 						<h4 className='font-semibold text-gray-800 mb-3'>
@@ -61,28 +94,44 @@ const OrderViewModal = ({ order, onClose }: any) => {
 						</h4>
 						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
 							<div className='flex flex-col gap-2'>
-								<p className='text-sm font-medium text-primaryTextColor'>Name</p>
+								<p className='text-sm font-medium text-primaryTextColor'>
+									Name
+								</p>
 								<p className='text-gray-900'>{order?.address?.name}</p>
 							</div>
 							<div className='flex flex-col gap-2'>
-								<p className='text-sm font-medium text-primaryTextColor'>Phone</p>
-								<p className='text-gray-900'>{order?.address?.phone || 'N/A'}</p>
+								<p className='text-sm font-medium text-primaryTextColor'>
+									Phone
+								</p>
+								<p className='text-gray-900'>
+									{order?.address?.phone || 'N/A'}
+								</p>
 							</div>
 							<div className='flex flex-col gap-2'>
-								<p className='text-sm font-medium text-primaryTextColor'>Email</p>
+								<p className='text-sm font-medium text-primaryTextColor'>
+									Email
+								</p>
 								<p className='text-gray-900'>{order?.address?.email}</p>
 							</div>
 							<div className='flex flex-col gap-2'>
-								<p className='text-sm font-medium text-primaryTextColor'>Area</p>
+								<p className='text-sm font-medium text-primaryTextColor'>
+									Area
+								</p>
 								<p className='text-gray-900'>{order?.address?.area || 'N/A'}</p>
 							</div>
 							<div className='md:col-span-2 flex flex-col gap-2'>
-								<p className='text-sm font-medium text-primaryTextColor'>Address</p>
-								<p className='text-gray-900'>{order?.address?.address || 'N/A'}</p>
+								<p className='text-sm font-medium text-primaryTextColor'>
+									Address
+								</p>
+								<p className='text-gray-900'>
+									{order?.address?.address || 'N/A'}
+								</p>
 							</div>
 							{order.address.notes && (
 								<div className='md:col-span-2 flex flex-col gap-2'>
-									<p className='text-sm font-medium text-primaryTextColor'>Notes</p>
+									<p className='text-sm font-medium text-primaryTextColor'>
+										Notes
+									</p>
 									<p className='text-gray-900'>{order?.address?.notes}</p>
 								</div>
 							)}
@@ -91,7 +140,9 @@ const OrderViewModal = ({ order, onClose }: any) => {
 
 					{/* Order Items */}
 					<div className='border-t pt-4'>
-						<h4 className='font-semibold text-primaryTextColor mb-3'>Order Items</h4>
+						<h4 className='font-semibold text-primaryTextColor mb-3'>
+							Order Items
+						</h4>
 						{order.items.length > 0 ? (
 							<div className='space-y-3'>
 								{order.items.map((item: any, index: number) => (
@@ -100,7 +151,9 @@ const OrderViewModal = ({ order, onClose }: any) => {
 										className='flex justify-between items-center p-3 bg-gray-50 rounded-lg'
 									>
 										<div>
-											<p className='font-medium text-primaryTextColor'>{item?.name}</p>
+											<p className='font-medium text-primaryTextColor'>
+												{item?.name}
+											</p>
 											<p className='text-sm text-gray-600 mt-2'>
 												Price: ৳{item?.price} × {item?.qty}
 											</p>

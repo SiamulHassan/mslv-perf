@@ -5,10 +5,11 @@ import { BillingDetails, YourOrder } from '@/components/checkout';
 import { useAddOrderPlacementMutation } from '@/store/services/commonApi';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
+import { useRouter } from 'next/navigation';
 
 const CheckOutArea = () => {
 	const [addOrderPlacement, result] = useAddOrderPlacementMutation();
-
+	const router = useRouter();
 	const allCartData = useSelector((state: any) => state.cart);
 	const [cartCalc, setCartCalc] = useState<any>({
 		couponCode: null,
@@ -110,13 +111,16 @@ const CheckOutArea = () => {
 			}
 			// console.log('processed data::', processedData);
 			const res = await addOrderPlacement(processedData).unwrap();
+			console.log('ofder id::::', res);
 			console.log('res', res);
 			toast.success(res?.message, {
-				position: "top-right",
+				position: 'top-right',
 				autoClose: 1000,
 				progress: undefined,
-				theme: "dark",
-			})
+				theme: 'dark',
+			});
+			// router.push(`/order-track?orderId=${res?.data?.id}`);
+			router.push(`/order-track?orderId=${res?.data?.id}`);
 		} catch (error) {
 			console.log(error);
 		}
