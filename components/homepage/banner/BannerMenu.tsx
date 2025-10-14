@@ -1,8 +1,6 @@
 'use client';
 import { Container, Sidebar } from '@/components/reusables';
-import React from 'react';
 import BannerSlider from './BannerSlider';
-import { categoriesData } from '@/app/api/fakeApi/menuData';
 import FeaturesBar from './FeaturesBar';
 
 const BannerMenu = ({ catData,homeBannerData }: any) => {

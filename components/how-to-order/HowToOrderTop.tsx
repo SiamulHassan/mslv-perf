@@ -1,4 +1,3 @@
-import React from 'react'
 import { Flex, SecondaryHead } from '@/components/reusables'
 
 type Props = {

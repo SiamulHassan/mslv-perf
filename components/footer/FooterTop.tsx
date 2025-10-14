@@ -1,5 +1,4 @@
 import { FaShippingFast } from 'react-icons/fa';
-import React from 'react';
 import { HandCoins } from 'lucide-react';
 import { MdOutlineSupportAgent } from 'react-icons/md';
 

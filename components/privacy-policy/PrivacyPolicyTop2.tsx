@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect } from 'react'
+import  { useEffect } from 'react'
 import { Flex, PrivacyPolicyCard } from '@/components/reusables'
 import { privacyPolicies } from '@/app/api/fakeApi/privacyPolicy'
 import Aos from 'aos'

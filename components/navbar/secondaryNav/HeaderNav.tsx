@@ -1,4 +1,3 @@
-import getAll from '@/lib/ssr/getAll';
 import ActionButtons from './ActionButtons';
 import CategoriesDropdown from './CategoriesDropdown';
 

@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import Link from 'next/link';
 import { Container, Flex, InputField, LogoDark, Sidebar } from '../reusables';
 import AnimatedMenuIcon from './AnimatedMenu';

@@ -1,6 +1,5 @@
 'use client';
-import { categoriesData } from '@/app/api/fakeApi/menuData';
-import { PrimaryText, SecondaryText, Sidebar } from '@/components/reusables';
+import { PrimaryText, Sidebar } from '@/components/reusables';
 import { MenuItems } from '@/components/reusables/Sidebar/MenuItems';
 import { ChevronDown, Menu } from 'lucide-react';
 import { useState } from 'react';

@@ -1,5 +1,5 @@
 'use client';
-import { Flex, PrimaryText, SecondaryText } from '@/components/reusables';
+import { Flex, PrimaryText } from '@/components/reusables';
 import { ChevronDown, Truck } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';

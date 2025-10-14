@@ -1,4 +1,3 @@
-import React from 'react'
 import { Flex } from '../reusables'
 
 const ReturnFromOrder = ({ orderData }: any) => {

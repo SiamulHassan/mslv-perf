@@ -1,5 +1,4 @@
 'use client';
-import React from 'react';
 import { BiSolidTrash } from 'react-icons/bi';
 import { Flex } from '@/components/reusables';
 import { useDispatch } from 'react-redux';

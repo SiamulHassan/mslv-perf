@@ -1,4 +1,3 @@
-import React from 'react';
 import { Flex } from '@/components/reusables';
 import { FaqQuestionsRow } from './index';
 import { faqQuestions } from '@/app/api/fakeApi/faqQuestions';

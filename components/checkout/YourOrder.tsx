@@ -1,10 +1,7 @@
-import React from 'react';
 import { Flex, Forminput } from '@/components/reusables';
 import { OrderSingleCart } from './index';
 import { useSelector } from 'react-redux';
 import {
-	useAddCouponMutation,
-	useGetAllQuery,
 	usePostMutation,
 } from '@/store/services/commonApi';
 import { TAKA } from '@/lib/constants';

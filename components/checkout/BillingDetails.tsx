@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import{ useMemo } from 'react';
 import { Flex, Forminput } from '@/components/reusables';
 import { locationData } from '@/app/api/fakeApi/locationData';
 

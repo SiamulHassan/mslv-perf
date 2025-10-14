@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Forminput, Flex } from '@/components/reusables';
 import Link from 'next/link';
 import { Bounce, toast } from 'react-toastify';
@@ -8,7 +8,16 @@ import { useRouter } from 'next/navigation';
 
 const LoginCompo = () => {
 	const [login, { isLoading }] = useLoginMutation();
+
 	const router = useRouter();
+	// Get token from localStorage
+	useEffect(() => {
+		if (typeof window !== "undefined") {
+			const token = localStorage.getItem("token");
+			if (token) router.push('/profile');
+		}
+	}, []);
+	
 	// ======== Form hook
 	const [formData, setFormData] = useState({
 		email: '',

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import React from 'react';
 import { RiArrowLeftSLine } from 'react-icons/ri';
 import { Flex } from '@/components/reusables';
 import { OrderTracking, ReturnFromOrder } from '@/components/orderTrackCompo';
