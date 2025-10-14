@@ -3,7 +3,7 @@ import React from 'react';
 import { ShopProductCard } from '../reusables';
 // import cartData from '@/app/api/fakeApi/cartData';
 import { useGetAllQuery, useGetByIdQuery } from '@/store/services/commonApi';
-
+//  Last Updated: 09-08-2023
 // const data = [...cartData['New Arrivals'], ...cartData['Upcoming Stock']];
 
 const ProductPageRelated = ({ id }: any) => {
