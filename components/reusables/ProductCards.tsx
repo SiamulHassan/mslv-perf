@@ -17,6 +17,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addToCart } from '@/store/slices/CartSlice';
 import { useRouter } from 'next/navigation';
 import { addTowish, removeFromwish } from '@/store/slices/WishListslice';
+import { toast } from 'react-toastify';
+import { FaHeart } from 'react-icons/fa';
 
 type ProductCardProps = {
 	name: string;
@@ -67,6 +69,10 @@ const ProductCards = ({
 		);
 
 		setIsOpen(false);
+		toast.success(`${name} Added To Cart`, {
+			autoClose: 1000,
+			theme: "dark"
+		})
 	};
 
 	const handleOrderNow = () => {
@@ -91,6 +97,10 @@ const ProductCards = ({
 		e.stopPropagation()
 
 		if (isWished) {
+			toast.error(`${name} removed from wishlist`, {
+				autoClose: 1000,
+				theme: "dark"
+			})
 			return dispatch(removeFromwish({ id: id }))
 		} else {
 
@@ -104,6 +114,11 @@ const ProductCards = ({
 				img: images,
 				categoryId: categoryId
 			}));
+
+			toast.success(`${name} Added to Wishlist`, {
+				autoClose: 1000,
+				theme: "dark"
+			})
 		}
 	}
 
@@ -114,8 +129,8 @@ const ProductCards = ({
 					{/* <div className=''> */}
 					{/* Image & Discount */}
 					<div className='relative'>
-						{discount ? <CartDiscountBadge discount={discount} /> : null}
-
+						{/* {discount ? <CartDiscountBadge discount={discount} /> : "Null"} */}
+						<CartDiscountBadge discount={discount} />
 						<img
 							src={images?.[0] ?? "/placeholder.png"}
 							alt={name}
@@ -164,7 +179,13 @@ const ProductCards = ({
 						className='cursor-pointer hover:bg-[#ececec] duration-100 flex items-center justify-center w-[30px] h-[30px] bg-white p-1 rounded-full shadow'
 						onClick={handleWishList}
 					>
-						<BiHeart className='text-card-wishlistColor text-[16px]' />
+						{
+							isWished ? (
+								<FaHeart className='text-card-wishlistColor text-[16px]' />
+							) : (
+								<BiHeart className='text-card-wishlistColor text-[16px]' />
+							)
+						}
 					</button>
 
 					<button
