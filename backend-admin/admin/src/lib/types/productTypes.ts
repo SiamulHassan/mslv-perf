@@ -1,0 +1,32 @@
+// types/product.ts
+export type ProductForm = {
+	weight: string;
+	length: string;
+	width: string;
+	height: string;
+	tags: string[];
+	allTags: string;
+	name: string;
+	description: string;
+	costPrice: number;
+	regularPrice: number;
+	sellPrice: number;
+	images: string[];
+	size: string[];
+	color: string[];
+	categoryId: string;
+	subCategoryId?: string;
+	isFeatured: boolean;
+	coupons?: string;
+	discount?: number;
+	startDate?: string;
+	endDate?: string;
+	productCode: string;
+	producStock: number;
+	gender: string;
+	shippingClass?: string;
+	allowStock: boolean;
+	lowStockAlert?: number;
+	sizeChart?: any;
+	status: 'draft' | 'published';
+};

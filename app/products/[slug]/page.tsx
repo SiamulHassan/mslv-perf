@@ -12,7 +12,7 @@ export async function generateMetadata(
 	const productId = params.slug;
 
 	const productData = await getAProduct(productId);
-	console.log('seo product data:', productData);
+	// console.log('seo product data:', productData);
 	const metaData = productData?.meta;
 	const previousImages = (await parent).openGraph?.images || [];
 

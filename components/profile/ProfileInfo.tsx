@@ -3,9 +3,10 @@ import React, { useEffect, useState } from 'react'
 import { Camera, Save, User, Mail } from "lucide-react";
 import { Flex } from '../reusables';
 import { useGetByIdQuery, useUserInfoQuery } from '@/store/services/commonApi';
+import { useRouter } from 'next/navigation';
 
 type Props = {
-	id: any;
+  id: any;
 };
 
 const ProfileInfo = ({ id }: Props) => {
@@ -13,25 +14,27 @@ const ProfileInfo = ({ id }: Props) => {
   const { data } = useUserInfoQuery(id)
   // console.log(data)
 
-  // Edit mode state
- const [isEditing, setIsEditing] = useState(false);
-const [editForm, setEditForm] = useState({
-  name: "",
-  email: "",
-  phone: "",
-  image: "",
-});
+  const router = useRouter()
 
-useEffect(() => {
-  if (data?.user) {
-    setEditForm({
-      name: data.user.name || "",
-      email: data.user.email || "",
-      phone: data.user.phone || "",
-      image: data.user.image || "",
-    });
-  }
-}, [data?.user]);
+  // Edit mode state
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    image: "",
+  });
+
+  useEffect(() => {
+    if (data?.user) {
+      setEditForm({
+        name: data.user.name || "",
+        email: data.user.email || "",
+        phone: data.user.phone || "",
+        image: data.user.image || "",
+      });
+    }
+  }, [data?.user]);
 
 
   const handleSave = () => {
@@ -56,41 +59,55 @@ useEffect(() => {
     }
   };
 
+  const handleLogout =()=>{
+    localStorage.removeItem('token');
+    localStorage.removeItem('id');
+    localStorage.removeItem('cart');
+    router.push("/login");
+  }
+
   return (
     <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
       <Flex className="flex items-center justify-between mb-6">
         <h1 className="text-3xl font-bold text-gray-900">Profile</h1>
-        {!isEditing ? (
+        <Flex className='items-center gap-4' >
+          {!isEditing ? (
+            <button
+              onClick={() => setIsEditing(true)}
+              className="bg-black hover:bg-[#272727] duration-200 cursor-pointer text-white px-6 py-2 rounded-lg font-medium"
+            >
+              Edit Profile
+            </button>
+          ) : (
+            <div className="flex space-x-3">
+              <button
+                onClick={handleSave}
+                className="bg-black hover:bg-[#272727] duration-200 text-white px-6 py-2 rounded-lg font-medium  flex items-center cursor-pointer"
+              >
+                <Save className="w-4 h-4 mr-2" />
+                Save
+              </button>
+              <button
+                onClick={handleCancel}
+                className="bg-transparent text-black hover:bg-black hover:text-white cursor-pointer px-6 py-2 rounded-lg font-medium "
+              >
+                Cancel
+              </button>
+            </div>
+          )}
           <button
-            onClick={() => setIsEditing(true)}
-            className="bg-black hover:bg-[#272727] duration-200 cursor-pointer text-white px-6 py-2 rounded-lg font-medium"
-          >
-            Edit Profile
-          </button>
-        ) : (
-          <div className="flex space-x-3">
-            <button
-              onClick={handleSave}
-              className="bg-black hover:bg-[#272727] duration-200 text-white px-6 py-2 rounded-lg font-medium  flex items-center cursor-pointer"
-            >
-              <Save className="w-4 h-4 mr-2" />
-              Save
-            </button>
-            <button
-              onClick={handleCancel}
-              className="bg-transparent text-black hover:bg-black hover:text-white cursor-pointer px-6 py-2 rounded-lg font-medium "
-            >
-              Cancel
-            </button>
-          </div>
-        )}
+          onClick={handleLogout}
+            className='bg-[#00000099] hover:bg-[#272727] duration-200 cursor-pointer text-white px-6 py-2 rounded-lg font-medium'
+          >Log-out</button>
+        </Flex>
       </Flex>
+
 
       <Flex className="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-8">
         {/* Profile Image */}
         <div className="relative">
           <img
-            src={isEditing ? editForm.image : data?.user?.image}
+            src={isEditing ? editForm.image : data?.user?.image || '/locals/profile.webp'}
             alt="Profile"
             className="w-32 h-32 rounded-full object-cover border-4 border-gray-200"
           />
@@ -142,6 +159,7 @@ useEffect(() => {
               <p className="text-md text-gray-700">{data?.user?.email}</p>
             )}
           </div>
+
         </Flex>
       </Flex>
     </div>

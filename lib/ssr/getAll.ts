@@ -46,8 +46,7 @@ async function getAll({
 	queryParams.append('status', 'published');
 
 	const api = `${BASE_URL}/${path}?${queryParams.toString()}`;
-	// console.log('api::', api); // Debug log to see the
-
+	// console.log('api::', api); // Debug log to see 
 	const res = await fetch(api, {
 		method: 'GET',
 		next: { revalidate: 60 }, // ISR with 60-second revalidation

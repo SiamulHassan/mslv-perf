@@ -1,13 +1,9 @@
 'use client';
 import TopCatCard from './TopCatCard';
 import Slider from 'react-slick';
-
-// Import slick styles
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 import Link from 'next/link';
-import { categoriesData } from '@/app/api/fakeApi/menuData';
 import { slugify } from '@/lib/slugify';
+import Marquee from "react-fast-marquee";
 
 const TopCategories = ({ catData }: any) => {
 	const mapped = [...catData, ...catData, ...catData];
@@ -44,15 +40,16 @@ const TopCategories = ({ catData }: any) => {
 			<h2 className='text-[28px] font-semibold mb-2'>Top Categories</h2>
 			<hr className='border-subHeader mb-6' />
 
-			<Slider {...settings}>
+			<Marquee pauseOnHover={true}>
 				{mapped?.map((cat: any) => (
-					<Link
-						href={`/category/${slugify(cat?.name)}_${cat?.id}`}
-						key={cat?.id}
-						className='px-2 cursor-pointer'
-					>
-						<TopCatCard category={cat} />
-					</Link>
+					<div className='w-[300px] h-[200px] mx-2 cursor-pointer'>
+						<Link
+							href={`/category/${slugify(cat?.name)}_${cat?.id}`}
+							key={cat?.id}
+						>
+							<TopCatCard category={cat} />
+						</Link>
+					</div>
 				))}
 				{/* {parents?.slice(0, 7).map((cat: any) => (
 					<Link
@@ -63,7 +60,7 @@ const TopCategories = ({ catData }: any) => {
 						<TopCatCard category={cat} />
 					</Link>
 				))} */}
-			</Slider>
+			</Marquee>
 		</section>
 	);
 };

@@ -109,8 +109,22 @@ const ProductCartDetails = ({ data }: any) => {
 					<Flex className='items-center gap-1'>
 						<span className='font-medium'>Rating:</span>
 						<Flex className='items-center gap-1'>
-							{renderStars(4)}
-							<span className='ml-1 text-[#00000066]'>(150)</span>
+							<div className='flex items-center gap-2'>
+								<div className='text-rating'>
+									{'★'.repeat(Math.round(data?.ratingAverage || 0))}{' '}
+									<span className='text-textGray'>
+										{'★'.repeat(5 - Math.round(data?.ratingAverage || 0))}
+									</span>
+								</div>
+								<span className='text-sm text-textGray'>
+									{data?.ratingAverage ?? '0'} (
+									{data?.ratingCount ?? 0})
+									{/* {data?.ratingAverage?.toFixed?.(2) ?? '0.00'} (
+									{data?.ratingCount ?? 0}) */}
+								</span>
+							</div>
+							{/* {renderStars(4)} */}
+							{/* <span className='ml-1 text-[#00000066]'>(150)</span> */}
 						</Flex>
 					</Flex>
 				</Flex>
@@ -186,7 +200,7 @@ const ProductCartDetails = ({ data }: any) => {
 				</Flex>
 
 				{/* Buy Now Button */}
-				<button className='text-base flex items-center gap-2 bg-black text-white px-6 py-2 hover:bg-[#000000cb] transition-colors font-medium cursor-pointer duration-200'>
+				<button className='text-base flex items-center gap-2 bg-[#00d0b0] text-white px-6 py-2 hover:bg-[#00a78e] transition-colors font-medium cursor-pointer duration-200'>
 					<IoCartOutline className='text-xl' />
 					Buy Now
 				</button>

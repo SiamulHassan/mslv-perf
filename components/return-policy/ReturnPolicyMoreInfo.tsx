@@ -23,7 +23,7 @@ const ReturnPolicyMoreInfo = ({ refundPolicyMoreInfo }: Props) => {
     <section data-aos="fade-up" className='py-20'>
       <Container className="gap-20">
         {/* Top Cards Row */}
-        <Flex className="gap-20 justify-between">
+        <Flex className="gap-20 justify-between flex-col md:flex-row">
           <ReturnPolicyBottomCards
             returnPolicyTitle={"Refund Policy:"}
             returnPolicyDetails={refundPolicyMoreInfo?.refundPolicy}
@@ -36,7 +36,7 @@ const ReturnPolicyMoreInfo = ({ refundPolicyMoreInfo }: Props) => {
 
         {/* Bottom Blue Card */}
         <div className="bg-[#80befc] mt-20 rounded-2xl shadow-xl p-8 text-white">
-          <div className="w-[800px] m-auto">
+          <div className="lg:w-[800px] m-auto">
             {/* Notes Section */}
             <div>
               <h2 className="text-xl font-bold">
