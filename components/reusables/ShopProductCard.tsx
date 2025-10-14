@@ -88,8 +88,8 @@ const ShopProductCard = ({
 						</Flex>
 						<img
 							title={name}
-							src={'/locals/t-shirt-2.jpg'}
-							// src={images?.[0] || "/locals/t-shirt-2.jpg"}
+							// src={'/locals/t-shirt-2.jpg'}
+							src={images?.[0] || "/locals/t-shirt-2.jpg"}
 							alt={name}
 							className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 						/>
