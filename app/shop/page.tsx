@@ -1,6 +1,6 @@
 import { Container } from '@/components';
 import Layout from '@/components/layout/Layout';
-import React from 'react';
+
 import getAll from '@/lib/ssr/getAll';
 import { ShopComponent } from '@/components/shop-page';
 

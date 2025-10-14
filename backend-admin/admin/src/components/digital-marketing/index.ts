@@ -1,7 +1,0 @@
-export {default as DigitalMarketingTopNavbar} from './DigitalMarkeitngTopNavbar'
-export {default as SeoSettings} from './SeoSettings'
-export {default as SocialMarketing} from './SocialMarketing'
-export {default as AnalytickTracking} from './AnalytickTracking'
-export {default as ContentMarketing} from './ContentMarketing'
-export {default as SeoEdit} from './SeoEdit'
-export {default as SocialsLinks} from './SocialsLinks'
