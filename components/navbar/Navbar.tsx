@@ -1,12 +1,7 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import  { useEffect, useState } from 'react';
 import { MobileNav, NavMiddle } from './index';
-import { Container, Flex, InputField } from '../reusables';
-import Link from 'next/link';
-import Image from 'next/image';
-import { IoSearchOutline } from 'react-icons/io5';
-import { GoHistory } from 'react-icons/go';
-import { PiShoppingCartLight } from 'react-icons/pi';
+import { Container} from '../reusables';
 import { useRouter } from 'next/navigation';
 import Header from './secondaryNav/HeaderNav';
 

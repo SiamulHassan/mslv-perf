@@ -1,4 +1,3 @@
-import React from 'react';
 import { Container, SecondaryHead } from '@/components/reusables';
 import { ContactUsBottom, ContactUsTop } from './index';
 import getAll from '@/lib/ssr/getAll';

@@ -1,10 +1,6 @@
 'use client';
-import { footerSections, footerShippings } from '@/app/api/fakeApi/footerData';
-import React from 'react';
+import {footerShippings } from '@/app/api/fakeApi/footerData';
 import { Flex } from '@/components/reusables';
-import { AiOutlineInstagram } from 'react-icons/ai';
-import { FaLinkedin, FaTiktok, FaYoutube } from 'react-icons/fa';
-import { RiFacebookCircleFill } from 'react-icons/ri';
 import { useGetAllQuery } from '@/store/services/commonApi';
 
 const FooterBottom = () => {

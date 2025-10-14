@@ -1,4 +1,3 @@
-import React from 'react'
 import { HowToOrderTop, HowToOrderBottom } from '@/components/how-to-order'
 import getAll from '@/lib/ssr/getAll'
 

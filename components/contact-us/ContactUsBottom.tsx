@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Flex } from '@/components/reusables';
 import Aos from 'aos';
 import parse from 'html-react-parser';

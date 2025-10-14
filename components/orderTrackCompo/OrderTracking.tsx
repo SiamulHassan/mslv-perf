@@ -1,4 +1,3 @@
-import React from 'react'
 import { Flex } from '@/components/reusables'
 import { orderTrackData } from '@/app/api/fakeApi/orderTracking'
 import OrderTrackSmDevice from './OrderTrackSmDevice'

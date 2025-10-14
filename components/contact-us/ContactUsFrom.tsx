@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Flex, Forminput } from '@/components/reusables';
 import Aos from 'aos';
 import { usePostMutation } from '@/store/services/commonApi';
@@ -7,7 +7,7 @@ import { toast } from 'react-toastify';
 
 const ContactUsFrom = () => {
 	const [trigger, result] = usePostMutation();
-	const [formData, setFormData] = React.useState({
+	const [formData, setFormData] = useState({
 		name: '',
 		phone: '',
 		email: '',

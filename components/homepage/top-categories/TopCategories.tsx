@@ -1,6 +1,5 @@
 'use client';
 import TopCatCard from './TopCatCard';
-import Slider from 'react-slick';
 import Link from 'next/link';
 import { slugify } from '@/lib/slugify';
 import Marquee from 'react-fast-marquee';

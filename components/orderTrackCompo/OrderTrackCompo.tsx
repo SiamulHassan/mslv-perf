@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { OrderTrackBottom, OrderTrackTop } from '@/components/orderTrackCompo';
 import { useGetByIdQuery } from '@/store/services/commonApi';
 import { useSearchParams } from 'next/navigation';
@@ -9,7 +9,7 @@ import { toast } from 'react-toastify';
 const OrderTrackCompo = () => {
 	const params = useSearchParams();
 	const initialOrderId = params?.get('orderId') || ''; // ✅ Safe access
-
+	console.log('order id after redirect:', initialOrderId)
 	const [form, setForm] = useState({ orderId: initialOrderId });
 	const [orderData, setOrderData] = useState<any>(null);
 

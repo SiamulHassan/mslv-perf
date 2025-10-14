@@ -1,4 +1,3 @@
-import React, { use } from 'react';
 import FooterTop from './FooterTop';
 import FooterBottom from './FooterBottom';
 import Link from 'next/link';

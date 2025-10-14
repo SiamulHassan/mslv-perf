@@ -12,6 +12,7 @@ import {
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/CartSlice';
 import { useRouter } from 'next/navigation';
+import { toast } from 'react-toastify';
 
 type Props = {
 	id?: string;
@@ -49,29 +50,33 @@ const ProductDetails = ({ id, name, discount, regularPrice, sellPrice, rating, i
 				qty: quantity,
 				price: regularPrice ?? 0,
 				img: images,
-				categoryId : categoryId
+				categoryId: categoryId
 			})
 		);
 
 		setIsOpen(false);
+		toast.success(`${name} Added To Cart`, {
+			autoClose: 1000,
+			theme: "dark"
+		})
 	};
 
 	const handleBuyNow = () => {
-			dispatch(
-				addToCart({
-					id: id ?? "",
-					name,
-					size: ["M"],
-					color: ['black'],
-					qty: 1,
-					price: regularPrice ?? 0,
-					img: images,
-					categoryId: categoryId
-				})
-			)
-	
-			router.push('/checkout')
-		}
+		dispatch(
+			addToCart({
+				id: id ?? "",
+				name,
+				size: ["M"],
+				color: ['black'],
+				qty: 1,
+				price: regularPrice ?? 0,
+				img: images,
+				categoryId: categoryId
+			})
+		)
+
+		router.push('/checkout')
+	}
 
 	const handleSizeSelect = (size: string): void => {
 		setSelectedSize(size);

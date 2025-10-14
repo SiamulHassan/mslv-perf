@@ -1,16 +1,18 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Flex } from '@/components/reusables';
 import { BillingDetails, YourOrder } from '@/components/checkout';
 import { useAddOrderPlacementMutation } from '@/store/services/commonApi';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/navigation';
+import { clearCart } from '@/store/slices/CartSlice';
 
 const CheckOutArea = () => {
 	const [addOrderPlacement, result] = useAddOrderPlacementMutation();
 	const [isLoading, setIsLoading] = useState(false);
 	const router = useRouter();
+	const dispatch = useDispatch();
 	const allCartData = useSelector((state: any) => state.cart);
 	const [cartCalc, setCartCalc] = useState<any>({
 		couponCode: null,
@@ -124,6 +126,7 @@ const CheckOutArea = () => {
 			const res = await addOrderPlacement(processedData).unwrap();
 			// console.log('ofder id::::', res);
 			// console.log('res', res);
+			dispatch(clearCart())
 			setIsLoading(false);
 			toast.success(res?.message, {
 				position: 'top-right',

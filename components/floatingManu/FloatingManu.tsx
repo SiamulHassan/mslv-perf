@@ -1,17 +1,13 @@
 'use client';
-import Link from 'next/link';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
 	FaFacebookMessenger,
 	FaWhatsapp,
-	FaPhoneAlt,
-	FaTimes,
 } from 'react-icons/fa';
 import { LuPlus } from 'react-icons/lu';
 
 const FloatingManu = () => {
 	const [open, setOpen] = useState(false);
-	console.log(open);
 
 	return (
 		<div className='fixed bottom-10 right-10 flex flex-col items-center gap-3 z-[1000] '>

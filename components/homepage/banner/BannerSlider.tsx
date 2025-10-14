@@ -1,12 +1,11 @@
 'use client';
-import React, { useRef } from 'react';
+import  { useRef } from 'react';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperCore from 'swiper';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import { useGetAllQuery } from '@/store/services/commonApi';
 import Link from 'next/link';
 
 const data = [{ img: './locals/b-1.jpg' }, { img: './locals/b-2.jpg' }];

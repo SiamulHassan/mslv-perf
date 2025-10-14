@@ -1,6 +1,6 @@
 // Updated ColorSidebar component with API integration
 'use client';
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import { Flex } from '../reusables';
 import { ChevronDown, Minus } from 'lucide-react';
 

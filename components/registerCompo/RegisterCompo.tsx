@@ -1,23 +1,33 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Flex, Forminput } from '@/components/reusables';
 import { FaFacebook } from 'react-icons/fa';
 import { TfiEmail } from 'react-icons/tfi';
 import Link from 'next/link';
 import { Bounce, toast } from 'react-toastify';
 import { useSignInMutation } from '@/store/services/commonApi';
+import { useRouter } from 'next/navigation';
 
 const RegisterCompo = () => {
 
-  const [signIn, { isLoading }] = useSignInMutation();
-  // ======== Form hook
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    password: '',
-    confirm: ''
-  });
+	const [signIn, { isLoading }] = useSignInMutation();
+	const router = useRouter();
+
+	// ======== Form hook
+	const [formData, setFormData] = useState({
+		name: '',
+		email: '',
+		phone: '',
+		password: '',
+		confirm: ''
+	});
+
+	useEffect(() => {
+		if (typeof window !== "undefined") {
+			const token = localStorage.getItem("token");
+			if (token) router.push('/profile');
+		}
+	}, []);
 
 	// ======== Form input
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,9 +35,9 @@ const RegisterCompo = () => {
 		setFormData(prev => ({ ...prev, [name]: value }));
 	};
 
-  // ======== Form submit 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+	// ======== Form submit 
+	const handleSubmit = async (e: React.FormEvent) => {
+		e.preventDefault();
 
 		try {
 			const res = await signIn(formData).unwrap();
@@ -84,20 +94,20 @@ const RegisterCompo = () => {
 					onChange={handleInputChange}
 				/>
 
-        <Forminput
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleInputChange}
-        />
-        <Forminput
-          type="string"
-          name="phone"
-          placeholder="Phone"
-          value={formData.phone}
-          onChange={handleInputChange}
-        />
+				<Forminput
+					type="email"
+					name="email"
+					placeholder="Email"
+					value={formData.email}
+					onChange={handleInputChange}
+				/>
+				<Forminput
+					type="string"
+					name="phone"
+					placeholder="Phone"
+					value={formData.phone}
+					onChange={handleInputChange}
+				/>
 
 				<Forminput
 					type='password'

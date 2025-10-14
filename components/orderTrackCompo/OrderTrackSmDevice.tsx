@@ -1,5 +1,4 @@
 import { orderTrackData } from '@/app/api/fakeApi/orderTracking'
-import React from 'react'
 import { Flex } from '../reusables'
 
 const OrderTrackSmDevice = ({ orderData }: any) => {

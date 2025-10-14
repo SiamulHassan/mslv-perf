@@ -1,10 +1,8 @@
 'use client';
-import React from 'react';
 
 import { BsArrowRight } from 'react-icons/bs';
 import { Flex, ProductCards } from '../reusables';
 import Link from 'next/link';
-import { useGetAllQuery } from '@/store/services/commonApi';
 
 type dataProps = {
 	link?: string;

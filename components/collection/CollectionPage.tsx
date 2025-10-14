@@ -1,4 +1,3 @@
-import React from 'react';
 import { ShopComponent } from '../shop-page';
 
 const CollectionPage = ({ data }: any) => {

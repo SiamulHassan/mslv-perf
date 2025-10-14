@@ -18,7 +18,7 @@ type ProductCardProps = {
 	discount?: number;
 	rating?: any;
 	regularPrice?: number;
-	sellPrice?: number;
+	sellPrice?: any;
 	gridColDesign?: string;
 	gridColExtraDesign?: string;
 	gridColBtnDesign?: any;
@@ -88,8 +88,8 @@ const ShopProductCard = ({
 						</Flex>
 						<img
 							title={name}
-							src={'/locals/t-shirt-2.jpg'}
-							// src={images?.[0] || "/locals/t-shirt-2.jpg"}
+							// src={'/locals/t-shirt-2.jpg'}
+							src={images?.[0] || "/locals/t-shirt-2.jpg"}
 							alt={name}
 							className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 						/>
@@ -122,7 +122,7 @@ const ShopProductCard = ({
 
 							{/* Price */}
 							<Flex className={`${gridColExtraDesign} items-center gap-2`}>
-								{sellPrice && (
+								{sellPrice < 1 && (
 									<SecondaryText className='font-medium line-through text-textGray'>
 										৳ {sellPrice.toFixed(2)}
 									</SecondaryText>
@@ -135,14 +135,12 @@ const ShopProductCard = ({
 					</div>
 				</Link>
 				{/* Buttons */}
-				<div className=''>
-					<CartButton
-						buttonColor={`${gridColBtnDesign} rounded-none bg-card-orderNowBtn hover:bg-card-addToCartBtn relative z-[300]`}
-						buttonName='Order Now'
-						hasIcon={true}
-						onClick={handleOrderNow}
-					/>
-				</div>
+				<CartButton
+					buttonColor={` rounded-none bg-card-orderNowBtn hover:bg-card-addToCartBtn relative z-[300]`}
+					buttonName='Order Now'
+					hasIcon={true}
+					onClick={handleOrderNow}
+				/>
 			</div>
 
 			{/* Render Modal Outside Link */}
