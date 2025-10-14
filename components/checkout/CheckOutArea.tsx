@@ -47,7 +47,8 @@ const CheckOutArea = () => {
 		if (!address.phone) {
 			newErrors.phone = 'Phone number is required';
 		} else if (!phoneRegex.test(address.phone)) {
-			newErrors.phone = 'Invalid phone number. Must be 11 digits and start with 01.';
+			newErrors.phone =
+				'Invalid phone number. Must be 11 digits and start with 01.';
 		}
 
 		if (!address.district) newErrors.district = 'District is required';
@@ -60,13 +61,12 @@ const CheckOutArea = () => {
 		return Object.keys(newErrors).length === 0;
 	};
 
-
 	const handleConfirm = async (e: any) => {
 		e.preventDefault();
 		setIsLoading(true);
 		// console.log('you clicked con');
 		if (!validateForm()) {
-			return setIsLoading(false)
+			return setIsLoading(false);
 		}
 
 		let processedData: any;
@@ -122,9 +122,9 @@ const CheckOutArea = () => {
 			}
 			// console.log('processed data::', processedData);
 			const res = await addOrderPlacement(processedData).unwrap();
-			console.log('ofder id::::', res);
-			console.log('res', res);
-			setIsLoading(false)
+			// console.log('ofder id::::', res);
+			// console.log('res', res);
+			setIsLoading(false);
 			toast.success(res?.message, {
 				position: 'top-right',
 				autoClose: 1000,
@@ -156,9 +156,6 @@ const CheckOutArea = () => {
 	}, []);
 	//
 	useEffect(() => {
-		if (result.isSuccess) {
-			toast.success('Order palcement successfull');
-		}
 		if (result.isError) {
 			toast.error('Error placing order');
 		}
