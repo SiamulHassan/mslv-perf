@@ -3,7 +3,7 @@ import TopCatCard from './TopCatCard';
 import Slider from 'react-slick';
 import Link from 'next/link';
 import { slugify } from '@/lib/slugify';
-import Marquee from "react-fast-marquee";
+import Marquee from 'react-fast-marquee';
 
 const TopCategories = ({ catData }: any) => {
 	const mapped = [...catData, ...catData, ...catData];
@@ -41,8 +41,8 @@ const TopCategories = ({ catData }: any) => {
 			<hr className='border-subHeader mb-6' />
 
 			<Marquee pauseOnHover={true}>
-				{mapped?.map((cat: any) => (
-					<div className='w-[300px] h-[200px] mx-2 cursor-pointer'>
+				{mapped?.map((cat: any, index: number) => (
+					<div className='w-[300px] h-[200px] mx-2 cursor-pointer' key={index}>
 						<Link
 							href={`/category/${slugify(cat?.name)}_${cat?.id}`}
 							key={cat?.id}

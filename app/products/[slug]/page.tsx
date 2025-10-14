@@ -3,7 +3,7 @@ import Layout from '@/components/layout/Layout';
 import SingleProduct from '@/components/single-product/SingleProduct';
 import { getAProduct } from '@/lib/ssr/getProduct';
 import { Metadata, ResolvingMetadata } from 'next';
-import React from 'react';
+
 
 export async function generateMetadata(
 	{ params }: any,
