@@ -24,6 +24,7 @@ const MobileNav = ({ scrolled, catData }: MobileNavProps) => {
 	const [suggestions, setSuggestions] = useState<any[]>([]);
 
 	const CartSliceData = useSelector((state: any) => state.cart);
+	const WishlistSliceData = useSelector((state: any) => state.wishlist);
 
 	const router = useRouter();
 
@@ -70,9 +71,6 @@ const MobileNav = ({ scrolled, catData }: MobileNavProps) => {
 									<LogoDark height={45} width={245} />
 								</Link>
 							</div>
-							{/* <Flex className='items-end gap-2 justify-self-end'>
-										<PiShoppingCartLight className='text-[32px] text-secondaryColor' />
-									</Flex> */}
 						</nav>
 					</div>
 
@@ -86,14 +84,6 @@ const MobileNav = ({ scrolled, catData }: MobileNavProps) => {
 									isMobile={true}
 								/>
 							</Sidebar>
-
-							{/* <Link href={'/sing-in'} className='inline-block py-1'>
-									<TextBase
-										className={`uppercase text-black hover:text-secondaryColor font-bold`}
-									>
-										Sign In
-									</TextBase>
-								</Link> */}
 						</Container>
 					</div>
 				</div>
@@ -135,7 +125,7 @@ const MobileNav = ({ scrolled, catData }: MobileNavProps) => {
 									className='relative'
 								>
 									<Badge>
-										{CartSliceData?.totalItems}
+										{WishlistSliceData?.totalItems}
 									</Badge>
 									<FiHeart className='w-[22px] h-[22px] text-black' />
 								</Link>
