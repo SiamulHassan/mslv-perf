@@ -3,8 +3,9 @@ import React, { useEffect } from 'react'
 import { PrivacyPolicyCard } from '@/components/reusables'
 import { privacyPolicies } from '@/app/api/fakeApi/privacyPolicy'
 import Aos from 'aos'
+import parse from 'html-react-parser'
 
-const PrivacyPolicyTop4 = () => {
+const PrivacyPolicyTop4 = ({data}:any) => {
   useEffect(() => {
 			Aos.init({
 				duration: 700,
@@ -13,7 +14,7 @@ const PrivacyPolicyTop4 = () => {
 			Aos.refresh() // ensures it re-checks DOM
 		}, [])
   return (
-    <PrivacyPolicyCard data-aos="fade-up" privacyPolicyContent={privacyPolicies?.privacy_policy_section.point_2} iconColor='text-[#fe766a]' className='shadow-xl mt-15 lg:mt-0' />
+    <PrivacyPolicyCard data-aos="fade-up" privacyPolicyContent={parse(data?.storeInfo2)} iconColor='text-[#fe766a]' className='shadow-xl mt-15 lg:mt-0' />
   )
 }
 

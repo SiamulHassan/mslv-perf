@@ -2,7 +2,7 @@ import React from 'react'
 import { RiDoubleQuotesL } from "react-icons/ri";
 
 type Props = {
-  privacyPolicyContent: string;
+  privacyPolicyContent: any;
   iconColor: string;
   className?: string;
 }
