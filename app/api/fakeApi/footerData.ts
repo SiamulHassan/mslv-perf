@@ -31,17 +31,17 @@ export const footerSections: FooterSection[] = [
 			{ label: 'Refund & Returns Policy', href: '/return-policy' },
 		],
 	},
-	{
-		title: 'SOCIAL LINKS',
-		links: [
-			{ label: 'Facebook', href: 'https://facebook.com' },
-			{ label: 'Youtube', href: 'https://youtube.com' },
-			{ label: 'Tiktok', href: 'https://tiktok.com' },
-			{ label: 'LinkedIn', href: 'https://linkedin.com' },
-			{ label: 'Instagram', href: 'https://instagram.com' },
-			{ label: 'Threads', href: 'https://threads.net' },
-		],
-	},
+	// {
+	// 	title: 'SOCIAL LINKS',
+	// 	links: [
+	// 		{ label: 'Facebook', href: 'https://facebook.com' },
+	// 		{ label: 'Youtube', href: 'https://youtube.com' },
+	// 		{ label: 'Tiktok', href: 'https://tiktok.com' },
+	// 		{ label: 'LinkedIn', href: 'https://linkedin.com' },
+	// 		{ label: 'Instagram', href: 'https://instagram.com' },
+	// 		{ label: 'Threads', href: 'https://threads.net' },
+	// 	],
+	// },
 	{
 		title: 'USEFUL LINKS',
 		links: [

@@ -183,10 +183,10 @@ const ColorSidebar = ({
 
 	// Apply filters function
 	const applyFilters = () => {
-		console.log('Applying filters:', {
-			selectedFilters,
-			priceRange,
-		});
+		// console.log('Applying filters:', {
+		// 	selectedFilters,
+		// 	priceRange,
+		// });
 		fetchFilteredProducts(1); // Reset to page 1 when applying filters
 	};
 
