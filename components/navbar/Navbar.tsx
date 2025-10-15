@@ -7,10 +7,7 @@ import Header from './secondaryNav/HeaderNav';
 
 const Navbar = ({ catData }: any) => {
 	const [scrolled, setScrolled] = useState(false);
-	const [showCart, setShowCart] = useState(false);
-	const [searchVal, setSearchVal] = useState('');
-	const handleSearch = () => { };
-	const router = useRouter();
+
 	useEffect(() => {
 		const onScroll = () => setScrolled(window?.scrollY > 240);
 		window.addEventListener('scroll', onScroll);
@@ -20,13 +17,9 @@ const Navbar = ({ catData }: any) => {
 	return (
 		<>
 			<nav className='hidden w-full lg:flex flex-col bg-mainHeader py-6'>
-				{/* <NavMiddle /> */}
 				<Container>
 					<NavMiddle />
 				</Container>
-
-				{/* <NavLists /> */}
-				{/* search in responsive */}
 			</nav>
 
 			{/* if scrolled : Desktop  */}
@@ -35,11 +28,6 @@ const Navbar = ({ catData }: any) => {
 					}`}
 			>
 				{/* version 1 -- not like them */}
-				{/* <div>
-					<Container>
-						<NavMiddle />
-					</Container>
-				</div> */}
 				<nav className='bg-mainHeader'>
 					<Container>
 						<Header scrolled={scrolled} catData={catData}/>
@@ -54,7 +42,7 @@ const Navbar = ({ catData }: any) => {
 
 			{/* if scrolled: Mobile  */}
 			<div
-				className={`block lg:hidden fixed left-0 w-full z-50 transition-all duration-300 ease-in-out bg-white shadow-lg ${scrolled ? 'top-0' : 'top-[-180px]'
+				className={`block lg:hidden fixed left-0 w-full z-50  duration-300 ease-in-out bg-white shadow-lg ${scrolled ? 'top-0' : 'top-[-180px]'
 					}`}
 			>
 				<div>
