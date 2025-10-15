@@ -50,7 +50,7 @@ const Footer = () => {
         {/* Top */}
         <FooterTop />
 
-        {/* Middle */}
+        {/* Middle. */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 py-8 border-b border-t border-gray-400">
           {allFooterSections.map((section, i) => (
             <FooterColumn key={i} section={section} />
