@@ -27,6 +27,7 @@ type ProductCardProps = {
 	ratingCount?: any;
 	size?: any;
 	color?: any;
+	sizeChart?: any;
 };
 
 const ShopProductCard = ({
@@ -44,7 +45,7 @@ const ShopProductCard = ({
 
 	ratingAverage,
 	ratingCount,
-
+sizeChart,
 	size,
 	color,
 }: ProductCardProps) => {
@@ -167,8 +168,20 @@ const ShopProductCard = ({
 						discount={discount}
 						regularPrice={regularPrice}
 						sellPrice={sellPrice}
-						rating={rating}
+			
 						setIsOpen={setIsOpen}
+						
+					
+						
+			
+						// rating={rating}
+						
+				
+						ratingAverage={ratingAverage}
+						ratingCount={ratingCount}
+						size={size}
+						color={color}
+						sizeChart={sizeChart}
 					/>
 				</Modal>
 			)}

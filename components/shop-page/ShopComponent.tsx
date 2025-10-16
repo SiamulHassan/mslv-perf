@@ -178,6 +178,7 @@ const ShopComponent = ({ allProductsData = [], filters }: Props) => {
 										size={item.size}
 										color={item.color}
 										id={item.id}
+										sizeChart={item.sizeChart}
 										gridColDesign={
 											viewMode === 'grid'
 												? 'flex-col sm:w-fit'
