@@ -4,7 +4,6 @@ import SingleProduct from '@/components/single-product/SingleProduct';
 import { getAProduct } from '@/lib/ssr/getProduct';
 import { Metadata, ResolvingMetadata } from 'next';
 
-
 export async function generateMetadata(
 	{ params }: any,
 	parent: ResolvingMetadata
@@ -21,7 +20,7 @@ export async function generateMetadata(
 	return {
 		title: metaData?.title || productData?.name,
 		description: metaData?.description || productData?.description,
-			// images: [productData?.images: projectData?.image ? [projectData.image] : ['/seo-image.jpg'],, ...previousImages],
+		// images: [productData?.images: projectData?.image ? [projectData.image] : ['/seo-image.jpg'],, ...previousImages],
 
 		openGraph: {
 			title: metaData?.title || productData?.name,
@@ -34,17 +33,29 @@ export async function generateMetadata(
 		},
 	};
 }
-
-const SingleProductPage = async ({ params }: any) => {
+export default async function SingleProductPage({ params }: any) {
 	const { slug } = params;
 	const productMetaData = await getAProduct(slug);
+
 	return (
 		<Layout>
 			<Container className='pt-10 mb-section'>
-				<SingleProduct data={productMetaData} />
+				{/* ✅ Pass SSR data to client */}
+				<SingleProduct slug={slug} productMetaData={productMetaData} />
 			</Container>
 		</Layout>
 	);
-};
+}
+// const SingleProductPage = async ({ params }: any) => {
+// 	const { slug } = params;
+// 	// const productMetaData = await getAProduct(slug);
+// 	return (
+// 		<Layout>
+// 			<Container className='pt-10 mb-section'>
+// 				<SingleProduct slug={slug} />
+// 			</Container>
+// 		</Layout>
+// 	);
+// };
 
-export default SingleProductPage;
+// export default SingleProductPage;

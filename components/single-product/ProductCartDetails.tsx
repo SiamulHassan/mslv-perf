@@ -117,10 +117,10 @@ const ProductCartDetails = ({ data }: any) => {
 									</span>
 								</div>
 								<span className='text-sm text-textGray'>
-									{data?.ratingAverage ?? '0'} (
-									{data?.ratingCount ?? 0})
-									{/* {data?.ratingAverage?.toFixed?.(2) ?? '0.00'} (
+									{/* {data?.ratingAverage ?? '0'} (
 									{data?.ratingCount ?? 0}) */}
+									{data?.ratingAverage?.toFixed?.(2) ?? '0.00'} (
+									{data?.ratingCount ?? 0})
 								</span>
 							</div>
 							{/* {renderStars(4)} */}
