@@ -9,7 +9,7 @@ import { toast } from 'react-toastify';
 const OrderTrackCompo = () => {
 	const params = useSearchParams();
 	const initialOrderId = params?.get('orderId') || ''; // ✅ Safe access
-	console.log('order id after redirect:', initialOrderId)
+	console.log('order id after redirect:', initialOrderId);
 	const [form, setForm] = useState({ orderId: initialOrderId });
 	const [orderData, setOrderData] = useState<any>(null);
 
@@ -23,7 +23,7 @@ const OrderTrackCompo = () => {
 		{ path: 'orders', id: form.orderId },
 		{ skip: !form.orderId }
 	);
-
+	console.log('order data:', orderTrack);
 	useEffect(() => {
 		if (orderTrack?.order) {
 			setOrderData(orderTrack.order);
