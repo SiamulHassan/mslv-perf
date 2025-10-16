@@ -7,15 +7,15 @@ import Link from 'next/link';
 type dataProps = {
 	link?: string;
 	data?: any[];
-	item?:any
+	item?: any;
 };
-const HomePageProducts = ({ data, link,item }: dataProps) => {
+const HomePageProducts = ({ data, link, item }: dataProps) => {
 	// const collectionProducts = useGetAllQuery({
 	// 	path: 'products',
 	// 	filters: { collectionName: item?.name },
 	// });
-	// console.log('all products of the colelctin::', collectionProducts);
-	
+	// console.log('all products of the data::', data);
+
 	return (
 		<>
 			<div className='grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6'>
@@ -26,10 +26,14 @@ const HomePageProducts = ({ data, link,item }: dataProps) => {
 						name={item.name}
 						images={item.images}
 						discount={item?.discount}
-						rating={item.rating}
+						ratingAverage={item.ratingAverage ?? 0} // ✅ pass correct field
+						ratingCount={item.ratingCount ?? 0} // ✅ pass correct field
 						regularPrice={item.regularPrice}
 						sellPrice={item.sellPrice}
 						categoryId={item.categoryId}
+						size={item.size}
+						color={item.color}
+						item={item}
 					/>
 				))}
 			</div>

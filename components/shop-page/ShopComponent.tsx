@@ -50,7 +50,7 @@ const ShopComponent = ({ allProductsData = [], filters }: Props) => {
 
 		setProducts(filtered);
 		setTotalProducts(filtered.length);
-	}, [selectedFilters, priceRange, allProductsData,filters]);
+	}, [selectedFilters, priceRange, allProductsData, filters]);
 
 	// ✅ Always render filtered list if priceRange or filters applied
 	const isFilterApplied =
@@ -63,6 +63,19 @@ const ShopComponent = ({ allProductsData = [], filters }: Props) => {
 	return (
 		<div className='grid grid-cols-1 lg:grid-cols-[260px_minmax(375px,_1fr)] gap-x-4 mt-8'>
 			<div className='w-full h-full hidden lg:block'>
+				{/* <ShopPageSidebar
+					priceRange={priceRange}
+					setPriceRange={setPriceRange}
+					isLoading={isLoading}
+					setIsLoading={setIsLoading}
+					selectedFilters={selectedFilters}
+					setSelectedFilters={setSelectedFilters}
+					products={products}
+					setProducts={setProducts}
+					totalProducts={totalProducts}
+					setTotalProducts={setTotalProducts}
+					filters={filters}
+				/> */}
 				<ShopPageSidebar
 					priceRange={priceRange}
 					setPriceRange={setPriceRange}
@@ -138,15 +151,20 @@ const ShopComponent = ({ allProductsData = [], filters }: Props) => {
 						{displayProducts.length > 0 ? (
 							displayProducts.map((item: any) => (
 								<ShopProductCard
-									key={item.id}
-									id={item.id}
 									name={item.name}
 									images={item.images}
-									discount={item.discount}
-									rating={item.rating}
+									discount={item?.discount}
+									ratingAverage={item.ratingAverage ?? 0} // ✅ pass correct field
+									ratingCount={item.ratingCount ?? 0} // ✅ pass correct field
 									regularPrice={item.regularPrice}
 									sellPrice={item.sellPrice}
 									categoryId={item.categoryId}
+									size={item.size}
+									color={item.color}
+									key={item.id}
+									id={item.id}
+									// rating={item.rating}
+
 									gridColDesign={
 										viewMode === 'grid'
 											? 'flex-col sm:w-fit'
