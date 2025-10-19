@@ -15,7 +15,7 @@ export default async function Home() {
 	const res = await getAll({ path: 'collections' });
 	const categories = await getAll({
 		path: 'categories',
-		filters: { type: 'parent' },
+		// filters: { type: 'parent' },
 	});
 	const homeBannerData = await getAll({ path: 'home-banners' });
 	// console.log('categories', categories);
