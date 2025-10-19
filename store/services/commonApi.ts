@@ -578,6 +578,7 @@ export const commonApi = mainApi.injectEndpoints({
 			}),
 			invalidatesTags: (result, error, { path, id, invalidate = [] }: any) => [
 				path,
+				'User',
 				...invalidate,
 			],
 		}),
