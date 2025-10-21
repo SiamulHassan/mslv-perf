@@ -27,7 +27,7 @@ const CategoryBadges = ({
 					<span className={`p-2 bg-white ${iconColor}`}>{icon}</span>
 				</Flex>
 			</div>
-
+			{/* border */}
 			<p className={`mt-1 mb-4 w-full h-[2px] ${className}`}></p>
 		</>
 	);
