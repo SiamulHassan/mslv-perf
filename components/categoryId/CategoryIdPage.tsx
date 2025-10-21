@@ -99,7 +99,7 @@ const CategoryIdPage = ({ allProductsData = [] }: Props) => {
 				<div>
 					<CategoryBadges
 						className='bg-arrivalPageTag'
-						iconColor='text-arrivalPageTag'
+						// iconColor='text-arrivalPageTag'
 						label={'New Arrivals'}
 						icon={<CgNotes />}
 					/>
