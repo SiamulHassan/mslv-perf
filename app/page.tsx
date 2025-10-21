@@ -31,8 +31,9 @@ export default async function Home() {
 					{res?.map((item: any) => (
 						<section key={item.id}>
 							<CategoryBadges
-								className='bg-newArrivalBtn'
-								iconColor='text-newArrivalBtn'
+								className=''
+								// className='bg-newArrivalBtn'
+								// iconColor='text-newArrivalBtn'
 								label={item.name}
 								icon={<CgNotes />}
 							/>
