@@ -21,7 +21,7 @@ const ProductCartInfos = ({ data }: ProductCartInfosProps) => {
 		() => data?.specifications ?? productCartDescription.product.specifications,
 		[data]
 	);
-	// console.log('description of the:::', description);
+
 	return (
 		<>
 			<Flex className='justify-center border-t border-b border-[#dbdbdb] mt-10'>

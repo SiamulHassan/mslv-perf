@@ -13,14 +13,14 @@ type GetAllProps = {
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND;
 
 async function getAll({
-	limit = 9999,
+	limit = 10,
 	sort = '-createdAt',
 	status = 'published',
 	path,
 	page = 1,
 	categoryId = '',
 	subCategoryId = '',
-	filters=''
+	filters = '',
 }: GetAllProps) {
 	const token = process.env.NEXT_PUBLIC_TOKEN;
 
@@ -39,14 +39,14 @@ async function getAll({
 		categoryId,
 		subCategoryId,
 		page: page.toString(),
-		...filters
+		...filters,
 	});
 
-	// 
+	//
 	queryParams.append('status', 'published');
 
 	const api = `${BASE_URL}/${path}?${queryParams.toString()}`;
-	// console.log('api::', api); // Debug log to see 
+	// console.log('api::', api); // Debug log to see
 	const res = await fetch(api, {
 		method: 'GET',
 		next: { revalidate: 60 }, // ISR with 60-second revalidation

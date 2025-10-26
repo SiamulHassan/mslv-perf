@@ -23,6 +23,12 @@ type ProductCardProps = {
 	gridColExtraDesign?: string;
 	gridColBtnDesign?: any;
 	categoryId?: string;
+	ratingAverage?: any;
+	ratingCount?: any;
+	size?: any;
+	color?: any;
+	sizeChart?: any;
+	viewMode?: any;
 };
 
 const ShopProductCard = ({
@@ -37,6 +43,12 @@ const ShopProductCard = ({
 	gridColExtraDesign,
 	gridColBtnDesign,
 	categoryId,
+	viewMode,
+	ratingAverage,
+	ratingCount,
+	sizeChart,
+	size,
+	color,
 }: ProductCardProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const dispatch = useDispatch();
@@ -89,58 +101,71 @@ const ShopProductCard = ({
 						<img
 							title={name}
 							// src={'/locals/t-shirt-2.jpg'}
-							src={images?.[0] || "/locals/t-shirt-2.jpg"}
+							src={images?.[0] || '/locals/t-shirt-2.jpg'}
 							alt={name}
 							className='w-full sm:w-[400px] h-[300px] bg-gray-200 object-cover'
 						/>
 					</div>
 
 					{/* Product Info */}
-					<div className='font-primaryFont '>
-						<div className='p-4'>
-							<SecondaryHeading
-								className={`${gridColExtraDesign} line-clamp-2 h-[54px] font-medium`}
-							>
-								{name}
-							</SecondaryHeading>
-
-							{/* Rating */}
-							<Flex
-								className={`${gridColExtraDesign} items-center gap-1 text-yellow-500 text-sm my-2`}
-							>
-								{Array.from({ length: 5 }).map((_, i) => (
-									<BiStar
-										key={i}
-										size={16}
-										className={
-											i < Math.floor(3.5) ? 'fill-yellow-500' : 'text-gray-300'
-										}
-									/>
-								))}
-								<span className='text-textGray ml-2'>({3.5?.toFixed(1)})</span>
-							</Flex>
-
-							{/* Price */}
-							<Flex className={`${gridColExtraDesign} items-center gap-2`}>
-								{sellPrice < 1 && (
-									<SecondaryText className='font-medium line-through text-textGray'>
-										৳ {sellPrice.toFixed(2)}
-									</SecondaryText>
-								)}
-								<SecondaryHeading className='text-primaryText font-semibold'>
-									৳ {regularPrice?.toFixed(2)}
+					<div className='w-full flex flex-col justify-between'>
+						<div className='font-primaryFont w-full pl-4 lg:pl-10'>
+							<div className='p-4'>
+								<SecondaryHeading
+									className={`${gridColExtraDesign} line-clamp-2 h-[54px] font-medium`}
+								>
+									{name}
 								</SecondaryHeading>
-							</Flex>
+
+								{/* Rating */}
+								<Flex
+									className={`justify-center ${
+										viewMode == 'grid'
+											? 'md:justify-center'
+											: 'md:justify-start'
+									} items-center gap-[2px] text-yellow-500 text-sm my-2`}
+								>
+									{Array.from({ length: 5 }).map((_, i) => (
+										<BiStar
+											key={i}
+											size={22}
+											className={
+												i < Math.round(ratingAverage ?? 0)
+													? 'fill-yellow-500'
+													: 'text-textGray'
+											}
+										/>
+									))}
+									<span className='text-textGray ml-2'>
+										({(ratingAverage ?? 0).toFixed(1)}
+										{ratingCount ? `, ${ratingCount}` : ''})
+									</span>
+								</Flex>
+
+								{/* Price */}
+								<Flex className={`${gridColExtraDesign} items-center gap-2`}>
+									{sellPrice < 1 && (
+										<SecondaryText className='font-medium line-through text-textGray'>
+											৳ {sellPrice.toFixed(2)}
+										</SecondaryText>
+									)}
+									<SecondaryHeading className='text-primaryText font-semibold'>
+										৳ {regularPrice?.toFixed(2)}
+									</SecondaryHeading>
+								</Flex>
+							</div>
+						</div>
+						<div className='w-full'>
+							<CartButton
+								buttonColor={`w-full rounded-none bg-card-orderNowBtn hover:bg-card-addToCartBtn relative z-[300]`}
+								buttonName='Order Now'
+								hasIcon={true}
+								onClick={handleOrderNow}
+							/>
 						</div>
 					</div>
 				</Link>
 				{/* Buttons */}
-				<CartButton
-					buttonColor={` rounded-none bg-card-orderNowBtn hover:bg-card-addToCartBtn relative z-[300]`}
-					buttonName='Order Now'
-					hasIcon={true}
-					onClick={handleOrderNow}
-				/>
 			</div>
 
 			{/* Render Modal Outside Link */}
@@ -154,8 +179,14 @@ const ShopProductCard = ({
 						discount={discount}
 						regularPrice={regularPrice}
 						sellPrice={sellPrice}
-						rating={rating}
 						setIsOpen={setIsOpen}
+						// rating={rating}
+
+						ratingAverage={ratingAverage}
+						ratingCount={ratingCount}
+						size={size}
+						color={color}
+						sizeChart={sizeChart}
 					/>
 				</Modal>
 			)}

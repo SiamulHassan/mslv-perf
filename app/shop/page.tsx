@@ -5,13 +5,11 @@ import getAll from '@/lib/ssr/getAll';
 import { ShopComponent } from '@/components/shop-page';
 
 const ShopPage = async () => {
-	const allProductsData = await getAll({ path: 'products' });
-	// console.log('products:::', allProductsData);
-	// pul
+	const allProductsData = await getAll({ path: 'products', limit: 25 });
 	return (
 		<Layout>
 			<Container>
-				<ShopComponent allProductsData={allProductsData.doc} />
+				<ShopComponent allProductsData={allProductsData?.doc} />
 			</Container>
 		</Layout>
 	);

@@ -7,7 +7,7 @@ import { useGetAllQuery, useGetByIdQuery } from '@/store/services/commonApi';
 // const data = [...cartData['New Arrivals'], ...cartData['Upcoming Stock']];
 
 const ProductPageRelated = ({ id }: any) => {
-	// console.log('produt id::::::::', id);
+
 	const { data, isLoading } = useGetByIdQuery({
 		path: 'products/related',
 		id: id,
@@ -27,7 +27,7 @@ const ProductPageRelated = ({ id }: any) => {
 				)}
 			</section>
 		);
-	// console.log('related products::', data);
+	
 	return (
 		<section className='mt-10'>
 			<h1 className='text-2xl font-bold text-[#00000099] pb-2 border-b-2 border-[#00000088]'>

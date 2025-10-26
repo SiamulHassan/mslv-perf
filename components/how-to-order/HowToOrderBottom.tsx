@@ -7,7 +7,8 @@ type Props = {
 const HowToOrderBottom = ({howToOrderInfo}: Props) => {
   return (
     <section className='pb-20'>
-      <div className='lg:w-[600px] ml-[300px]'>
+      <div className='px-6 lg:px-60'>
+      {/* <div className='lg:w-[600px] md:ml-[300px]'> */}
         {parse(howToOrderInfo)}
       </div>
     </section>

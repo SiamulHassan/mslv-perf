@@ -15,7 +15,7 @@ const MainCategory = ({
 	toggleExpand,
 	pagetype,
 }: any) => {
-	// console.log('parent:', parents);
+	
 	return (
 		<ul
 			className={`w-full ${
@@ -51,11 +51,14 @@ const MainCategory = ({
 											<parent.icon size={18} className='text-red-500' />
 										)} */}
 
-									{/* <Link href={`/${slugify(parent?.name)}`}> */}
-									<PrimaryText className='font-light lg:text-sm xl:text-base'>
-										{parent?.name}
-									</PrimaryText>
-									{/* </Link> */}
+									<Link
+										href={`/categories/${slugify(parent?.name)}_${parent?.id}`}
+										className='block'
+									>
+										<PrimaryText className='font-light lg:text-sm xl:text-base'>
+											{parent?.name}
+										</PrimaryText>
+									</Link>
 								</div>
 							) : (
 								<Link

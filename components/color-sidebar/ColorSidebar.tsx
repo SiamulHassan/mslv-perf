@@ -137,9 +137,8 @@ const ColorSidebar = ({
 	// const [currentPage, setCurrentPage] = useState(1);
 	// const [totalPages, setTotalPages] = useState(0);
 	// API call function
-	// console.log('filtered products api clll state::', products);
 	const fetchFilteredProducts = async (page: number = 1) => {
-		  if (isLoading) return;
+		if (isLoading) return;
 		setIsLoading(true);
 		try {
 			const params = new URLSearchParams();
@@ -165,25 +164,27 @@ const ColorSidebar = ({
 					params.append(key, String(value));
 				}
 			});
-			// console.log(
-			// 	'api filter:',
-			// 	`${process.env.NEXT_PUBLIC_BACKEND}/products?${params.toString()}`
-			// );
+			
 			const response = await fetch(
 				`${process.env.NEXT_PUBLIC_BACKEND}/products?${params.toString()}`
 			);
 			const data: FilterResponse = await response.json();
-			// console.log('filtered products api clll before state::', data);
-			if (data.success) {
-				setProducts(data.doc);
-				setTotalProducts(data.totalDocs);
-				// setCurrentPage(data.currentPage);
-				// setTotalPages(data.totalPages);
+			
+			// if (data.success) {
+			// 	setProducts(data.doc);
+			// 	setTotalProducts(data.totalDocs);
+			// 	// setCurrentPage(data.currentPage);
+			// 	// setTotalPages(data.totalPages);
 
-				// Call callback if provided
-				if (onProductsUpdate) {
-					onProductsUpdate(data);
-				}
+			// 	// Call callback if provided
+			// 	if (onProductsUpdate) {
+			// 		onProductsUpdate(data);
+			// 	}
+			// }
+			if (data.success) {
+				setProducts([...data.doc]); // ✅ force rerender
+				setTotalProducts(data.totalDocs ?? data.doc?.length ?? 0);
+				if (onProductsUpdate) onProductsUpdate(data);
 			}
 		} catch (error) {
 			console.error('Error fetching products:', error);
@@ -194,10 +195,7 @@ const ColorSidebar = ({
 
 	// Apply filters function
 	const applyFilters = () => {
-		// console.log('Applying filters:', {
-		// 	selectedFilters,
-		// 	priceRange,
-		// });
+		
 		fetchFilteredProducts(1); // Reset to page 1 when applying filters
 	};
 
@@ -216,7 +214,7 @@ const ColorSidebar = ({
 	}, []);
 
 	const toggleFilter = (category: string, value: string) => {
-		// console.log('Toggle filter:', category, value);
+		
 		setSelectedFilters((prev: any) => {
 			const current = prev[category] || [];
 			const exists = current.includes(value);
@@ -275,47 +273,54 @@ const PriceRangeDisplay = () => {
 	const { priceRange, updatePriceRange, selectedFilters, clearAll, isLoading } =
 		useNavContext();
 
-		console.log('priceRange', isLoading);
 	const [open, setOpen] = useState(true);
 	const [minValue, setMinValue] = useState(349);
 	const [maxValue, setMaxValue] = useState(5549);
+	const [typingTimeout, setTypingTimeout] = useState<NodeJS.Timeout | null>(
+		null
+	);
 
 	const minLimit = 100;
 	const maxLimit = 10000;
 
-	// Sync local state with context
+	// ✅ keep local state synced with context, but not during active typing
 	useEffect(() => {
-		if (!priceRange) return; // 👈 don’t run if missing
-		setMinValue(parseInt(priceRange.min || '100'));
-		setMaxValue(parseInt(priceRange.max || '5549'));
-	}, [priceRange]);
+		if (!priceRange) return;
+		setMinValue(parseInt(priceRange.min || '0'));
+		setMaxValue(parseInt(priceRange.max || '9999999'));
+	}, [priceRange.min, priceRange.max]);
+
+	const debounceUpdate = (min: number, max: number) => {
+		if (typingTimeout) clearTimeout(typingTimeout);
+		const timeout = setTimeout(() => {
+			updatePriceRange(min.toString(), max.toString());
+		}, 600);
+		setTypingTimeout(timeout);
+	};
 
 	const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		const value = Math.min(parseInt(e.target.value), maxValue - 1);
+		const value = Math.min(parseInt(e.target.value || '0'), maxValue - 1);
 		setMinValue(value);
-		updatePriceRange(value.toString(), maxValue.toString());
+		debounceUpdate(value, maxValue);
 	};
 
 	const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		const value = Math.max(parseInt(e.target.value), minValue + 1);
+		const value = Math.max(parseInt(e.target.value || '0'), minValue + 1);
 		setMaxValue(value);
-		updatePriceRange(minValue.toString(), value.toString());
+		debounceUpdate(minValue, value);
 	};
-
-	// Calculate active filter count
-	const activeFilterCount = Object.values(selectedFilters).reduce(
-		(acc, filters) => acc + filters.length,
-		0
-	);
 
 	const getTrackStyle = () => {
 		const minPercent = ((minValue - minLimit) / (maxLimit - minLimit)) * 100;
 		const maxPercent = ((maxValue - minLimit) / (maxLimit - minLimit)) * 100;
-		return {
-			left: `${minPercent}%`,
-			width: `${maxPercent - minPercent}%`,
-		};
+		return { left: `${minPercent}%`, width: `${maxPercent - minPercent}%` };
 	};
+
+	// active filter count
+	const activeFilterCount = Object.values(selectedFilters).reduce(
+		(acc, filters) => acc + filters.length,
+		0
+	);
 
 	return (
 		<>
@@ -335,7 +340,7 @@ const PriceRangeDisplay = () => {
 					<button
 						onClick={clearAll}
 						disabled={isLoading}
-						className={`px-2 text-sm font-normal text-[#00000099] bg-[#00000033] cursor-pointer hover:bg-[#00000055] transition-colors ${
+						className={`px-2 text-sm font-normal text-[#00000099] bg-[#00000033] hover:bg-[#00000055] transition-colors ${
 							isLoading ? 'opacity-50 cursor-not-allowed' : ''
 						}`}
 					>
@@ -354,7 +359,7 @@ const PriceRangeDisplay = () => {
 				</div>
 
 				{open && (
-					<div className=''>
+					<div>
 						<div className='dual-range-container my-[10px]'>
 							<div className='dual-range-track' style={getTrackStyle()}></div>
 							<input
@@ -384,11 +389,7 @@ const PriceRangeDisplay = () => {
 								type='number'
 								min={minLimit}
 								max={maxValue - 1}
-								onChange={e => {
-									const value = Math.min(Number(e.target.value), maxValue - 1);
-									setMinValue(value);
-									updatePriceRange(value.toString(), maxValue.toString());
-								}}
+								onChange={handleMinChange}
 								disabled={isLoading}
 								className='text-center w-[60px] border border-[#00000044] text-sm rounded-sm disabled:opacity-50'
 							/>
@@ -398,11 +399,7 @@ const PriceRangeDisplay = () => {
 								type='number'
 								min={minValue + 1}
 								max={maxLimit}
-								onChange={e => {
-									const value = Math.max(Number(e.target.value), minValue + 1);
-									setMaxValue(value);
-									updatePriceRange(minValue.toString(), value.toString());
-								}}
+								onChange={handleMaxChange}
 								disabled={isLoading}
 								className='text-center w-[60px] border border-[#00000044] text-sm rounded-sm disabled:opacity-50'
 							/>
@@ -417,7 +414,7 @@ const PriceRangeDisplay = () => {
 // Updated ColorFilter with better visual feedback
 const ColorFilter = () => {
 	const colorsData = useGetAllQuery({ path: 'products/product-colors' });
-	// console.log('colorsDat::::', colorsData)
+
 	const [open, setOpen] = useState(true);
 	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 
@@ -503,7 +500,7 @@ const ColorFilter = () => {
 // Keep existing SizeFilter component with similar updates...
 const SizeFilter = () => {
 	const sizesData: any = useGetAllQuery({ path: 'products/product-sizes' });
-	// console.log('sizes rsData:', sizesData);
+	
 	const [open, setOpen] = useState(true);
 	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 

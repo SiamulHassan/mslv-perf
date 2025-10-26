@@ -16,7 +16,6 @@ const FooterBottom = () => {
 		  )[0]
 		: null;
 
-	// console.log('Latest social settings:', latestSetting);
 
 	// ✅ Build icons directly from backend data
 	const icons = [

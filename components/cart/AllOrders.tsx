@@ -17,7 +17,7 @@ const AllWishList = () => {
 	};
 
 	const allCartData = useSelector((state: any) => state.cart);
-	// console.log('allCartData', allCartData);
+
 
 	const handleDelete = () => {
 		if (selectAll) {

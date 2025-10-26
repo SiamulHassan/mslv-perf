@@ -33,12 +33,11 @@ const YourOrder = ({
 	cartCalc,
 	ispiner
 }: YourOrderProps) => {
-	// const [addCoupon] = useAddCouponMutation()
 
 	const [addCoupon, { isLoading }] = usePostMutation();
 
 	const cartData = useSelector((state: any) => state.cart);
-	// console.log(cartData);
+
 	const handleApplyCoupon = async (e: any) => {
 		e.preventDefault();
 		if (!cuponData.coupon) return;
@@ -50,8 +49,6 @@ const YourOrder = ({
 				items: cartData.items,
 			},
 		});
-		// console.log('res::::::', res);
-		// console.log('res discount::::::', res.discount);
 		setCartCalc({
 			discount: res?.data?.discount,
 			total: res.data.total,

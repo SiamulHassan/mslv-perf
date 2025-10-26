@@ -40,7 +40,7 @@ function Stars({
 export default function ReviewsTab({ product }: { product: any }) {
 	//
 	const [id, setId] = useState('');
-	// console.log('user id:::', id);
+	
 	const productId = product?.id;
 	const { data, isLoading, isError } = useGetProductReviewsQuery(
 		{ productId, page: 1, limit: 10 },

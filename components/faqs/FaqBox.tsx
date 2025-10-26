@@ -1,8 +1,11 @@
+'use client';
 import { Flex } from '@/components/reusables';
 import { FaqQuestionsRow } from './index';
 import { faqQuestions } from '@/app/api/fakeApi/faqQuestions';
-
+import { useGetAllQuery } from '@/store/services/commonApi';
+import parse from 'html-react-parser';
 const FaqBox = () => {
+	const { data: faqData, isLoading } = useGetAllQuery({ path: 'faqs' });
 	return (
 		<div className='bg-white px-5 lg:px-20 pb-14 shadow-lg rounded-3xl lg:w-[1000px] m-auto my-20 text-faqMainColor'>
 			<img loading='lazy' src='/locals/faq.webp' alt='FAQ Image' />
@@ -13,15 +16,16 @@ const FaqBox = () => {
 					FAQ - Frequently Asked Questions
 				</h1>
 			</Flex>
-
-			{faqQuestions?.map((items, i) => (
+			{isLoading && <p>Loading...</p>}
+			{parse(faqData?.data[0]?.faq || '')}
+			{/* {faqQuestions?.map((items, i) => (
 				<FaqQuestionsRow
 					key={i}
 					questionID={items.id}
 					question={items.question}
 					answer={items.answer}
 				/>
-			))}
+			))} */}
 		</div>
 	);
 };

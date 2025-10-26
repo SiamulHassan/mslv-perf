@@ -11,7 +11,7 @@ import Link from 'next/link';
 const data = [{ img: './locals/b-1.jpg' }, { img: './locals/b-2.jpg' }];
 const BannerSlider = ({ homeBannerData }: any) => {
 	// const datat = useGetAllQuery({ path: 'home-banners' });
-	// console.log('data of bann44er:', homeBannerData);
+
 	const swiperRef = useRef<SwiperCore>(null);
 	return (
 		<div className='relative'>

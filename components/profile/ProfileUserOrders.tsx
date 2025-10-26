@@ -12,7 +12,6 @@ const ProfileUserOrders = ({ id }: any) => {
 		path: 'orders',
 		filters: { userId: id },
 	});
-	console.log('all orders::', allOrders);
 	const [viewingOrder, setViewingOrder] = useState(null);
 
 	const handleViewOrder = (order: any) => {

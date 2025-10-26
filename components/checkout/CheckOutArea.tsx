@@ -66,7 +66,6 @@ const CheckOutArea = () => {
 	const handleConfirm = async (e: any) => {
 		e.preventDefault();
 		setIsLoading(true);
-		// console.log('you clicked con');
 		if (!validateForm()) {
 			return setIsLoading(false);
 		}
@@ -122,11 +121,10 @@ const CheckOutArea = () => {
 					};
 				}
 			}
-			// console.log('processed data::', processedData);
+
 			const res = await addOrderPlacement(processedData).unwrap();
-			// console.log('ofder id::::', res);
-			// console.log('res', res);
-			dispatch(clearCart())
+
+			dispatch(clearCart());
 			setIsLoading(false);
 			toast.success(res?.message, {
 				position: 'top-right',
@@ -134,10 +132,10 @@ const CheckOutArea = () => {
 				progress: undefined,
 				theme: 'dark',
 			});
-			// router.push(`/order-track?orderId=${res?.data?.id}`);
+
 			router.push(`/order-track?orderId=${res?.data?.id}`);
 		} catch (error) {
-			console.log(error);
+			//
 		}
 	};
 	//

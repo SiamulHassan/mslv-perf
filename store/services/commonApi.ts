@@ -578,6 +578,7 @@ export const commonApi = mainApi.injectEndpoints({
 			}),
 			invalidatesTags: (result, error, { path, id, invalidate = [] }: any) => [
 				path,
+				'User',
 				...invalidate,
 			],
 		}),
@@ -691,6 +692,10 @@ export const commonApi = mainApi.injectEndpoints({
 				{ type: 'Product', id: arg.productId },
 			],
 		}),
+		getProductBySlug: builder.query<any, string>({
+			query: slug => `/products/${slug}`,
+			providesTags: (res, err, slug) => [{ type: 'Product', id: res?.id }],
+		}),
 
 		///////
 		deleteProductlistByKeyId: builder.mutation<
@@ -711,6 +716,7 @@ export const commonApi = mainApi.injectEndpoints({
 });
 
 export const {
+	useGetProductBySlugQuery,
 	useGetProductReviewsQuery,
 	useCreateProductReviewMutation,
 	useUpdateReviewMutation,

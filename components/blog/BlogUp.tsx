@@ -8,7 +8,6 @@ import parse from 'html-react-parser';
 const BlogUp = async () => {
 
 	const blogData = await getAll({ path: 'blogs' });
-// console.log(blogData)
 	const blogImg = blogData[0]?.image.replace(/<\/?p>/g, "");
 
 	return (
