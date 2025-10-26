@@ -15,10 +15,9 @@ type Props = {
 };
 
 const ProfileInfo = ({ id }: Props) => {
-	// console.log(id)
+	
 	const { data } = useUserInfoQuery(id);
 
-	// console.log('user data:', data?.user?.roleId);
 	const [trigger, result] = useUpdateByIdMutation();
 	const router = useRouter();
 

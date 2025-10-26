@@ -14,8 +14,6 @@ const PrivacyPolicy = ({ datas }: any) => {
 	//  const { data: privacyData , isLoading} = useGetAllQuery({ path: 'privacy-policy' });
 	// const policyContent = privacyData?.data?.[0] || {};
 
-	// console.log('privacy policy data:', datas);
-
 	return (
 		<>
 			<Container>

@@ -41,8 +41,6 @@ const RegisterCompo = () => {
 
 		try {
 			const res = await signIn(formData).unwrap();
-
-			// console.log(res);
 			toast.success('Sign Up Complete', {
 				position: 'top-right',
 				autoClose: 1000,

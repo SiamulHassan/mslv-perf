@@ -137,7 +137,6 @@ const ColorSidebar = ({
 	// const [currentPage, setCurrentPage] = useState(1);
 	// const [totalPages, setTotalPages] = useState(0);
 	// API call function
-	// console.log('filtered products api clll state::', products);
 	const fetchFilteredProducts = async (page: number = 1) => {
 		if (isLoading) return;
 		setIsLoading(true);
@@ -165,15 +164,12 @@ const ColorSidebar = ({
 					params.append(key, String(value));
 				}
 			});
-			// console.log(
-			// 	'api filter:',
-			// 	`${process.env.NEXT_PUBLIC_BACKEND}/products?${params.toString()}`
-			// );
+			
 			const response = await fetch(
 				`${process.env.NEXT_PUBLIC_BACKEND}/products?${params.toString()}`
 			);
 			const data: FilterResponse = await response.json();
-			// console.log('filtered products api clll before state::', data);
+			
 			// if (data.success) {
 			// 	setProducts(data.doc);
 			// 	setTotalProducts(data.totalDocs);
@@ -199,10 +195,7 @@ const ColorSidebar = ({
 
 	// Apply filters function
 	const applyFilters = () => {
-		// console.log('Applying filters:', {
-		// 	selectedFilters,
-		// 	priceRange,
-		// });
+		
 		fetchFilteredProducts(1); // Reset to page 1 when applying filters
 	};
 
@@ -221,7 +214,7 @@ const ColorSidebar = ({
 	}, []);
 
 	const toggleFilter = (category: string, value: string) => {
-		// console.log('Toggle filter:', category, value);
+		
 		setSelectedFilters((prev: any) => {
 			const current = prev[category] || [];
 			const exists = current.includes(value);
@@ -421,7 +414,7 @@ const PriceRangeDisplay = () => {
 // Updated ColorFilter with better visual feedback
 const ColorFilter = () => {
 	const colorsData = useGetAllQuery({ path: 'products/product-colors' });
-	// console.log('colorsDat::::', colorsData)
+
 	const [open, setOpen] = useState(true);
 	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 
@@ -507,7 +500,7 @@ const ColorFilter = () => {
 // Keep existing SizeFilter component with similar updates...
 const SizeFilter = () => {
 	const sizesData: any = useGetAllQuery({ path: 'products/product-sizes' });
-	// console.log('sizes rsData:', sizesData);
+	
 	const [open, setOpen] = useState(true);
 	const { selectedFilters, toggleFilter, isLoading } = useNavContext();
 

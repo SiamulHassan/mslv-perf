@@ -13,7 +13,7 @@ type Props = {
 const BlogPageCompo = async ({ params }: Props) => {
   
   const blogData = await getAll({ path: 'blogs', page: params.id });
-// console.log('blogData', blogData);
+
   const mainData = blogData.find((item: any) => item.id === params.id);
 
   const blogImg = mainData?.image.replace(/<\/?p>/g, "");

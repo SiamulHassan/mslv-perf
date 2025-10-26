@@ -12,12 +12,12 @@ type Props = {
 };
 
 const ImageArea: React.FC<Props> = ({ image }) => {
-	console.log('ImageArea image prop:', image);
+
 	const [selectedImage, setSelectedImage] = useState<string>(
 		image[0]
 	);
 
-	console.log('ImageArea selectedImage:', selectedImage);
+
 	const [isZoomed, setIsZoomed] = useState<boolean>(false);
 
 	// Handle main image click for zoom modal

@@ -18,7 +18,6 @@ const ReturnPolicyMoreInfo = ({ refundPolicyMoreInfo }: Props) => {
     Aos.refresh() // ensures it re-checks DOM
   }, [])
 
-  console.log('refundPolicyMoreInfo', refundPolicyMoreInfo)
   return (
     <section data-aos="fade-up" className='py-20'>
       <Container className="gap-20">

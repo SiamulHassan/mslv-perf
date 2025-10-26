@@ -14,7 +14,7 @@ const HomePageProducts = ({ data, link, item }: dataProps) => {
 	// 	path: 'products',
 	// 	filters: { collectionName: item?.name },
 	// });
-	// console.log('all products of the data::', data);
+
 
 	return (
 		<>

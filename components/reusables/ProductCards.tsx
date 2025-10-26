@@ -46,7 +46,7 @@ const ProductCards = ({
 	const [isOpen, setIsOpen] = useState(false);
 	const dispatch = useDispatch();
 	const router = useRouter();
-	// console.log('item sizechart?', item);
+
 	const isWished = useSelector((state: any) =>
 		state?.wishlist?.items?.find((item: any) => item.id === id)
 	);
@@ -54,8 +54,7 @@ const ProductCards = ({
 	// pick default size/color dynamically
 	const defaultSize = size?.[0] ?? 'M';
 	const defaultColor = color?.[0] ?? '#000';
-	// console.log('default size::', defaultSize);
-	// console.log('default defaultColor::', defaultColor);
+
 	const handleShowProductModal = (e: React.MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault();
 		e.stopPropagation();

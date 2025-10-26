@@ -4,7 +4,7 @@ import ProductImageArea from './ProductImageArea';
 import ProductCartDetails from './ProductCartDetails';
 
 const ProductCartTop = ({ data }: any) => {
-	// console.log('data product with rating:', data);
+
 	return (
 		<Flex className='flex-col lg:flex-row items-center lg:items-start gap-10 xl:gap-40 pb-10 border-b-2 border-[#00000066]'>
 			<ProductImageArea data={data} />

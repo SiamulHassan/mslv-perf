@@ -12,7 +12,7 @@ const PrivacyPolicyTop = ({ data, isLoading }: any) => {
 		});
 		Aos.refresh();
 	}, []);
-	console.log('err d::', data);
+
 	return (
 		<section
 			data-aos='fade-top'

@@ -15,7 +15,7 @@ const MainCategory = ({
 	toggleExpand,
 	pagetype,
 }: any) => {
-	// console.log('parent:', parents);
+	
 	return (
 		<ul
 			className={`w-full ${

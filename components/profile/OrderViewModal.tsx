@@ -4,7 +4,7 @@ import Link from 'next/link';
 import React from 'react';
 
 const OrderViewModal = ({ order, onClose }: any) => {
-	// console.log('order', order);
+
 	const totalQuantity = order?.items?.reduce(
 		(sum: any, item: any) => sum + item.qty,
 		0

@@ -6,7 +6,6 @@ import { useGetAllQuery } from '@/store/services/commonApi';
 import parse from 'html-react-parser';
 const FaqBox = () => {
 	const { data: faqData, isLoading } = useGetAllQuery({ path: 'faqs' });
-	// console.log('fq data:', faqData?.data[0]?.faq);
 	return (
 		<div className='bg-white px-5 lg:px-20 pb-14 shadow-lg rounded-3xl lg:w-[1000px] m-auto my-20 text-faqMainColor'>
 			<img loading='lazy' src='/locals/faq.webp' alt='FAQ Image' />

@@ -16,7 +16,7 @@ const NavMiddle = () => {
 
 	const CartSliceData = useSelector((state: any) => state.cart);
 	const WishlistSliceData = useSelector((state: any) => state.wishlist);
-// console.log('WishlistSliceData', WishlistSliceData);
+
 	const [searchVal, setSearchVal] = useState('');
 	const [suggestions, setSuggestions] = useState<any[]>([]);
 	const [userToken, setUserToken] = useState<string | null>(null);
@@ -54,7 +54,7 @@ const NavMiddle = () => {
 		setSearchVal('');
 		setSuggestions([]);
 	};
-	// console.log('suggestions', suggestions);
+
 	return (
 		<div className='w-full grid grid-cols-[max-content_1fr_max-content] items-center gap-x-4'>
 			<div className='max-w-[240px] text-white'>

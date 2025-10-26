@@ -51,7 +51,7 @@ const MobileNav = ({ scrolled, catData }: MobileNavProps) => {
 		setSearchVal('');
 		setSuggestions([]);
 	};
-	// console.log('suggestions', suggestions);
+
 
 	return (
 		<div className='lg:hidden relative'>
